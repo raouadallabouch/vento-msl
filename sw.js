@@ -4,7 +4,7 @@
  * so the app runs 100% offline on mobile phones after first visit.
  */
 
-const CACHE_NAME = 'vento-msl-offline-v6';
+const CACHE_NAME = 'vento-msl-offline-v7';
 
 const CORE_ASSETS = [
   './',
@@ -15,6 +15,7 @@ const CORE_ASSETS = [
   './libs/xlsx.full.min.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/apple-touch-icon.png',
   './icons/icon.svg'
 ];
 
