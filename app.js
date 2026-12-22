@@ -26,6 +26,9 @@
       tabClients: 'Clients & Ventes',
       tabCatalog: 'Catalogue SKUs',
       tabLeaderboard: 'Classement Agence',
+      navClientsShort: 'Clients',
+      navCatalogShort: 'Catalogue',
+      navAgencyShort: 'Agence',
       kpiRevenue: "Chiffre d'Affaires",
       kpiAvgBasket: 'Panier moyen :',
       kpiMslRate: "Taux d'Activation MSL",
@@ -114,6 +117,9 @@
       tabClients: 'الزبناء والمبيعات',
       tabCatalog: 'دليل المنتجات',
       tabLeaderboard: 'ترتيب الوكالة',
+      navClientsShort: 'الزبناء',
+      navCatalogShort: 'المنتجات',
+      navAgencyShort: 'الوكالة',
       kpiRevenue: 'المبيعات الكلية (CA)',
       kpiAvgBasket: 'متوسط السلة :',
       kpiMslRate: 'نسبة التفعيل الإلزامي (MSL)',
@@ -694,6 +700,7 @@
     themeToggle: document.getElementById('themeToggle'),
     themeIconSun: document.getElementById('themeIconSun'),
     themeIconMoon: document.getElementById('themeIconMoon'),
+    metaThemeColor: document.getElementById('metaThemeColor'),
     langToggle: document.getElementById('langToggle'),
     langToggleText: document.getElementById('langToggleText'),
     btnInstallPwa: document.getElementById('btnInstallPwa'),
@@ -719,6 +726,8 @@
 
     // View tabs
     tabBtns: document.querySelectorAll('.tab-btn'),
+    bottomTabBtns: document.querySelectorAll('.bottom-tab-btn'),
+    mobileBottomNav: document.getElementById('mobileBottomNav'),
     tabPaneClients: document.getElementById('tabContentClients'),
     tabPaneProducts: document.getElementById('tabContentProducts'),
     tabPaneLeaderboard: document.getElementById('tabContentLeaderboard'),
@@ -743,6 +752,7 @@
     visibleClientsCount: document.getElementById('visibleClientsCount'),
     totalFilterClientsCount: document.getElementById('totalFilterClientsCount'),
     clientsTableBody: document.getElementById('clientsTableBody'),
+    clientsMobileList: document.getElementById('clientsMobileList'),
     noResultsState: document.getElementById('noResultsState'),
     btnResetFilters: document.getElementById('btnResetFilters'),
     paginationInfo: document.getElementById('paginationInfo'),
@@ -756,6 +766,7 @@
     skuSearchInput: document.getElementById('skuSearchInput'),
     skuCategoryPills: document.querySelectorAll('#skuCategoryPills .pill-btn'),
     skusTableBody: document.getElementById('skusTableBody'),
+    skusMobileList: document.getElementById('skusMobileList'),
 
     // Leaderboard
     leaderboardGrid: document.getElementById('leaderboardGrid'),
@@ -953,9 +964,11 @@
     if (theme === 'light') {
       dom.themeIconSun.classList.add('hidden');
       dom.themeIconMoon.classList.remove('hidden');
+      if (dom.metaThemeColor) dom.metaThemeColor.setAttribute('content', '#ffffff');
     } else {
       dom.themeIconSun.classList.remove('hidden');
       dom.themeIconMoon.classList.add('hidden');
+      if (dom.metaThemeColor) dom.metaThemeColor.setAttribute('content', '#121212');
     }
   }
 
@@ -1262,6 +1275,7 @@
 
     dom.dropZoneSection.classList.add('hidden');
     dom.mainWorkspace.classList.remove('hidden');
+    if (dom.mobileBottomNav) dom.mobileBottomNav.classList.remove('hidden');
 
     state.vendorSearchQuery = '';
     if (dom.vendorSearchInput) dom.vendorSearchInput.value = '';
@@ -1759,6 +1773,7 @@
 
     if (filtered.length === 0) {
       dom.clientsTableBody.innerHTML = '';
+      if (dom.clientsMobileList) dom.clientsMobileList.innerHTML = '';
       dom.noResultsState.classList.remove('hidden');
       dom.paginationInfo.textContent = state.lang === 'ar' ? 'صفحة 0 من 0' : 'Page 0 sur 0';
       dom.btnPrevPage.disabled = true;
@@ -1854,7 +1869,7 @@
       });
     });
 
-    // Row click
+    // Row click (Desktop)
     dom.clientsTableBody.querySelectorAll('tr').forEach((tr) => {
       tr.style.cursor = 'pointer';
       tr.addEventListener('click', (e) => {
@@ -1863,6 +1878,63 @@
         if (code) openClientModal(code);
       });
     });
+
+    // Mobile Native Flat Hairline Rows
+    if (dom.clientsMobileList) {
+      dom.clientsMobileList.innerHTML = pageRecords
+        .map((client) => {
+          const isQuickWin = client.sku_rem > 0 && client.sku_rem <= 3;
+          const isFull100 = client.sku_rem === 0 && client.msl_act > 0;
+          const target = client.msl_act + client.sku_rem;
+
+          let barClass = 'bar-gray';
+          let pctClass = '';
+          if (client.taux_act >= 100) { barClass = 'bar-green'; pctClass = 'text-success'; }
+          else if (client.taux_act > 50) { barClass = 'bar-green'; pctClass = 'text-success'; }
+          else if (client.taux_act > 0) { barClass = 'bar-amber'; pctClass = 'text-warning'; }
+
+          let statusLabel = state.lang === 'ar' ? `${client.sku_rem} متبقي` : `${client.sku_rem} SKUs restants`;
+          if (isFull100) {
+            statusLabel = state.lang === 'ar' ? '✓ 100% مؤهل' : '✓ 100% Validé';
+          } else if (isQuickWin) {
+            statusLabel = state.lang === 'ar'
+              ? `${client.sku_rem} متبقي · فرصة سريعة`
+              : `${client.sku_rem} restants · Opportunité`;
+          }
+
+          return `
+            <div class="m-row" data-client-code="${client.code}">
+              <span class="m-row-seg badge-seg-${client.segment.toLowerCase()}">${client.segment}</span>
+              <div class="m-row-main">
+                <div class="m-row-top">
+                  <span class="m-row-title">${client.nom}</span>
+                  <span class="m-row-value">${fmt.currency(client.ca_ttc)}</span>
+                </div>
+                <div class="m-row-bar">
+                  <div class="table-progress-bar ${barClass}" style="width: ${Math.min(100, client.taux_act)}%"></div>
+                </div>
+                <div class="m-row-meta">
+                  <div class="m-row-stats">
+                    <span class="font-mono font-bold ${pctClass}">${client.taux_act.toFixed(0)}%</span>
+                    <span>·</span>
+                    <span class="${isQuickWin ? 'text-warning' : isFull100 ? 'text-success' : ''}">${statusLabel}</span>
+                    <span>(${client.msl_act}/${target})</span>
+                  </div>
+                  <span class="m-row-code">#${client.code}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      dom.clientsMobileList.querySelectorAll('.m-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const code = row.getAttribute('data-client-code');
+          if (code) openClientModal(code);
+        });
+      });
+    }
   }
 
   // Client Search & Clear
@@ -2301,7 +2373,7 @@
   // =========================================================================
   function getSkuCategory(skuName) {
     const s = skuName.toUpperCase();
-    if (s.includes('HUILE') || s.includes('SOJA') || s.includes('FRITURE') || s.includes('ECOPRO') || ('PET' in s && (s.includes('1L') || s.includes('2L') || s.includes('5L')))) {
+    if (s.includes('HUILE') || s.includes('SOJA') || s.includes('FRITURE') || s.includes('ECOPRO') || (s.includes('PET') && (s.includes('1L') || s.includes('2L') || s.includes('5L')))) {
       return 'HUILES';
     }
     if (s.includes('DOUCHE') || s.includes('GEL') || s.includes('CREME') || s.includes('ALOE') || s.includes('ANTI BAC') || s.includes('LAIT') || s.includes('SAVON') || s.includes('120G X 4')) {
@@ -2377,6 +2449,36 @@
       `;
       })
       .join('');
+
+    if (dom.skusMobileList) {
+      dom.skusMobileList.innerHTML = skuList
+        .map((item) => {
+          const penetration = totalStores > 0 ? (item.buyers / totalStores) * 100 : 0;
+          const barClass = penetration >= 40 ? 'bar-green' : penetration >= 10 ? 'bar-amber' : 'bar-gray';
+          return `
+            <div class="m-row" style="cursor:default">
+              <div class="m-row-main">
+                <div class="m-row-top">
+                  <span class="m-row-title">${item.name}</span>
+                  <span class="m-row-value">${fmt.tonnage(item.volume)}</span>
+                </div>
+                <div class="m-row-bar">
+                  <div class="table-progress-bar ${barClass}" style="width:${Math.min(100, penetration)}%"></div>
+                </div>
+                <div class="m-row-meta">
+                  <div class="m-row-stats">
+                    <span class="font-mono font-bold ${penetration >= 40 ? 'text-success' : penetration >= 10 ? 'text-warning' : ''}">${penetration.toFixed(1)}%</span>
+                    <span>·</span>
+                    <span class="font-mono">${item.buyers} / ${totalStores}</span>
+                  </div>
+                  <span class="m-row-code">${item.category}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
   }
 
   dom.skuSearchInput.addEventListener('input', (e) => {
@@ -2418,48 +2520,41 @@
         const isCurrent = v.name === state.activeVendor;
 
         return `
-        <div class="leaderboard-card ${isCurrent ? 'current-vendor' : ''}">
-          <div class="leaderboard-top">
-            <div style="display:flex; align-items:center; gap:10px">
-              <div class="leaderboard-rank-badge ${rankClass}">#${idx + 1}</div>
-              <div>
-                <div class="leaderboard-vendor-name">${v.name}</div>
-                <div style="font-size:0.75rem; color:var(--text-muted)">${v.totalClients} ${state.lang === 'ar' ? 'محل' : 'clients'}</div>
+        <div class="leaderboard-row ${isCurrent ? 'current-vendor' : ''}" data-vendor="${v.name}">
+          <div class="leaderboard-left">
+            <div class="leaderboard-rank-badge ${rankClass}">#${idx + 1}</div>
+            <div class="leaderboard-info">
+              <div class="leaderboard-vendor-name">
+                <span>${v.name}</span>
+                ${isCurrent ? `<span class="text-success" style="font-size:0.7rem">· ${state.lang === 'ar' ? 'الحالي' : 'Actif'}</span>` : ''}
+              </div>
+              <div class="leaderboard-sub">
+                <span>${v.totalClients} ${state.lang === 'ar' ? 'محل' : 'clients'}</span>
+                <span>·</span>
+                <span class="text-success">${v.clients100} (100%)</span>
+                <span>·</span>
+                <span class="text-warning">${v.quickWins} ≤3</span>
               </div>
             </div>
-            ${isCurrent ? `<span class="text-success font-bold" style="font-size:0.75rem">${state.lang === 'ar' ? 'أنت' : 'Actif'}</span>` : ''}
           </div>
-
-          <div class="leaderboard-stats-grid">
-            <div>
-              <div class="lead-stat-val text-primary">${fmt.currency(v.totalCA)}</div>
+          <div class="leaderboard-metrics">
+            <div class="lead-metric">
+              <div class="lead-stat-val">${fmt.currency(v.totalCA)}</div>
               <div class="lead-stat-lbl">${state.lang === 'ar' ? 'المبيعات' : 'CA TTC'}</div>
             </div>
-            <div>
+            <div class="lead-metric">
               <div class="lead-stat-val text-success">${fmt.pct(v.activationRate)}</div>
-              <div class="lead-stat-lbl">${state.lang === 'ar' ? 'تفعيل MSL' : 'Taux MSL'}</div>
+              <div class="lead-stat-lbl">MSL</div>
             </div>
-            <div>
-              <div class="lead-stat-val">${fmt.currency(v.avgBasket)}</div>
-              <div class="lead-stat-lbl">${state.lang === 'ar' ? 'السلة' : 'Panier'}</div>
-            </div>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem;">
-            <span>⭐ <strong>${v.clients100}</strong> à 100%</span>
-            <span>🚀 <strong>${v.quickWins}</strong> proches</span>
-            <button class="btn btn-ghost btn-sm btn-select-leader" data-vendor="${v.name}">
-              ${state.lang === 'ar' ? 'عرض المحلات ←' : 'Filtrer →'}
-            </button>
           </div>
         </div>
       `;
       })
       .join('');
 
-    dom.leaderboardGrid.querySelectorAll('.btn-select-leader').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        switchVendor(btn.getAttribute('data-vendor'));
+    dom.leaderboardGrid.querySelectorAll('.leaderboard-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        switchVendor(row.getAttribute('data-vendor'));
         switchTab('clients');
       });
     });
@@ -2476,6 +2571,13 @@
       else btn.classList.remove('active');
     });
 
+    if (dom.bottomTabBtns) {
+      dom.bottomTabBtns.forEach((btn) => {
+        if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+    }
+
     dom.tabPaneClients.classList.add('hidden');
     dom.tabPaneProducts.classList.add('hidden');
     dom.tabPaneLeaderboard.classList.add('hidden');
@@ -2490,6 +2592,10 @@
       dom.tabPaneLeaderboard.classList.remove('hidden');
       renderLeaderboard();
     }
+
+    if (window.innerWidth <= 768) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }
 
   dom.tabBtns.forEach((btn) => {
@@ -2497,6 +2603,14 @@
       switchTab(btn.getAttribute('data-tab'));
     });
   });
+
+  if (dom.bottomTabBtns) {
+    dom.bottomTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.getAttribute('data-tab'));
+      });
+    });
+  }
 
   // =========================================================================
   // RENDER COMPLETE ACTIVE VENDOR VIEW
