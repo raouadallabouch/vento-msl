@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="index.css?v=5">
   
   <!-- SheetJS Library (Offline local copy with CDN fallback) -->
   <script src="libs/xlsx.full.min.js"></script>
@@ -151,9 +151,17 @@
           </nav>
         </div>
 
-        <!-- Quick Horizontal Vendor Switcher Pills -->
-        <div id="vendorPillList" class="vendor-pill-list">
-          <!-- Populated dynamically -->
+        <!-- Vendor Search & Quick Horizontal Vendor Switcher Pills -->
+        <div class="vendor-search-row">
+          <div class="vendor-search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="vendorSearchInput" class="search-input vendor-search-input" placeholder="Rechercher un vendeur par nom..." autocomplete="off">
+            <button id="btnClearVendorSearch" class="btn-clear hidden" title="Effacer">&times;</button>
+          </div>
+          <span id="vendorSearchCount" class="vendor-search-count hidden"></span>
+          <div id="vendorPillList" class="vendor-pill-list">
+            <!-- Populated dynamically -->
+          </div>
         </div>
       </section>
 
@@ -539,9 +547,9 @@
       <div class="popover-arrow"></div>
       <div class="popover-header">
         <strong id="popoverTitle">Titre</strong>
-        <button id="btnClosePopover" class="popover-close-btn">&times;</button>
+        <button id="btnClosePopover" class="popover-close-btn" aria-label="Fermer">&times;</button>
       </div>
-      <p id="popoverContent">Contenu explicatif...</p>
+      <div id="popoverContent" class="popover-body">Contenu explicatif...</div>
     </div>
 
     <!-- Notification Toast Container -->
@@ -550,6 +558,6 @@
   </div>
 
   <!-- Application Logic -->
-  <script src="app.js"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

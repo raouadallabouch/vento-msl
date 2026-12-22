@@ -96,6 +96,8 @@
       modalBtnWhatsApp: 'Partager via WhatsApp',
       modalBtnClose: 'Fermer',
       searchPlaceholder: 'Rechercher par nom de boutique ou code client...',
+      vendorSearchPlaceholder: 'Rechercher un vendeur par nom...',
+      noVendorFound: 'Aucun vendeur trouvé',
       skuSearchPlaceholder: 'Filtrer les articles...',
     },
     ar: {
@@ -182,6 +184,8 @@
       modalBtnWhatsApp: 'مشاركة عبر واتساب',
       modalBtnClose: 'إغلاق',
       searchPlaceholder: 'ابحث باسم المحل أو رمز الزبون...',
+      vendorSearchPlaceholder: 'ابحث عن بائع بالاسم...',
+      noVendorFound: 'لم يتم العثور على أي بائع',
       skuSearchPlaceholder: 'ابحث عن منتج...',
     },
   };
@@ -190,177 +194,459 @@
     vendor_selector: {
       fr: {
         title: 'Filtrage Vendeur',
-        desc: "Permet d'isoler uniquement votre tournée parmi tous les vendeurs de l'agence. Cliquez sur l'étoile pour mémoriser votre profil à chaque ouverture.",
+        html: () => `
+          <p class="pop-lead">Isole uniquement <strong>votre tournée</strong> parmi tous les vendeurs de l'agence.</p>
+          <ul class="pop-bullets">
+            <li>Utilisez la <strong>barre de recherche</strong> pour trouver rapidement un vendeur par nom ou prénom.</li>
+            <li>Cliquez sur l'<strong>étoile</strong> pour mémoriser votre profil par défaut à chaque ouverture.</li>
+          </ul>
+        `,
       },
       ar: {
         title: 'اختيار البائع',
-        desc: 'يتيح لك عزل محلاتك وزبنائك فقط من بين جميع بائعي الوكالة. اضغط على النجمة لحفظ حسابك دائماً في المرات القادمة.',
+        html: () => `
+          <p class="pop-lead">يتيح لك عزل <strong>محلاتك وزبنائك فقط</strong> من بين جميع بائعي الوكالة.</p>
+          <ul class="pop-bullets">
+            <li>استخدم <strong>خانة البحث</strong> للعثور بسرعة على أي بائع بالاسم أو النسب.</li>
+            <li>اضغط على <strong>النجمة</strong> لحفظ حسابك تلقائياً في المرات القادمة.</li>
+          </ul>
+        `,
       },
     },
     ca_ttc: {
       fr: {
         title: "Chiffre d'Affaires Réalisé",
-        desc: 'Montant total TTC généré sur votre tournée pour la période en cours. Il reflète votre volume de vente global.',
+        html: () => `
+          <p class="pop-lead">Montant total <strong>TTC</strong> généré sur votre tournée pour la période en cours.</p>
+          <div class="pop-note">Le <strong>panier moyen</strong> correspond au CA total divisé par le nombre de magasins actifs.</div>
+        `,
       },
       ar: {
         title: 'رقم المعاملات المحقق',
-        desc: 'المجموع الكلي لمبيعات محلاتك بالدرهم (شامل للضريبة) خلال هذه الفترة. يمثل حجم تجارتك الكلي.',
+        html: () => `
+          <p class="pop-lead">المجموع الكلي لمبيعات محلاتك بالدرهم <strong>(شامل للضريبة)</strong> خلال الفترة الحالية.</p>
+          <div class="pop-note"><strong>متوسط السلة</strong> يساوي إجمالي المبيعات مقسوماً على عدد المحلات النشطة.</div>
+        `,
       },
     },
     msl_rate: {
       fr: {
         title: "Taux d'Activation MSL",
-        desc: 'Pourcentage des références obligatoires (Must Stock List) achetées par vos clients. Plus ce taux est élevé, plus votre prime augmente.',
+        html: () => `
+          <p class="pop-lead">Pourcentage des références obligatoires (<strong>Must Stock List</strong>) achetées par vos clients par rapport à l'objectif total.</p>
+          <div class="pop-note pop-note-success">Plus ce taux est élevé, plus la qualité de distribution et votre prime augmentent.</div>
+        `,
       },
       ar: {
-        title: 'نسبة التفعيل الإلزامي',
-        desc: 'نسبة المنتجات الإلزامية التي اشترتها المحلات مقارنة بالهدف المحدد. تحدد جودة التوزيع وقيمة المكافأة.',
+        title: 'نسبة التفعيل الإلزامي MSL',
+        html: () => `
+          <p class="pop-lead">نسبة المنتجات الإلزامية التي اشترتها المحلات مقارنة بالهدف المحدد في الجولة.</p>
+          <div class="pop-note pop-note-success">كلما ارتفعت هذه النسبة، تحسّنت جودة التوزيع وزادت قيمة المكافأة.</div>
+        `,
       },
     },
     portfolio: {
       fr: {
         title: 'Portefeuille Clients',
-        desc: 'Nombre total de boutiques dans votre secteur. Les clients dormants (0 DH) nécessitent une relance prioritaire.',
+        html: () => `
+          <p class="pop-lead">Nombre total de boutiques rattachées à votre secteur :</p>
+          <ul class="pop-bullets">
+            <li><strong>Actifs :</strong> clients ayant passé commande sur la période.</li>
+            <li><strong>Dormants (0 DH) :</strong> boutiques sans achat, à relancer en priorité.</li>
+          </ul>
+        `,
       },
       ar: {
         title: 'محفظة الزبناء',
-        desc: 'إجمالي المحلات في جولتك. المحلات النشطة اشترت منتجاً، والمحلات الراكدة (0 درهم) تحتاج زيارة وتنشيط.',
+        html: () => `
+          <p class="pop-lead">إجمالي المحلات المسجّلة في جولتك التجارية:</p>
+          <ul class="pop-bullets">
+            <li><strong>المحلات النشطة:</strong> اشترت منتجاً واحداً على الأقل خلال الفترة.</li>
+            <li><strong>المحلات الراكدة (0 درهم):</strong> لم تطلب بعد وتحتاج زيارة وتنشيطاً.</li>
+          </ul>
+        `,
       },
     },
     quick_wins: {
       fr: {
-        title: 'Opportunités Remise MSL (2% Magasin)',
-        desc: "Magasins à qui il ne manque que 1 à 3 références pour valider 100% de leur quota MSL et débloquer leur Remise de 2% sur leur facture mensuelle. Priorité absolue pour vos visites afin de faire gagner au client sa remise !",
+        title: 'Opportunités Remise MSL — 2%',
+        html: () => `
+          <p class="pop-lead">Magasins à qui il ne manque que <strong>1 à 3 références</strong> pour atteindre 100% de leur quota MSL.</p>
+          <div class="pop-note pop-note-success"><strong>Priorité absolue de visite :</strong> quelques articles suffisent pour débloquer la <strong>Remise de 2%</strong> sur toute la facture mensuelle du client !</div>
+        `,
       },
       ar: {
         title: 'فرص تأهيل المحلات لخصم 2%',
-        desc: 'محلات ينقصها من 1 إلى 3 منتجات فقط للوصول إلى هدف 100% وتمكين صاحب المحل من الاستفادة من خصم الـ MSL التجاري (2% على كامل فاتورته الشهرية). أولوية قصوى لزياراتك لإقناع البقال بطلب المواد المتبقية لصالحه.',
+        html: () => `
+          <p class="pop-lead">محلات ينقصها <strong>من 1 إلى 3 منتجات فقط</strong> للوصول إلى 100% من هدف الكوتا الإلزامية.</p>
+          <div class="pop-note pop-note-success"><strong>أولوية قصوى للزيارة:</strong> إقناع البقال بإضافة هذه المواد القليلة يمنحه <strong>خصم 2%</strong> على كامل فاتورته الشهرية!</div>
+        `,
       },
     },
     segments: {
       fr: {
-        title: 'Segments et Quotas',
-        desc: 'Classification par taille : A (40 articles), B (30 articles), C (20 articles), D (10 articles). Définit le quota attendu.',
+        title: 'Segments et Quotas MSL',
+        html: () => `
+          <p class="pop-lead">Chaque boutique est classée selon sa taille, ce qui fixe son quota obligatoire :</p>
+          <div class="pop-grid-2">
+            <div class="pop-stat-box"><strong>Segment A</strong><span class="pop-badge">40 SKUs</span></div>
+            <div class="pop-stat-box"><strong>Segment B</strong><span class="pop-badge">30 SKUs</span></div>
+            <div class="pop-stat-box"><strong>Segment C</strong><span class="pop-badge">20 SKUs</span></div>
+            <div class="pop-stat-box"><strong>Segment D</strong><span class="pop-badge">10 SKUs</span></div>
+          </div>
+        `,
       },
       ar: {
-        title: 'أصناف المحلات والأهداف',
-        desc: 'تصنيف حسب حجم المحل: أ (40 منتج)، ب (30 منتج)، ج (20 منتج)، د (10 منتجات). يحدد عدد المنتجات الواجب تواجدها بالمحل.',
+        title: 'أصناف المحلات وأهداف الكوتا',
+        html: () => `
+          <p class="pop-lead">يُصنّف كل محل حسب حجمه، ويُحدَّد لكل صنف عدد المواد الإلزامية المطلوبة:</p>
+          <div class="pop-grid-2">
+            <div class="pop-stat-box"><strong>الصنف A</strong><span class="pop-badge">40 منتجاً</span></div>
+            <div class="pop-stat-box"><strong>الصنف B</strong><span class="pop-badge">30 منتجاً</span></div>
+            <div class="pop-stat-box"><strong>الصنف C</strong><span class="pop-badge">20 منتجاً</span></div>
+            <div class="pop-stat-box"><strong>الصنف D</strong><span class="pop-badge">10 منتجات</span></div>
+          </div>
+        `,
       },
     },
     diagnostic: {
       fr: {
-        title: 'Diagnostic & Pitch',
-        desc: 'Affiche la liste exacte des produits manquants les plus demandés à proposer à ce client lors de votre visite.',
+        title: 'Diagnostic & Argumentaire',
+        html: () => `
+          <p class="pop-lead">Ouvre la fiche complète du client pour préparer votre visite :</p>
+          <ul class="pop-bullets">
+            <li>Vérification des <strong>7 piliers MTO</strong> (Remise 2%).</li>
+            <li>Top produits manquants les plus vendus dans le même segment.</li>
+          </ul>
+        `,
       },
       ar: {
         title: 'تشخيص المحل وفرص البيع',
-        desc: 'يعرض قائمة المنتجات الناقصة الأكثر طلباً في منطقته لتقترحها عليه مباشرة أثناء الزيارة.',
+        html: () => `
+          <p class="pop-lead">يفتح البطاقة الكاملة للمحل لمساعدتك أثناء الزيارة:</p>
+          <ul class="pop-bullets">
+            <li>التحقق من حالة <strong>الأركان الـ 7 وشرط MTO</strong> لخصم 2%.</li>
+            <li>أهم المنتجات الناقصة والأكثر طلباً لدى محلات نفس الصنف.</li>
+          </ul>
+        `,
       },
     },
     export: {
       fr: {
         title: 'Export Excel Vendeur',
-        desc: 'Télécharge un fichier Excel propre avec seulement vos clients : une feuille de synthèse et la matrice complète.',
+        html: () => `
+          <p class="pop-lead">Télécharge un fichier Excel propre contenant uniquement les clients du vendeur sélectionné :</p>
+          <ul class="pop-bullets">
+            <li><strong>Feuille 1 :</strong> synthèse KPIs & suivi clients.</li>
+            <li><strong>Feuille 2 :</strong> matrice complète des articles commandés.</li>
+          </ul>
+        `,
       },
       ar: {
         title: 'تصدير ملف إكسيل للبائع',
-        desc: 'تنزيل ملف إكسيل يحتوي فقط على محلاتك: ورقة ملخصة وجدول كامل لتقديمه لمسؤولك.',
+        html: () => `
+          <p class="pop-lead">تنزيل ملف إكسيل منظّم يحتوي فقط على محلات البائع المختار:</p>
+          <ul class="pop-bullets">
+            <li><strong>الورقة الأولى:</strong> ملخص الأداء وتتبع المحلات.</li>
+            <li><strong>الورقة الثانية:</strong> الجدول الكامل للمنتجات المطلوبة.</li>
+          </ul>
+        `,
       },
     },
     sku_matrix: {
       fr: {
         title: 'Matrice de Pénétration MSL',
-        desc: "Affiche pour chaque article du catalogue son taux de présence chez vos clients et son volume en Kilogrammes (Tonnage), avec un filtre par famille de produits pour détecter les manques.",
+        html: () => `
+          <p class="pop-lead">Analyse chaque article du catalogue sur votre portefeuille :</p>
+          <ul class="pop-bullets">
+            <li><strong>Taux de pénétration :</strong> part de vos magasins ayant acheté l'article.</li>
+            <li><strong>Volume (Kg) :</strong> tonnage cumulé livré.</li>
+            <li><strong>Filtre par famille :</strong> repère vite les gammes sous-représentées.</li>
+          </ul>
+        `,
       },
       ar: {
-        title: 'مصفوفة انتشار المنتجات (MSL Matrix)',
-        desc: 'توضح نسبة تواجد ومبيعات كل منتج في الكتالوج لدى محلاتك بالحجم والكيلوغرام (Tonnage/Kg)، مع إمكانية الفرز حسب صنف المنتجات.',
+        title: 'مصفوفة انتشار المنتجات MSL',
+        html: () => `
+          <p class="pop-lead">تحليل مفصّل لكل منتج في الكتالوج لدى محلاتك:</p>
+          <ul class="pop-bullets">
+            <li><strong>نسبة الانتشار:</strong> نسبة المحلات التي اشترت هذا المنتج.</li>
+            <li><strong>الحجم (كغ):</strong> مجموع الطناج المبيع.</li>
+            <li><strong>التصفية حسب العائلة:</strong> لاكتشاف الأصناف الضعيفة بسرعة.</li>
+          </ul>
+        `,
       },
     },
     leaderboard: {
       fr: {
         title: "Classement des Vendeurs de l'Agence",
-        desc: "Comparatif de performance globale des vendeurs de l'agence sur le chiffre d'affaires et le taux d'activation MSL pour situer votre progression.",
+        html: () => `
+          <p class="pop-lead">Compare la performance de tous les vendeurs de l'agence sur :</p>
+          <ul class="pop-bullets">
+            <li>Le <strong>Chiffre d'Affaires (CA TTC)</strong> total.</li>
+            <li>Le <strong>taux d'activation MSL</strong> moyen.</li>
+          </ul>
+          <div class="pop-note">Cliquez sur n'importe quel vendeur pour afficher sa tournée.</div>
+        `,
       },
       ar: {
         title: 'ترتيب وتنافس بائعي الوكالة',
-        desc: 'مقارنة شاملة لجميع بائعي الوكالة في رقم المعاملات ونسبة تفعيل المنتجات الإلزامية لمعرفة ترتيبك والمنافسة على المراتب الأولى.',
+        html: () => `
+          <p class="pop-lead">مقارنة شاملة لجميع بائعي الوكالة من حيث:</p>
+          <ul class="pop-bullets">
+            <li>إجمالي <strong>رقم المعاملات (CA)</strong>.</li>
+            <li>معدل <strong>تفعيل المنتجات الإلزامية (MSL)</strong>.</li>
+          </ul>
+          <div class="pop-note">اضغط على أي بائع لعرض تفاصيل جولته مباشرة.</div>
+        `,
       },
     },
     modal_msl_score: {
       fr: {
         title: 'Quota MSL vs Total Commandé',
-        desc: "Pourquoi 22 / 40 alors que 34 articles sont commandés ? Le catalogue global compte 108 articles. Pour ce magasin de segment A, l'entreprise fixe un quota obligatoire (MSL) de 40 articles stratégiques. Ce client a acheté 34 articles au total : 22 d'entre eux font partie du quota MSL obligatoire (soit 55.0%), et 12 sont des articles additionnels hors quota. Il reste donc 18 références obligatoires à lui vendre pour valider les 100%.",
+        html: (ctx) => {
+          if (ctx) {
+            return `
+              <p class="pop-lead">Le catalogue global compte <strong>${ctx.totalCatalog} articles</strong>. Pour ce magasin (<strong>Segment ${ctx.segment}</strong>), le quota obligatoire est de <strong>${ctx.target} articles MSL</strong>.</p>
+              <ul class="pop-bullets">
+                <li><strong>${ctx.totalBought} commandés au total</strong> dans le catalogue.</li>
+                <li><strong>${ctx.mslAct} comptabilisés</strong> dans le quota MSL (<strong>${ctx.taux}%</strong>).</li>
+                <li><strong>${ctx.extraBought} hors quota :</strong> augmentent le CA sans compter dans les ${ctx.target} MSL.</li>
+              </ul>
+              <div class="pop-note pop-note-success">Il reste <strong>${ctx.mslRem} référence(s) obligatoire(s)</strong> pour atteindre 100%.</div>
+            `;
+          }
+          return `
+            <p class="pop-lead">Le total commandé peut dépasser le score MSL car le catalogue contient à la fois des articles <strong>obligatoires (MSL)</strong> et des articles <strong>additionnels hors quota</strong>.</p>
+            <div class="pop-note">Seuls les articles du quota obligatoire font progresser le pourcentage MSL vers 100%.</div>
+          `;
+        },
       },
       ar: {
-        title: 'الفرق بين كوتا MSL (22/40) وإجمالي المشتريات (34)',
-        desc: "لماذا 22 من 40 بينما اشترى المحل 34 منتجاً ؟ لأن الكتالوج العام للشركة يضم 108 منتجاً. ولمحلات الصنف (أ)، حددت الشركة كوتا إلزامية (MSL) من 40 منتجاً استراتيجياً. هذا المحل اشترى 34 منتجاً في المجموع: منها 22 منتجاً محتسبة ضمن الكوتا الإلزامية (55%)، و 12 منتجاً إضافية خارج الكوتا تزيد المبيعات لكن لا تحتسب في الكوتا. وللوصول إلى 100%، يحتاج المحل لشراء الـ 18 منتجاً إلزامياً المتبقية.",
+        title: 'الفرق بين كوتا MSL وإجمالي المشتريات',
+        html: (ctx) => {
+          if (ctx) {
+            return `
+              <p class="pop-lead">يضم الكتالوج العام <strong>${ctx.totalCatalog} منتجاً</strong>، والكوتا الإلزامية لهذا المحل (<strong>الصنف ${ctx.segment}</strong>) هي <strong>${ctx.target} منتجاً</strong>.</p>
+              <ul class="pop-bullets">
+                <li><strong>إجمالي المطلوب:</strong> ${ctx.totalBought} منتجاً من الكتالوج.</li>
+                <li><strong>داخل كوتا MSL:</strong> ${ctx.mslAct} منتجاً محتسباً (${ctx.taux}%).</li>
+                <li><strong>خارج الكوتا:</strong> ${ctx.extraBought} منتجاً تزيد المبيعات لكنها لا تُحتسب في الكوتا.</li>
+              </ul>
+              <div class="pop-note pop-note-success">المتبقي للوصول إلى 100%: <strong>${ctx.mslRem} منتجاً إلزامياً</strong>.</div>
+            `;
+          }
+          return `
+            <p class="pop-lead">قد يختلف عدد المنتجات المطلوبة عن كوتا MSL لأن الكتالوج يضم مواداً <strong>إلزامية (MSL)</strong> ومواداً <strong>إضافية خارج الكوتا</strong>.</p>
+            <div class="pop-note">فقط المواد الإلزامية هي التي ترفع نسبة التفعيل نحو 100%.</div>
+          `;
+        },
       },
     },
     pillars_eligibility: {
       fr: {
-        title: 'Les 7 Piliers Incontournables & Règle MTO (Remise MSL 2%)',
-        desc: "Pour que le magasin bénéficie de la Remise MSL de 2% sur sa facture du mois, il ne suffit pas d'atteindre le nombre d'articles requis : il doit obligatoirement valider chacun des 7 piliers essentiels en respectant le seuil de commande minimale officiel (MTO) du même calibre :\n" +
-          "1. HT (Huiles de Table) : ≥ 6 Litres (même calibre). Si le client achète 5L, cela ne valide pas le pilier car le minimum est 6L !\n" +
-          "2. HO (Huile d'Olive) : ≥ 3 Litres (même calibre)\n" +
-          "3. Familia : ≥ 1 Kg (même calibre)\n" +
-          "4. LEDDA : ≥ 1 Kg (même calibre)\n" +
-          "5. Taous : ≥ 900 g (même calibre et même parfum)\n" +
-          "6. El Ekef : ≥ 2,7 Kg (même calibre et même parfum)\n" +
-          "7. El Menjel : ≥ 2,7 Kg (même calibre)\n" +
-          "Ces 7 piliers validés permettent à l'épicier de toucher ses 2% de remise sur tout son chiffre d'affaires du mois !",
+        title: 'Les 7 Piliers MTO — Remise MSL 2%',
+        html: () => `
+          <p class="pop-lead">Pour débloquer la <strong>Remise MSL de 2%</strong> sur sa facture mensuelle, le magasin doit atteindre son quota <strong>ET</strong> valider les 7 piliers au seuil minimum (<strong>MTO</strong>) du même calibre :</p>
+          <ol class="pop-list">
+            <li>
+              <span class="pop-num">1</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">Huiles de Table (HT)</span><span class="pop-badge">≥ 6 L</span></div>
+                <div class="pop-item-sub">Même calibre obligatoire</div>
+                <div class="pop-item-warn">⚠️ Exemple : 5 L ne suffit pas pour valider ce pilier.</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">2</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">Huile d'Olive (HO)</span><span class="pop-badge">≥ 3 L</span></div>
+                <div class="pop-item-sub">Même calibre</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">3</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">Familia</span><span class="pop-badge">≥ 1 Kg</span></div>
+                <div class="pop-item-sub">Même calibre</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">4</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">LEDDA</span><span class="pop-badge">≥ 1 Kg</span></div>
+                <div class="pop-item-sub">Même calibre</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">5</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">Taous</span><span class="pop-badge">≥ 900 g</span></div>
+                <div class="pop-item-sub">Même calibre et même parfum</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">6</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">El Ekef</span><span class="pop-badge">≥ 2,7 Kg</span></div>
+                <div class="pop-item-sub">Même calibre et même parfum</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">7</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">El Menjel</span><span class="pop-badge">≥ 2,7 Kg</span></div>
+                <div class="pop-item-sub">Même calibre</div>
+              </div>
+            </li>
+          </ol>
+          <div class="pop-note pop-note-success">✅ <strong>7/7 piliers + quota segment</strong> = <strong>2% de remise</strong> sur tout le CA mensuel du client !</div>
+        `,
       },
       ar: {
-        title: 'الأركان الـ 7 الأساسية وقاعدة شرط الحد الأدنى MTO (خصم 2%)',
-        desc: "لكي يستفيد صاحب المحل (البقال) من خصم MSL البالغ 2% على كامل فاتورته الشهرية، تشترط الشركة إلزامياً تفعيل مادة واحدة على الأقل في كل ركن من الأركان الاستراتيجية الـ 7 وبلوغ شرط الحد الأدنى الرسمي للطلبية (MTO - Minimum To Order) من نفس الصنف :\n" +
-          "1. زيوت المائدة (HT) : 6 لتر على الأقل من نفس الصنف (مثلاً: شراء 5 لتر فقط لا يحتسب ولا يؤهل الركن، فالحد الأدنى هو 6 لتر).\n" +
-          "2. زيت الزيتون (HO) : 3 لتر على الأقل من نفس الصنف.\n" +
-          "3. فاميليا (Familia) : 1 كغ على الأقل من نفس الصنف.\n" +
-          "4. ليدا (LEDDA) : 1 كغ على الأقل من نفس الصنف.\n" +
-          "5. طاووس (Taous) : 900 غ على الأقل من نفس الصنف والعبير.\n" +
-          "6. الكف (El Ekef) : 2.7 كغ على الأقل من نفس الصنف والعبير.\n" +
-          "7. المنجل (El Menjel) : 2.7 كغ على الأقل من نفس الصنف.\n" +
-          "تحقيق هذه الأركان الـ 7 مع كوتا الصنف هو الذي يمنح البقال خصم الـ 2%، وهو أقوى حجة تفاوضية للبائع !",
+        title: 'الأركان الـ 7 الأساسية وشرط MTO — خصم 2%',
+        html: () => `
+          <p class="pop-lead">للاستفادة من <strong>خصم MSL بنسبة 2%</strong> على كامل الفاتورة الشهرية، يجب تحقيق كوتا الصنف <strong>مع</strong> تفعيل مادة واحدة على الأقل في كل ركن وفق الحد الأدنى الرسمي (<strong>MTO</strong>) من نفس الصنف:</p>
+          <ol class="pop-list">
+            <li>
+              <span class="pop-num">1</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">زيوت المائدة (HT)</span><span class="pop-badge">≥ 6 لتر</span></div>
+                <div class="pop-item-sub">من نفس الصنف</div>
+                <div class="pop-item-warn">⚠️ مثال: شراء 5 لتر فقط لا يُحتسب ولا يؤهّل هذا الركن.</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">2</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">زيت الزيتون (HO)</span><span class="pop-badge">≥ 3 لتر</span></div>
+                <div class="pop-item-sub">من نفس الصنف</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">3</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">فاميليا (Familia)</span><span class="pop-badge">≥ 1 كغ</span></div>
+                <div class="pop-item-sub">من نفس الصنف</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">4</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">اللذة (LEDDA)</span><span class="pop-badge">≥ 1 كغ</span></div>
+                <div class="pop-item-sub">من نفس الصنف</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">5</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">طاووس (Taous)</span><span class="pop-badge">≥ 900 غ</span></div>
+                <div class="pop-item-sub">من نفس الصنف والعبير</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">6</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">الكف (El Ekef)</span><span class="pop-badge">≥ 2.7 كغ</span></div>
+                <div class="pop-item-sub">من نفس الصنف والعبير</div>
+              </div>
+            </li>
+            <li>
+              <span class="pop-num">7</span>
+              <div class="pop-item-body">
+                <div class="pop-item-head"><span class="pop-item-title">المنجل (El Menjel)</span><span class="pop-badge">≥ 2.7 كغ</span></div>
+                <div class="pop-item-sub">من نفس الصنف</div>
+              </div>
+            </li>
+          </ol>
+          <div class="pop-note pop-note-success">✅ تحقيق <strong>الأركان الـ 7 + كوتا الصنف</strong> يمنح البقال <strong>خصم 2%</strong> — أقوى حجة تفاوضية للبائع!</div>
+        `,
       },
     },
     modal_remaining_score: {
       fr: {
-        title: 'Références Restantes pour la Remise 2% du Client',
-        desc: "Nombre d'articles prioritaires (MSL) restant à commander par ce magasin pour valider 100% de son quota et débloquer sa Remise MSL de 2% sur sa facture du mois.",
+        title: 'Références Restantes — Remise 2%',
+        html: (ctx) => `
+          <p class="pop-lead">${ctx ? `Il manque encore <strong>${ctx.mslRem} article(s) MSL</strong> à ce magasin pour valider 100% de son quota.` : "Nombre d'articles prioritaires (MSL) restant à commander pour valider 100% du quota."}</p>
+          <div class="pop-note pop-note-success">Une fois à 0 restant (avec les 7 piliers MTO), le client débloque sa <strong>Remise de 2%</strong> sur le mois.</div>
+        `,
       },
       ar: {
-        title: 'المواد المتبقية لتمكين المحل من خصم 2%',
-        desc: 'عدد المواد الاستراتيجية المتبقية لهذا المحل ليحقق 100% من الكوتا المطلوبة، مما يُكسب صاحب المحل خصم MSL بنسبة 2% على مجموع مشترياته الشهرية.',
+        title: 'المواد المتبقية لخصم 2%',
+        html: (ctx) => `
+          <p class="pop-lead">${ctx ? `ينقص هذا المحل <strong>${ctx.mslRem} منتجاً إلزامياً</strong> لإكمال 100% من الكوتا المطلوبة.` : 'عدد المواد الاستراتيجية المتبقية للمحل لتحقيق 100% من الكوتا المطلوبة.'}</p>
+          <div class="pop-note pop-note-success">عند الوصول إلى 0 متبقٍ (مع الأركان الـ 7)، يستفيد البقال من <strong>خصم 2%</strong> على مجموع مشترياته الشهرية.</div>
+        `,
       },
     },
     modal_bought_skus: {
       fr: {
-        title: 'Articles Commandés au Catalogue (Tonnage en Kg)',
-        desc: 'Totalité des articles commandés par ce magasin dans le catalogue avec les volumes livrés en Kilogrammes (Tonnage). 22 articles valident directement le quota MSL et 12 articles additionnels apportent du tonnage complémentaire hors quota.',
+        title: 'Articles Commandés (Tonnage Kg)',
+        html: (ctx) => `
+          <p class="pop-lead">Liste complète des articles achetés par ce magasin avec les volumes livrés en <strong>Kg</strong> :</p>
+          ${ctx ? `
+          <ul class="pop-bullets">
+            <li><strong>${ctx.mslAct} articles</strong> valident directement le quota MSL.</li>
+            <li><strong>${ctx.extraBought} articles additionnels</strong> apportent du volume hors quota.</li>
+          </ul>` : ''}
+        `,
       },
       ar: {
-        title: 'المنتجات المطلوبة من الكتالوج (الحجم بالكيلوغرام / الطناج)',
-        desc: 'جميع المواد التي طلبها هذا المحل من الكتالوج العام مع الكميات المباعة بالكيلوغرام / الطناج (Tonnage/Kg). 22 مادة منها محتسبة في كوتا MSL و 12 مادة إضافية خارج الكوتا تساهم في رفع المبيعات الإجمالية.',
+        title: 'المنتجات المطلوبة (الحجم بالكيلوغرام)',
+        html: (ctx) => `
+          <p class="pop-lead">جميع المواد التي طلبها هذا المحل من الكتالوج مع الكميات المباعة بالكيلوغرام (<strong>Tonnage</strong>):</p>
+          ${ctx ? `
+          <ul class="pop-bullets">
+            <li><strong>${ctx.mslAct} مادة</strong> محتسبة مباشرة ضمن كوتا MSL.</li>
+            <li><strong>${ctx.extraBought} مادة إضافية</strong> خارج الكوتا ترفع المبيعات الإجمالية.</li>
+          </ul>` : ''}
+        `,
       },
     },
     modal_missing_skus: {
       fr: {
-        title: 'Articles Non Détenus au Catalogue (74)',
-        desc: 'Articles du catalogue non commandés par ce client (74 sur 108). Seules 18 références spécifiques sont obligatoires pour valider les 100% MSL, le reste correspond à des ventes complémentaires optionnelles.',
+        title: 'Articles Non Détenus au Catalogue',
+        html: (ctx) => `
+          <p class="pop-lead">${ctx ? `<strong>${ctx.totalMissing} articles</strong> du catalogue (${ctx.totalCatalog} au total) n'ont pas encore été commandés par ce client :` : "Articles du catalogue qui n'ont pas encore été commandés par ce client :"}</p>
+          ${ctx ? `
+          <ul class="pop-bullets">
+            <li><strong>${ctx.mslRem} obligatoires</strong> pour atteindre les 100% MSL.</li>
+            <li><strong>${ctx.optionalMissing} optionnels</strong> (ventes complémentaires).</li>
+          </ul>` : ''}
+        `,
       },
       ar: {
-        title: 'المنتجات غير المطلوبة من الكتالوج (74)',
-        desc: 'المواد الـ 74 التي لم يطلبها هذا المحل من أصل 108 بالكتالوج. 18 مادة فقط منها هي المطلوبة إلزامياً لإكمال هدف الـ 100%، والـ 56 الباقية اختيارية.',
+        title: 'المنتجات غير المطلوبة من الكتالوج',
+        html: (ctx) => `
+          <p class="pop-lead">${ctx ? `<strong>${ctx.totalMissing} منتجاً</strong> من أصل ${ctx.totalCatalog} في الكتالوج لم يطلبها هذا المحل بعد:` : 'المنتجات المتوفرة في الكتالوج والتي لم يطلبها هذا المحل بعد:'}</p>
+          ${ctx ? `
+          <ul class="pop-bullets">
+            <li><strong>${ctx.mslRem} مادة إلزامية</strong> لإكمال هدف الـ 100%.</li>
+            <li><strong>${ctx.optionalMissing} مادة اختيارية</strong> لزيادة المبيعات.</li>
+          </ul>` : ''}
+        `,
       },
     },
     modal_pitch: {
       fr: {
         title: 'Articles Recommandés en Priorité',
-        desc: 'Ces articles sont les plus vendus chez les autres boutiques du même segment. Les proposer en premier permet de combler le quota MSL restant le plus rapidement possible.',
+        html: () => `
+          <p class="pop-lead">Sélection automatique des meilleures références à proposer en premier :</p>
+          <ul class="pop-bullets">
+            <li><strong>Piliers MTO manquants</strong> placés en tête pour débloquer la Remise 2%.</li>
+            <li><strong>Meilleures ventes des confrères</strong> du même segment pour conclure plus vite.</li>
+          </ul>
+        `,
       },
       ar: {
         title: 'أولويات البيع المقترحة',
-        desc: 'هذه أكثر المنتجات طلباً لدى باقي المحلات من نفس الصنف والتي لا توجد لدى هذا المحل. اقتراحها أولاً هو أسرع وسيلة لإكمال كوتا الـ 18 منتجاً المتبقية.',
+        html: () => `
+          <p class="pop-lead">اختيار تلقائي لأفضل المنتجات التي يُنصح باقتراحها أولاً:</p>
+          <ul class="pop-bullets">
+            <li>تقديم <strong>الأركان الـ 7 الناقصة (MTO)</strong> أولاً لتأهيل خصم 2%.</li>
+            <li>ترتيب حسب <strong>الأكثر طلباً لدى محلات نفس الصنف</strong> لتسهيل الإقناع.</li>
+          </ul>
+        `,
       },
     },
   };
@@ -373,7 +659,9 @@
     allSkus: [],
     fileName: '',
     vendors: [],
+    vendorStats: new Map(),
     activeVendor: 'ALL',
+    vendorSearchQuery: '',
     pinnedVendor: localStorage.getItem('vento_pinned_vendor') || null,
     activeTab: 'clients',
     theme: localStorage.getItem('vento_theme') || 'dark',
@@ -424,6 +712,9 @@
     vendorSelect: document.getElementById('vendorSelect'),
     btnSetDefaultVendor: document.getElementById('btnSetDefaultVendor'),
     starBtnText: document.getElementById('starBtnText'),
+    vendorSearchInput: document.getElementById('vendorSearchInput'),
+    btnClearVendorSearch: document.getElementById('btnClearVendorSearch'),
+    vendorSearchCount: document.getElementById('vendorSearchCount'),
     vendorPillList: document.getElementById('vendorPillList'),
 
     // View tabs
@@ -591,7 +882,7 @@
       id: 'LEDDA',
       brand: 'LEDDA',
       nameFr: 'LEDDA',
-      nameAr: 'ليدا',
+      nameAr: 'اللذة',
       icon: '🧈',
       mto: 1.0,
       mtoDisplayFr: '1 Kg',
@@ -696,6 +987,7 @@
 
     // Update placeholders
     dom.clientSearchInput.placeholder = t.searchPlaceholder;
+    if (dom.vendorSearchInput) dom.vendorSearchInput.placeholder = t.vendorSearchPlaceholder;
     if (dom.skuSearchInput) dom.skuSearchInput.placeholder = t.skuSearchPlaceholder;
     if (dom.modalActiveSkusSearch) dom.modalActiveSkusSearch.placeholder = t.modalSearchOrderedPlaceholder;
     if (dom.modalMissingSkusSearch) dom.modalMissingSkusSearch.placeholder = t.modalSearchMissingPlaceholder;
@@ -745,6 +1037,29 @@
     }
   }
 
+  function getPopoverClientContext() {
+    const client = state.selectedClientForModal;
+    if (!client) return null;
+    const target = client.msl_act + client.sku_rem;
+    const totalCatalog = state.allSkus.length;
+    const totalBought = Object.keys(client.skus || {}).length;
+    const extraBought = Math.max(0, totalBought - client.msl_act);
+    const totalMissing = Math.max(0, totalCatalog - totalBought);
+    const optionalMissing = Math.max(0, totalMissing - client.sku_rem);
+    return {
+      segment: client.segment,
+      target,
+      mslAct: client.msl_act,
+      mslRem: client.sku_rem,
+      taux: client.taux_act.toFixed(1),
+      totalCatalog,
+      totalBought,
+      extraBought,
+      totalMissing,
+      optionalMissing,
+    };
+  }
+
   function togglePopover(anchorBtn, key) {
     if (state.activePopover === anchorBtn) {
       closePopover();
@@ -755,8 +1070,14 @@
     if (!exp) return;
 
     const langData = exp[state.lang] || exp.fr;
+    const ctx = getPopoverClientContext();
     dom.popoverTitle.textContent = langData.title;
-    dom.popoverContent.textContent = langData.desc;
+    if (typeof langData.html === 'function') {
+      dom.popoverContent.innerHTML = langData.html(ctx);
+    } else {
+      dom.popoverContent.textContent = langData.desc || '';
+    }
+    dom.popoverContent.scrollTop = 0;
 
     // Position popover relative to viewport (since position: fixed)
     const rect = anchorBtn.getBoundingClientRect();
@@ -772,13 +1093,17 @@
     if (top + popRect.height > window.innerHeight - 12) {
       top = Math.max(12, rect.top - popRect.height - 8);
     }
+    // Clamp so it never overflows the bottom edge even on very short viewports
+    if (top + popRect.height > window.innerHeight - 12) {
+      top = Math.max(12, window.innerHeight - popRect.height - 12);
+    }
 
     let left = isRtl ? (rect.right - popRect.width) : rect.left;
 
     // Boundary check
     if (left < 12) left = 12;
     if (left + popRect.width > window.innerWidth - 12) {
-      left = window.innerWidth - popRect.width - 12;
+      left = Math.max(12, window.innerWidth - popRect.width - 12);
     }
 
     dom.infoPopover.style.top = `${top}px`;
@@ -914,6 +1239,7 @@
       st.ca += r.ca_ttc;
     });
 
+    state.vendorStats = vendorMap;
     state.vendors = Array.from(vendorMap.keys()).sort((a, b) => vendorMap.get(b).ca - vendorMap.get(a).ca);
 
     if (state.pinnedVendor && state.vendors.includes(state.pinnedVendor)) {
@@ -936,6 +1262,11 @@
 
     dom.dropZoneSection.classList.add('hidden');
     dom.mainWorkspace.classList.remove('hidden');
+
+    state.vendorSearchQuery = '';
+    if (dom.vendorSearchInput) dom.vendorSearchInput.value = '';
+    if (dom.btnClearVendorSearch) dom.btnClearVendorSearch.classList.add('hidden');
+    if (dom.vendorSearchCount) dom.vendorSearchCount.classList.add('hidden');
 
     populateVendorDropdown();
     renderVendorPills();
@@ -1033,24 +1364,136 @@
     }
 
     state.vendors.forEach((v) => {
-      const vRecords = state.records.filter((r) => r.vendeur === v);
-      const vCA = vRecords.reduce((acc, r) => acc + r.ca_ttc, 0);
+      const vStat = state.vendorStats.get(v) || { count: 0, ca: 0 };
       const opt = document.createElement('option');
       opt.value = v;
       opt.textContent = state.lang === 'ar'
-        ? `${v} (${vRecords.length} محل — ${fmt.currency(vCA)})`
-        : `${v} (${vRecords.length} clients — ${fmt.currency(vCA)})`;
+        ? `${v} (${vStat.count} محل — ${fmt.currency(vStat.ca)})`
+        : `${v} (${vStat.count} clients — ${fmt.currency(vStat.ca)})`;
       dom.vendorSelect.appendChild(opt);
     });
 
     dom.vendorSelect.value = state.activeVendor;
   }
 
+  function normalizeVendorSearch(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[-_.,/'’]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function phoneticVendorToken(token) {
+    return token
+      .replace(/ou/g, 'o')
+      .replace(/ph/g, 'f')
+      .replace(/y/g, 'i')
+      .replace(/([a-z])\1+/g, '$1')
+      .replace(/e$/g, '');
+  }
+
+  function boundedEditDistance(a, b) {
+    if (a === b) return 0;
+    const m = a.length;
+    const n = b.length;
+    if (Math.abs(m - n) > 2) return 3;
+    const dp = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      let prev = dp[0];
+      dp[0] = i;
+      for (let j = 1; j <= n; j++) {
+        const temp = dp[j];
+        dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j], dp[j - 1]);
+        prev = temp;
+      }
+    }
+    return dp[n];
+  }
+
+  function scoreVendorMatch(vendor, rawQuery) {
+    const normQ = normalizeVendorSearch(rawQuery);
+    if (!normQ) return 0;
+    const normV = normalizeVendorSearch(vendor);
+    if (normV === normQ) return 1000;
+    if (normV.includes(normQ)) return 900;
+
+    const qTokens = normQ.split(' ').filter(Boolean);
+    const vTokens = normV.split(' ').filter(Boolean);
+    const compactV = normV.replace(/\s+/g, '');
+    const compactQ = normQ.replace(/\s+/g, '');
+    if (qTokens.length > 1 && compactV.includes(compactQ)) return 850;
+
+    const vPhonetics = vTokens.map(phoneticVendorToken);
+    const compactPhoneticV = phoneticVendorToken(compactV);
+
+    let totalScore = 0;
+    for (const qt of qTokens) {
+      const qp = phoneticVendorToken(qt);
+      let best = 0;
+
+      for (let i = 0; i < vTokens.length; i++) {
+        const vt = vTokens[i];
+        const vp = vPhonetics[i];
+        if (vt === qt) { best = Math.max(best, 100); break; }
+        if (vt.startsWith(qt)) { best = Math.max(best, 90); continue; }
+        if (vt.includes(qt)) { best = Math.max(best, 80); continue; }
+        if (qp.length >= 2 && vp === qp) { best = Math.max(best, 85); continue; }
+        if (qp.length >= 2 && vp.startsWith(qp)) { best = Math.max(best, 75); continue; }
+        if (qp.length >= 3 && vp.includes(qp)) { best = Math.max(best, 65); continue; }
+
+        const maxDist = qt.length >= 7 ? 2 : qt.length >= 4 ? 1 : 0;
+        if (maxDist > 0) {
+          const d1 = boundedEditDistance(qt, vt.slice(0, Math.min(vt.length, qt.length + 1)));
+          const d2 = boundedEditDistance(qp, vp.slice(0, Math.min(vp.length, qp.length + 1)));
+          const d = Math.min(d1, d2);
+          if (d <= maxDist) {
+            best = Math.max(best, 60 - d * 15);
+          }
+        }
+      }
+
+      if (best === 0 && qTokens.length > 1 && (compactV.includes(qt) || (qp.length >= 3 && compactPhoneticV.includes(qp)))) {
+        best = 55;
+      }
+
+      if (best === 0) return -1;
+      totalScore += best;
+    }
+
+    return totalScore / qTokens.length;
+  }
+
+  function getFilteredVendors() {
+    const q = normalizeVendorSearch(state.vendorSearchQuery);
+    if (!q) return state.vendors;
+    return state.vendors
+      .map((v, idx) => ({ v, idx, score: scoreVendorMatch(v, q) }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score || a.idx - b.idx)
+      .map((item) => item.v);
+  }
+
   function renderVendorPills() {
     dom.vendorPillList.innerHTML = '';
+    dom.vendorPillList.scrollLeft = 0;
     const clientWord = state.lang === 'ar' ? 'محل' : 'clients';
+    const t = i18n[state.lang] || i18n.fr;
+    const query = normalizeVendorSearch(state.vendorSearchQuery);
+    const filteredVendors = getFilteredVendors();
 
-    if (state.vendors.length > 1) {
+    if (dom.vendorSearchCount) {
+      if (query) {
+        dom.vendorSearchCount.textContent = `${filteredVendors.length} / ${state.vendors.length}`;
+        dom.vendorSearchCount.classList.remove('hidden');
+      } else {
+        dom.vendorSearchCount.classList.add('hidden');
+      }
+    }
+
+    if (!query && state.vendors.length > 1) {
       const pillAll = document.createElement('div');
       pillAll.className = `vendor-pill ${state.activeVendor === 'ALL' ? 'active' : ''}`;
       pillAll.innerHTML = `<span>${state.lang === 'ar' ? 'جميع البائعين' : 'Tous'}</span> <span class="vendor-pill-badge">${state.records.length} ${clientWord}</span>`;
@@ -1058,17 +1501,60 @@
       dom.vendorPillList.appendChild(pillAll);
     }
 
-    state.vendors.forEach((v) => {
-      const vRecords = state.records.filter((r) => r.vendeur === v);
+    if (filteredVendors.length === 0) {
+      const emptyEl = document.createElement('span');
+      emptyEl.className = 'vendor-no-match';
+      emptyEl.textContent = t.noVendorFound;
+      dom.vendorPillList.appendChild(emptyEl);
+      return;
+    }
+
+    filteredVendors.forEach((v) => {
+      const vStat = state.vendorStats.get(v) || { count: 0 };
       const isPinned = state.pinnedVendor === v;
       const pill = document.createElement('div');
       pill.className = `vendor-pill ${state.activeVendor === v ? 'active' : ''}`;
       pill.innerHTML = `
         <span>${isPinned ? '⭐ ' : ''}${v}</span>
-        <span class="vendor-pill-badge">${vRecords.length} ${clientWord}</span>
+        <span class="vendor-pill-badge">${vStat.count} ${clientWord}</span>
       `;
       pill.addEventListener('click', () => switchVendor(v));
       dom.vendorPillList.appendChild(pill);
+    });
+  }
+
+  if (dom.vendorSearchInput) {
+    dom.vendorSearchInput.addEventListener('input', (e) => {
+      state.vendorSearchQuery = e.target.value;
+      if (dom.btnClearVendorSearch) {
+        if (state.vendorSearchQuery) dom.btnClearVendorSearch.classList.remove('hidden');
+        else dom.btnClearVendorSearch.classList.add('hidden');
+      }
+      renderVendorPills();
+    });
+
+    dom.vendorSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const matches = getFilteredVendors();
+        if (matches.length > 0) {
+          switchVendor(matches[0]);
+        }
+      } else if (e.key === 'Escape') {
+        dom.vendorSearchInput.value = '';
+        state.vendorSearchQuery = '';
+        if (dom.btnClearVendorSearch) dom.btnClearVendorSearch.classList.add('hidden');
+        renderVendorPills();
+      }
+    });
+  }
+
+  if (dom.btnClearVendorSearch) {
+    dom.btnClearVendorSearch.addEventListener('click', () => {
+      dom.vendorSearchInput.value = '';
+      state.vendorSearchQuery = '';
+      dom.btnClearVendorSearch.classList.add('hidden');
+      renderVendorPills();
+      dom.vendorSearchInput.focus();
     });
   }
 
@@ -1564,21 +2050,20 @@
           ? '✅ 7 / 7 أركان محققة وفق شرط MTO • المحل مؤهل لخصم 2% للبقال'
           : '✅ 7 / 7 Piliers MTO Validés • Magasin Éligible Remise 2%';
       } else {
-        const detailsList = nonValidPillars
-          .map((p) => {
-            const pName = state.lang === 'ar' ? p.nameAr : p.nameFr;
-            const mtoReq = state.lang === 'ar' ? p.mtoDisplayAr : p.mtoDisplayFr;
-            if (p.status === 'insufficient') {
-              return `${pName} (${fmt.tonnage(p.maxQty)} &lt; ${mtoReq})`;
-            }
-            return `${pName} (${state.lang === 'ar' ? 'غير مطلوب' : 'Non commandé'})`;
-          })
-          .join('، ');
-
-        dom.modalPillarsStatusBadge.className = 'pillars-status-badge incomplete';
-        dom.modalPillarsStatusBadge.innerHTML = state.lang === 'ar'
-          ? `⚠️ ${validPillarsCount} / 7 محققة • ينقصه / غير كافٍ: <strong>${detailsList}</strong> لتأهيل الخصم`
-          : `⚠️ ${validPillarsCount} / 7 Piliers MTO • Manque / Insuffisant : <strong>${detailsList}</strong>`;
+        const missingCount = nonValidPillars.filter((p) => p.status === 'missing').length;
+        const insuffCount = nonValidPillars.filter((p) => p.status === 'insufficient').length;
+        const summaryParts = [];
+        if (state.lang === 'ar') {
+          if (missingCount > 0) summaryParts.push(`${missingCount} غير مطلوب`);
+          if (insuffCount > 0) summaryParts.push(`${insuffCount} أقل من MTO`);
+          dom.modalPillarsStatusBadge.className = 'pillars-status-badge incomplete';
+          dom.modalPillarsStatusBadge.innerHTML = `⚠️ <strong>${validPillarsCount} / 7</strong> محققة • ${summaryParts.join(' • ')}`;
+        } else {
+          if (missingCount > 0) summaryParts.push(`${missingCount} manquant(s)`);
+          if (insuffCount > 0) summaryParts.push(`${insuffCount} sous MTO`);
+          dom.modalPillarsStatusBadge.className = 'pillars-status-badge incomplete';
+          dom.modalPillarsStatusBadge.innerHTML = `⚠️ <strong>${validPillarsCount} / 7</strong> validés • ${summaryParts.join(' • ')}`;
+        }
       }
     }
 
@@ -1673,8 +2158,8 @@
           const p = sku.belongsToPillar;
           const pillarTag = p
             ? (state.lang === 'ar'
-                ? `<span class="pitch-tag" style="background:var(--warning-subtle); color:var(--warning); margin-right:6px;">⭐ ركن مشروط MTO (${p.nameAr} ≥ ${p.mtoDisplayAr})</span>`
-                : `<span class="pitch-tag" style="background:var(--warning-subtle); color:var(--warning); margin-left:6px;">⭐ Pilier MTO (${p.nameFr} ≥ ${p.mtoDisplayFr})</span>`)
+                ? `<span class="pitch-tag" style="background:var(--warning-bg); color:var(--warning); margin-right:6px;">⭐ ركن مشروط MTO (${p.nameAr} ≥ ${p.mtoDisplayAr})</span>`
+                : `<span class="pitch-tag" style="background:var(--warning-bg); color:var(--warning); margin-left:6px;">⭐ Pilier MTO (${p.nameFr} ≥ ${p.mtoDisplayFr})</span>`)
             : '';
           const pitchDesc = p
             ? (state.lang === 'ar'
@@ -2178,13 +2663,23 @@
   let deferredInstallPrompt = null;
 
   function setupOfflinePwa() {
-    // Register offline Service Worker
+    // On localhost, unregister any old Service Worker and clear caches so updates show immediately
+    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-          console.warn('ServiceWorker registration skipped:', err);
+      if (isLocalhost) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((reg) => reg.unregister());
         });
-      });
+        if ('caches' in window) {
+          caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
+        }
+      } else {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch((err) => {
+            console.warn('ServiceWorker registration skipped:', err);
+          });
+        });
+      }
     }
 
     const isStandalone =

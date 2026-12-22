@@ -4,7 +4,7 @@
  * so the app runs 100% offline on mobile phones after first visit.
  */
 
-const CACHE_NAME = 'vento-msl-offline-v1';
+const CACHE_NAME = 'vento-msl-offline-v5';
 
 const CORE_ASSETS = [
   './',
@@ -21,7 +21,15 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(CORE_ASSETS);
+      return Promise.all(
+        CORE_ASSETS.map((asset) =>
+          fetch(new Request(asset, { cache: 'reload' })).then((res) => {
+            if (res && res.status === 200) {
+              return cache.put(asset, res);
+            }
+          })
+        )
+      );
     }).then(() => self.skipWaiting())
   );
 });
@@ -43,14 +51,36 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Cache-first with background update (Stale-While-Revalidate) for same-origin and Google Fonts
+  // Never serve stale cached assets during local development
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+    return;
+  }
+
   const isSameOrigin = url.origin === self.location.origin;
   const isGoogleFonts = url.hostname.includes('googleapis.com') || url.hostname.includes('gstatic.com');
 
-  if (isSameOrigin || isGoogleFonts) {
+  if (isSameOrigin) {
+    // Network-first for app shell so updates show immediately when online,
+    // falling back to cache when offline.
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) => {
-        return cache.match(event.request, { ignoreSearch: isSameOrigin }).then((cachedResponse) => {
+        return fetch(event.request, { cache: 'no-cache' })
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.status === 200) {
+              cache.put(event.request, networkResponse.clone());
+            }
+            return networkResponse;
+          })
+          .catch(() => cache.match(event.request, { ignoreSearch: true }));
+      })
+    );
+    return;
+  }
+
+  if (isGoogleFonts) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) => {
+        return cache.match(event.request).then((cachedResponse) => {
           const networkFetch = fetch(event.request)
             .then((networkResponse) => {
               if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
@@ -60,7 +90,6 @@ self.addEventListener('fetch', (event) => {
             })
             .catch(() => cachedResponse);
 
-          // Return cached copy immediately for instant offline loading, fallback to network
           return cachedResponse || networkFetch;
         });
       })
