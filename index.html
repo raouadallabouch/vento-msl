@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Vento MSL">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=7">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=7">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=8">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=8">
   <title>Vento MSL | Suivi de Distribution Terrain</title>
 
   <!-- Google Fonts: Plus Jakarta Sans + Cairo (Arabic) + JetBrains Mono -->
@@ -37,7 +37,15 @@
     <header class="top-nav">
       <div class="nav-left">
         <div class="brand-logo">
-          <span class="brand-title">VENTO <span class="brand-badge">MSL</span></span>
+          <span class="brand-title">
+            <svg class="brand-mark" viewBox="0 0 512 512" width="20" height="20" aria-hidden="true">
+              <polygon points="256,48 352,144 256,240 160,144" fill="#22c55e"/>
+              <polygon points="368,160 464,256 368,352 272,256" fill="currentColor"/>
+              <polygon points="256,272 352,368 256,464 160,368" fill="currentColor"/>
+              <polygon points="144,160 240,256 144,352 48,256" fill="currentColor"/>
+            </svg>
+            VENTO <span class="brand-badge">MSL</span>
+          </span>
           <span class="brand-subtitle" data-i18n="appSubtitle">Pilotage Commercial & Couverture Terrain</span>
         </div>
       </div>

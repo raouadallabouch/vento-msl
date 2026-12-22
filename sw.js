@@ -4,7 +4,7 @@
  * so the app runs 100% offline on mobile phones after first visit.
  */
 
-const CACHE_NAME = 'vento-msl-offline-v7';
+const CACHE_NAME = 'vento-msl-offline-v8';
 
 const CORE_ASSETS = [
   './',
