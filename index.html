@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark" dir="ltr">
+<html lang="ar" data-theme="dark" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -19,7 +19,7 @@
     (function () {
       try {
         var t = localStorage.getItem('vento_theme') || 'dark';
-        var l = localStorage.getItem('vento_lang') || 'fr';
+        var l = localStorage.getItem('vento_lang') || 'ar';
         document.documentElement.setAttribute('data-theme', t);
         document.documentElement.setAttribute('lang', l);
         document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
@@ -66,8 +66,9 @@
       <polygon points="144,160 240,256 144,352 48,256" fill="currentColor"/>
     </svg>
     <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
-    <div id="loaderMessage" class="loader-text">Chargement...</div>
+    <div id="loaderMessage" class="loader-text">جاري التحميل...</div>
   </div>
+  <script>try{if(localStorage.getItem('vento_lang')==='fr'){var lm=document.getElementById('loaderMessage');if(lm)lm.textContent='Chargement...';}}catch(e){}</script>
 
   <!-- App Layout: Persistent Docked Sidebar on Desktop (>1024px) + Slide Drawer on Mobile/Tablet -->
   <div id="app" class="app-layout">
@@ -621,6 +622,6 @@
 
   <!-- Deferred Non-Blocking Scripts -->
   <script src="libs/xlsx.full.min.js" defer></script>
-  <script src="app.js?v=18" defer></script>
+  <script src="app.js?v=19" defer></script>
 </body>
 </html>

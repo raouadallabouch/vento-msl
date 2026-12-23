@@ -600,7 +600,7 @@
     pinnedVendor: localStorage.getItem('vento_pinned_vendor') || null,
     activeTab: 'clients',
     theme: localStorage.getItem('vento_theme') || 'dark',
-    lang: localStorage.getItem('vento_lang') || 'fr',
+    lang: localStorage.getItem('vento_lang') || 'ar',
 
     // Client tab filters
     searchQuery: '',
