@@ -4,7 +4,7 @@
  * so the app runs 100% offline on mobile phones after first visit.
  */
 
-const CACHE_NAME = 'vento-msl-offline-v21';
+const CACHE_NAME = 'vento-msl-offline-v23';
 
 const CORE_ASSETS = [
   './',
@@ -72,7 +72,15 @@ self.addEventListener('fetch', (event) => {
             }
             return networkResponse;
           })
-          .catch(() => cache.match(event.request, { ignoreSearch: true }));
+          .catch(() =>
+            cache.match(event.request, { ignoreSearch: true }).then((cached) => {
+              if (cached) return cached;
+              if (event.request.mode === 'navigate') {
+                return cache.match('./index.html');
+              }
+              return undefined;
+            })
+          );
       })
     );
     return;

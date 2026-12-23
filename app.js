@@ -24,7 +24,6 @@
       pinProfile: 'Mémoriser mon profil',
       pinnedProfile: 'Profil par défaut (Mémorisé)',
       tabClients: 'Clients & Ventes',
-      tabCatalog: 'Catalogue SKUs',
       tabLeaderboard: 'Classement Agence',
       navClientsShort: 'Clients',
       navProfileShort: 'Profil',
@@ -75,18 +74,6 @@
       btnReset: 'Réinitialiser les filtres',
       btnPrev: 'Précédent',
       btnNext: 'Suivant',
-      skuMatrixTitle: 'Matrice de Couverture des Références (MSL)',
-      skuMatrixDesc: 'Analyse de la pénétration de chaque article dans le portefeuille du vendeur sélectionné.',
-      catHuiles: 'Huiles',
-      catEntretien: 'Entretien',
-      catSoins: 'Soins & Hygiène',
-      catAlim: 'Alimentaire',
-      thProduct: 'Produit / Référence',
-      thCategory: 'Famille',
-      thBuyers: 'Magasins Acheteurs',
-      thPenetration: 'Taux de Pénétration',
-      thTotalSales: 'Volume / Tonnage (Kg)',
-      thStatus: 'Statut',
       leaderboardTitle: "Classement des Vendeurs de l'Agence",
       leaderboardDesc: "Comparatif de performance globale du chiffre d'affaires et de taux MSL.",
       modalVendor: 'Vendeur :',
@@ -115,7 +102,6 @@
       themeLight: 'Mode Clair',
       loadingApp: 'Chargement...',
       loadingFile: 'Analyse du fichier Excel...',
-      skuSearchPlaceholder: 'Filtrer les articles...',
     },
     ar: {
       appSubtitle: 'التتبع التجاري وتغطية نقاط البيع',
@@ -129,7 +115,6 @@
       pinProfile: 'حفظ كحسابي الافتراضي',
       pinnedProfile: 'حسابي الافتراضي (محفوظ)',
       tabClients: 'الزبناء والمبيعات',
-      tabCatalog: 'دليل المنتجات',
       tabLeaderboard: 'ترتيب الوكالة',
       navClientsShort: 'الزبناء',
       navProfileShort: 'حسابي',
@@ -180,18 +165,6 @@
       btnReset: 'إعادة ضبط التصفية',
       btnPrev: 'السابق',
       btnNext: 'التالي',
-      skuMatrixTitle: 'تغطية المنتجات الإلزامية (MSL)',
-      skuMatrixDesc: 'تحليل نسبة انتشار ومبيعات كل منتج لدى محلات البائع المختار.',
-      catHuiles: 'الزيوت',
-      catEntretien: 'مواد التنظيف',
-      catSoins: 'العناية والنظافة',
-      catAlim: 'المواد الغذائية',
-      thProduct: 'المنتج / المرجع',
-      thCategory: 'الصنف',
-      thBuyers: 'المحلات المشترية',
-      thPenetration: 'نسبة الانتشار',
-      thTotalSales: 'الحجم الإجمالي / الطناج (كغ)',
-      thStatus: 'الحالة',
       leaderboardTitle: 'ترتيب بائعي الوكالة',
       leaderboardDesc: 'مقارنة الأداء الشامل في المبيعات ونسبة تفعيل المنتجات الإلزامية.',
       modalVendor: 'البائع :',
@@ -220,33 +193,10 @@
       themeLight: 'الوضع الفاتح',
       loadingApp: 'جاري التحميل...',
       loadingFile: 'جاري قراءة ملف الإكسيل...',
-      skuSearchPlaceholder: 'ابحث عن منتج...',
     },
   };
 
   const featureExplanations = {
-    vendor_selector: {
-      fr: {
-        title: 'Filtrage Vendeur',
-        html: () => `
-          <p class="pop-lead">Isole uniquement <strong>votre tournée</strong> parmi tous les vendeurs de l'agence.</p>
-          <ul class="pop-bullets">
-            <li>Utilisez la <strong>barre de recherche</strong> pour trouver rapidement un vendeur par nom ou prénom.</li>
-            <li>Cliquez sur l'<strong>étoile</strong> pour mémoriser votre profil par défaut à chaque ouverture.</li>
-          </ul>
-        `,
-      },
-      ar: {
-        title: 'اختيار البائع',
-        html: () => `
-          <p class="pop-lead">يتيح لك عزل <strong>محلاتك وزبنائك فقط</strong> من بين جميع بائعي الوكالة.</p>
-          <ul class="pop-bullets">
-            <li>استخدم <strong>خانة البحث</strong> للعثور بسرعة على أي بائع بالاسم أو النسب.</li>
-            <li>اضغط على <strong>النجمة</strong> لحفظ حسابك تلقائياً في المرات القادمة.</li>
-          </ul>
-        `,
-      },
-    },
     ca_ttc: {
       fr: {
         title: "Chiffre d'Affaires Réalisé",
@@ -305,15 +255,15 @@
       fr: {
         title: 'Opportunités Remise MSL — 2%',
         html: () => `
-          <p class="pop-lead">Magasins à qui il ne manque que <strong>1 à 3 références</strong> pour atteindre 100% de leur quota MSL.</p>
-          <div class="pop-note pop-note-success"><strong>Priorité absolue de visite :</strong> quelques articles suffisent pour débloquer la <strong>Remise de 2%</strong> sur toute la facture mensuelle du client !</div>
+          <p class="pop-lead">Magasins très proches de débloquer la <strong>Remise de 2%</strong> : il ne leur manque que <strong>1 à 3 articles</strong> pour atteindre leur quota, ou <strong>au moins 1 pilier MTO</strong> alors que le quota est déjà atteint.</p>
+          <div class="pop-note pop-note-success"><strong>Priorité absolue de visite :</strong> un petit complément de commande suffit pour activer la remise sur toute la facture mensuelle.</div>
         `,
       },
       ar: {
         title: 'فرص تأهيل المحلات لخصم 2%',
         html: () => `
-          <p class="pop-lead">محلات ينقصها <strong>من 1 إلى 3 منتجات فقط</strong> للوصول إلى 100% من هدف الكوتا الإلزامية.</p>
-          <div class="pop-note pop-note-success"><strong>أولوية قصوى للزيارة:</strong> إقناع البقال بإضافة هذه المواد القليلة يمنحه <strong>خصم 2%</strong> على كامل فاتورته الشهرية!</div>
+          <p class="pop-lead">محلات قريبة جداً من الاستفادة من <strong>خصم 2%</strong>: ينقصها <strong>1 إلى 3 منتجات فقط</strong> لإكمال الكوتا، أو حققت الكوتا وينقصها <strong>ركن MTO واحد على الأقل</strong>.</p>
+          <div class="pop-note pop-note-success"><strong>أولوية قصوى للزيارة:</strong> إضافة بسيطة تكفي لتفعيل الخصم على كامل فاتورة الشهر.</div>
         `,
       },
     },
@@ -321,25 +271,23 @@
       fr: {
         title: 'Segments et Quotas MSL',
         html: () => `
-          <p class="pop-lead">Chaque boutique est classée selon sa taille, ce qui fixe son quota obligatoire :</p>
-          <div class="pop-grid-2">
-            <div class="pop-stat-box"><strong>Segment A</strong><span class="pop-badge">40 SKUs</span></div>
-            <div class="pop-stat-box"><strong>Segment B</strong><span class="pop-badge">30 SKUs</span></div>
-            <div class="pop-stat-box"><strong>Segment C</strong><span class="pop-badge">20 SKUs</span></div>
-            <div class="pop-stat-box"><strong>Segment D</strong><span class="pop-badge">10 SKUs</span></div>
-          </div>
+          <p class="pop-lead">Chaque boutique est classée par taille commerciale (<strong>A, B, C, D</strong>), ce qui détermine son objectif MSL dans votre fichier de suivi :</p>
+          <ul class="pop-bullets">
+            <li><strong>Segment A & B :</strong> grands et moyens points de vente à quota élevé.</li>
+            <li><strong>Segment C & D :</strong> commerces de proximité à quota adapté.</li>
+          </ul>
+          <div class="pop-note">Le quota exact de chaque client est lu automatiquement depuis votre fichier Excel.</div>
         `,
       },
       ar: {
         title: 'أصناف المحلات وأهداف الكوتا',
         html: () => `
-          <p class="pop-lead">يُصنّف كل محل حسب حجمه، ويُحدَّد لكل صنف عدد المواد الإلزامية المطلوبة:</p>
-          <div class="pop-grid-2">
-            <div class="pop-stat-box"><strong>الصنف A</strong><span class="pop-badge">40 منتجاً</span></div>
-            <div class="pop-stat-box"><strong>الصنف B</strong><span class="pop-badge">30 منتجاً</span></div>
-            <div class="pop-stat-box"><strong>الصنف C</strong><span class="pop-badge">20 منتجاً</span></div>
-            <div class="pop-stat-box"><strong>الصنف D</strong><span class="pop-badge">10 منتجات</span></div>
-          </div>
+          <p class="pop-lead">يُصنّف كل محل حسب حجمه التجاري (<strong>A, B, C, D</strong>)، وهو ما يحدد هدف الكوتا الإلزامية في ملف التتبع:</p>
+          <ul class="pop-bullets">
+            <li><strong>الصنفان A و B:</strong> المحلات الكبرى والمتوسطة ذات الكوتا المرتفعة.</li>
+            <li><strong>الصنفان C و D:</strong> محلات القرب ذات الكوتا المناسبة لحجمها.</li>
+          </ul>
+          <div class="pop-note">يُقرأ هدف الكوتا الدقيق لكل محل تلقائياً من ملف الإكسيل.</div>
         `,
       },
     },
@@ -365,73 +313,25 @@
         `,
       },
     },
-    export: {
-      fr: {
-        title: 'Export Excel Vendeur',
-        html: () => `
-          <p class="pop-lead">Télécharge un fichier Excel propre contenant uniquement les clients du vendeur sélectionné :</p>
-          <ul class="pop-bullets">
-            <li><strong>Feuille 1 :</strong> synthèse KPIs & suivi clients.</li>
-            <li><strong>Feuille 2 :</strong> matrice complète des articles commandés.</li>
-          </ul>
-        `,
-      },
-      ar: {
-        title: 'تصدير ملف إكسيل للبائع',
-        html: () => `
-          <p class="pop-lead">تنزيل ملف إكسيل منظّم يحتوي فقط على محلات البائع المختار:</p>
-          <ul class="pop-bullets">
-            <li><strong>الورقة الأولى:</strong> ملخص الأداء وتتبع المحلات.</li>
-            <li><strong>الورقة الثانية:</strong> الجدول الكامل للمنتجات المطلوبة.</li>
-          </ul>
-        `,
-      },
-    },
-    sku_matrix: {
-      fr: {
-        title: 'Matrice de Pénétration MSL',
-        html: () => `
-          <p class="pop-lead">Analyse chaque article du catalogue sur votre portefeuille :</p>
-          <ul class="pop-bullets">
-            <li><strong>Taux de pénétration :</strong> part de vos magasins ayant acheté l'article.</li>
-            <li><strong>Volume (Kg) :</strong> tonnage cumulé livré.</li>
-            <li><strong>Filtre par famille :</strong> repère vite les gammes sous-représentées.</li>
-          </ul>
-        `,
-      },
-      ar: {
-        title: 'مصفوفة انتشار المنتجات MSL',
-        html: () => `
-          <p class="pop-lead">تحليل مفصّل لكل منتج في الكتالوج لدى محلاتك:</p>
-          <ul class="pop-bullets">
-            <li><strong>نسبة الانتشار:</strong> نسبة المحلات التي اشترت هذا المنتج.</li>
-            <li><strong>الحجم (كغ):</strong> مجموع الطناج المبيع.</li>
-            <li><strong>التصفية حسب العائلة:</strong> لاكتشاف الأصناف الضعيفة بسرعة.</li>
-          </ul>
-        `,
-      },
-    },
     leaderboard: {
       fr: {
-        title: "Classement des Vendeurs de l'Agence",
+        title: 'Votre Rang dans le Classement',
         html: () => `
-          <p class="pop-lead">Compare la performance de tous les vendeurs de l'agence sur :</p>
+          <p class="pop-lead">Affiche uniquement <strong>votre position réelle</strong> parmi l'ensemble des vendeurs présents dans le fichier, classés par <strong>Chiffre d'Affaires (CA TTC)</strong>.</p>
           <ul class="pop-bullets">
-            <li>Le <strong>Chiffre d'Affaires (CA TTC)</strong> total.</li>
-            <li>Le <strong>taux d'activation MSL</strong> moyen.</li>
+            <li><strong>Rang :</strong> votre classement global sur le total des vendeurs.</li>
+            <li><strong>CA TTC & MSL :</strong> vos indicateurs cumulés sur la tournée.</li>
           </ul>
-          <div class="pop-note">Cliquez sur n'importe quel vendeur pour afficher sa tournée.</div>
         `,
       },
       ar: {
-        title: 'ترتيب وتنافس بائعي الوكالة',
+        title: 'رتبتك في الترتيب العام',
         html: () => `
-          <p class="pop-lead">مقارنة شاملة لجميع بائعي الوكالة من حيث:</p>
+          <p class="pop-lead">يعرض <strong>ترتيبك الحقيقي</strong> فقط بين جميع البائعين الموجودين في الملف حسب إجمالي <strong>المبيعات (CA TTC)</strong>.</p>
           <ul class="pop-bullets">
-            <li>إجمالي <strong>رقم المعاملات (CA)</strong>.</li>
-            <li>معدل <strong>تفعيل المنتجات الإلزامية (MSL)</strong>.</li>
+            <li><strong>الرتبة:</strong> موقعك الفعلي من أصل مجموع البائعين.</li>
+            <li><strong>المبيعات و MSL:</strong> ملخص أدائك الشامل في الجولة.</li>
           </ul>
-          <div class="pop-note">اضغط على أي بائع لعرض تفاصيل جولته مباشرة.</div>
         `,
       },
     },
@@ -710,10 +610,6 @@
     currentPage: 1,
     pageSize: 35,
 
-    // Sku tab filters
-    skuSearchQuery: '',
-    skuCategoryFilter: 'ALL',
-
     // Modal SKU state
     modalSkuTab: 'ordered',
     modalSkuSearchQuery: '',
@@ -894,6 +790,38 @@
     },
   };
 
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) resolve();
+        else reject(new Error('Copy command failed'));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
   // =========================================================================
   // MONOCHROME SVG ICONS (No emojis anywhere)
   // =========================================================================
@@ -905,7 +833,7 @@
   };
 
   // =========================================================================
-  // 7 ESSENTIAL ELIGIBILITY PILLARS & MTO MECHANISM (October 2026 Direct Deployment Rules)
+  // 7 ESSENTIAL ELIGIBILITY PILLARS & MTO THRESHOLDS
   // =========================================================================
   const SEVEN_PILLARS = [
     {
@@ -1049,7 +977,7 @@
   function openSidebar() {
     if (!dom.appSidebar) return;
     dom.appSidebar.classList.add('open');
-    dom.appSidebar.setAttribute('aria-hidden', 'false');
+    dom.appSidebar.removeAttribute('aria-hidden');
     if (dom.sidebarBackdrop) {
       dom.sidebarBackdrop.classList.remove('hidden');
       requestAnimationFrame(() => dom.sidebarBackdrop.classList.add('open'));
@@ -1059,7 +987,11 @@
   function closeSidebar() {
     if (!dom.appSidebar) return;
     dom.appSidebar.classList.remove('open');
-    dom.appSidebar.setAttribute('aria-hidden', 'true');
+    if (window.innerWidth <= 1024) {
+      dom.appSidebar.setAttribute('aria-hidden', 'true');
+    } else {
+      dom.appSidebar.removeAttribute('aria-hidden');
+    }
     if (dom.sidebarBackdrop) {
       dom.sidebarBackdrop.classList.remove('open');
       setTimeout(() => {
@@ -1070,13 +1002,23 @@
     }
   }
 
+  window.addEventListener('resize', () => {
+    if (dom.appSidebar && window.innerWidth > 1024) {
+      dom.appSidebar.removeAttribute('aria-hidden');
+    }
+  }, { passive: true });
+
   if (dom.btnToggleSidebar) dom.btnToggleSidebar.addEventListener('click', openSidebar);
   if (dom.btnCloseSidebar) dom.btnCloseSidebar.addEventListener('click', closeSidebar);
   if (dom.sidebarBackdrop) dom.sidebarBackdrop.addEventListener('click', closeSidebar);
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (dom.appSidebar && dom.appSidebar.classList.contains('open')) {
+      if (dom.infoPopover && !dom.infoPopover.classList.contains('hidden')) {
+        closePopover();
+      } else if (dom.clientModal && !dom.clientModal.classList.contains('hidden')) {
+        closeClientModal();
+      } else if (dom.appSidebar && dom.appSidebar.classList.contains('open')) {
         closeSidebar();
       } else if (dom.vendorPickerModal && !dom.vendorPickerModal.classList.contains('hidden') && !state.vendorPickerMandatory) {
         closeVendorPicker();
@@ -1233,6 +1175,9 @@
 
     window.addEventListener('scroll', closePopover, { passive: true });
     window.addEventListener('resize', closePopover, { passive: true });
+    if (dom.mainWorkspace) dom.mainWorkspace.addEventListener('scroll', closePopover, { passive: true });
+    const modalBody = dom.clientModal ? dom.clientModal.querySelector('.modal-body') : null;
+    if (modalBody) modalBody.addEventListener('scroll', closePopover, { passive: true });
 
     if (dom.btnClosePopover) {
       dom.btnClosePopover.addEventListener('click', (e) => {
@@ -1356,9 +1301,11 @@
 
       headerRow.forEach((colName, idx) => {
         const norm = normalizeHeader(colName);
+        if (norm === 'AGENCE1') return;
         if (norm === 'AGENCE') colMap.agence = idx;
         else if (norm === 'VENDEUR') colMap.vendeur = idx;
         else if (norm === 'CODE CLIENT' && colMap.codeClient === undefined) colMap.codeClient = idx;
+        else if (norm === 'CODE CLIENT') return;
         else if (norm === 'SEGMENT') colMap.segment = idx;
         else if (norm.includes('MSL') && (norm.includes('ACTIVE') || norm.includes('ACT'))) colMap.mslAct = idx;
         else if (norm.includes('TAUX') && norm.includes('ACT')) colMap.tauxAct = idx;
@@ -1366,7 +1313,7 @@
         else if (norm.includes('CA') && norm.includes('TTC')) colMap.caTTC = idx;
         else if (norm.includes('NOM CLIENT') || norm === 'NOM') colMap.nomClient = idx;
         else {
-          if (idx >= 10 && colName && colName.toString().trim()) {
+          if (idx >= 8 && colName && colName.toString().trim()) {
             skuIndices.push({ idx, name: colName.toString().trim() });
           }
         }
@@ -1486,7 +1433,7 @@
     state.vendors = Array.from(vendorMap.keys()).sort((a, b) => vendorMap.get(b).ca - vendorMap.get(a).ca);
 
     if (records[0] && records[0].agence && dom.agencyBadgeName) {
-      dom.agencyBadgeName.textContent = `AGENCE ${records[0].agence.toUpperCase()}`;
+      dom.agencyBadgeName.textContent = records[0].agence.toUpperCase();
     }
 
     updateSidebarDatasetStats();
@@ -1751,7 +1698,7 @@
       btn.innerHTML = `
         <span class="vendor-picker-row-name">
           ${isPinned ? SVG_ICONS.starPinned : ''}
-          <span>${v}</span>
+          <span>${escapeHtml(v)}</span>
         </span>
         <span class="vendor-picker-row-count">${vStat.count} ${clientWord}</span>
       `;
@@ -2100,18 +2047,22 @@
           : (state.lang === 'ar' ? 'قريب من 100%' : 'Proche 100%');
         const diagnosticBtnText = state.lang === 'ar' ? 'تشخيص' : 'Diagnostic';
 
+        const safeCode = escapeHtml(client.code);
+        const safeNom = escapeHtml(client.nom);
+        const safeSeg = escapeHtml(client.segment);
+
         return `
-        <tr data-client-code="${client.code}">
-          <td class="client-code-cell">${client.code}</td>
+        <tr data-client-code="${safeCode}">
+          <td class="client-code-cell">${safeCode}</td>
           <td>
             <div class="client-name-cell">
-              <span>${client.nom}</span>
+              <span>${safeNom}</span>
               ${isQuickWin ? `<span class="client-quick-badge">${quickWinBadgeText}</span>` : ''}
               ${isEligible ? `<span class="text-success font-mono" style="font-size:0.7rem">100%</span>` : ''}
             </div>
           </td>
           <td class="text-center">
-            <span class="badge-seg badge-seg-${client.segment.toLowerCase()}">${client.segment}</span>
+            <span class="badge-seg badge-seg-${client.segment.toLowerCase()}">${safeSeg}</span>
           </td>
           <td class="text-right font-mono client-ca-cell">
             ${fmt.currency(client.ca_ttc)}
@@ -2133,7 +2084,7 @@
             </span>
           </td>
           <td class="text-center">
-            <button class="btn btn-secondary btn-sm btn-open-modal" data-code="${client.code}" title="Voir diagnostic">
+            <button class="btn btn-secondary btn-sm btn-open-modal" data-code="${safeCode}" title="Voir diagnostic">
               <span>${diagnosticBtnText}</span>
             </button>
           </td>
@@ -2189,12 +2140,16 @@
               : `${client.sku_rem} restants · Opportunité`;
           }
 
+          const safeCode = escapeHtml(client.code);
+          const safeNom = escapeHtml(client.nom);
+          const safeSeg = escapeHtml(client.segment);
+
           return `
-            <div class="m-row" data-client-code="${client.code}">
-              <span class="m-row-seg badge-seg-${client.segment.toLowerCase()}">${client.segment}</span>
+            <div class="m-row" data-client-code="${safeCode}">
+              <span class="m-row-seg badge-seg-${client.segment.toLowerCase()}">${safeSeg}</span>
               <div class="m-row-main">
                 <div class="m-row-top">
-                  <span class="m-row-title">${client.nom}</span>
+                  <span class="m-row-title">${safeNom}</span>
                   <span class="m-row-value">${fmt.currency(client.ca_ttc)}</span>
                 </div>
                 <div class="m-row-bar">
@@ -2207,7 +2162,7 @@
                     <span class="${isQuickWin ? 'text-warning' : isEligible ? 'text-success' : ''}">${statusLabel}</span>
                     <span>(${client.msl_act}/${target})</span>
                   </div>
-                  <span class="m-row-code">#${client.code}</span>
+                  <span class="m-row-code">#${safeCode}</span>
                 </div>
               </div>
             </div>
@@ -2470,7 +2425,7 @@
     }
 
     dom.modalProgressBar.style.width = `${Math.min(100, client.taux_act)}%`;
-    dom.modalProgressBar.className = `table-progress-bar ${isQuotaOnly ? 'bar-amber' : 'bar-green'}`;
+    dom.modalProgressBar.className = `progress-bar-fill ${isQuotaOnly ? 'bar-amber' : 'bar-green'}`;
 
     if (dom.modalPillarsStatusBadge) {
       if (hasPillarMto) {
@@ -2605,7 +2560,7 @@
               <span class="pitch-num">${idx + 1}</span>
               <div class="pitch-content">
                 <div class="pitch-head">
-                  <span class="pitch-name">${sku.name}</span>
+                  <span class="pitch-name">${escapeHtml(sku.name)}</span>
                   ${tagHtml}
                 </div>
                 <span class="pitch-sub">${subText}</span>
@@ -2655,7 +2610,7 @@
         dom.modalSkuList.innerHTML = filtered
           .map(([name, amount]) => `
             <div class="sku-card-row">
-              <span class="sku-card-name">${name}</span>
+              <span class="sku-card-name">${escapeHtml(name)}</span>
               <span class="sku-card-val is-ordered">${fmt.tonnage(amount)}</span>
             </div>
           `)
@@ -2673,7 +2628,7 @@
         dom.modalSkuList.innerHTML = filtered
           .map((item) => `
             <div class="sku-card-row">
-              <span class="sku-card-name">${item.name}</span>
+              <span class="sku-card-name">${escapeHtml(item.name)}</span>
               <span class="sku-card-val">${item.peerPenetration.toFixed(0)}%</span>
             </div>
           `)
@@ -2712,21 +2667,31 @@
     if (!state.selectedClientForModal) return;
     const c = state.selectedClientForModal;
     const target = c.msl_target || (c.msl_act + c.sku_rem);
+    const validPillars = countValidPillars(c);
+    const eligible = isClientRemiseEligible(c);
+    const statusFr = eligible ? 'Éligible Remise 2%' : (isClientQuotaNoPillar(c) ? 'Quota OK · 1 pilier MTO requis' : `${c.sku_rem} article(s) manquant(s)`);
+    const statusAr = eligible ? 'مؤهل لخصم 2%' : (isClientQuotaNoPillar(c) ? 'الكوتا مكتملة · مطلوب ركن MTO واحد' : `متبقي ${c.sku_rem} منتج`);
     const text = state.lang === 'ar'
       ? `*بيانات المحل - ${c.nom}* (#${c.code})\n` +
         `*الصنف :* ${c.segment} (الهدف ${target} منتج)\n` +
         `*المبيعات :* ${fmt.currency(c.ca_ttc)}\n` +
         `*تفعيل MSL :* ${c.msl_act}/${target} (${c.taux_act.toFixed(1)}%)\n` +
-        `*المنتجات المتبقية :* ${c.sku_rem}\n`
+        `*أركان MTO المحققة :* ${validPillars}/7\n` +
+        `*حالة الخصم (2%) :* ${statusAr}\n`
       : `*FICHE CLIENT - ${c.nom}* (#${c.code})\n` +
         `*Segment :* ${c.segment} (Objectif ${target} SKUs)\n` +
         `*CA Réalisé :* ${fmt.currency(c.ca_ttc)}\n` +
         `*Activation MSL :* ${c.msl_act}/${target} (${c.taux_act.toFixed(1)}%)\n` +
-        `*Articles manquants :* ${c.sku_rem}\n`;
+        `*Piliers MTO validés :* ${validPillars}/7\n` +
+        `*Statut Remise 2% :* ${statusFr}\n`;
 
-    navigator.clipboard.writeText(text).then(() => {
-      showToast(state.lang === 'ar' ? 'تم نسخ بيانات المحل لواتساب.' : 'Fiche copiée pour WhatsApp.', 'success');
-    });
+    copyToClipboard(text)
+      .then(() => {
+        showToast(state.lang === 'ar' ? 'تم نسخ بيانات المحل لواتساب.' : 'Fiche copiée pour WhatsApp.', 'success');
+      })
+      .catch(() => {
+        showToast(state.lang === 'ar' ? 'تعذر النسخ إلى الحافظة.' : 'Impossible de copier dans le presse-papiers.', 'danger');
+      });
   });
 
   // =========================================================================
@@ -2838,7 +2803,7 @@
           <div class="leaderboard-rank-badge ${rankClass}">#${rankNum}</div>
           <div class="leaderboard-info">
             <div class="leaderboard-vendor-name">
-              <span>${me.name}</span>
+              <span>${escapeHtml(me.name)}</span>
             </div>
             <div class="leaderboard-sub">
               <span>${rankOfLabel}</span>
@@ -2905,6 +2870,7 @@
 
     if (window.innerWidth <= 1024) {
       closeSidebar();
+      if (dom.mainWorkspace) dom.mainWorkspace.scrollTop = 0;
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }
@@ -2950,7 +2916,8 @@
 
     // Sheet 1: Synthese_Vendeur
     const summaryRows = vendorRecords.map((r) => {
-      const target = r.msl_act + r.sku_rem;
+      const target = r.msl_target || (r.msl_act + r.sku_rem);
+      const validPillars = countValidPillars(r);
       return {
         'Code Client': r.code,
         'Nom Client': r.nom,
@@ -2960,6 +2927,8 @@
         'Taux Activation (%)': r.taux_act,
         'Objectif Segment': target,
         'SKUs Restants': r.sku_rem,
+        'Piliers MTO Valides': `${validPillars}/7`,
+        'Eligible Remise 2%': isClientRemiseEligible(r) ? 'Oui' : 'Non',
         'Articles Commandes (Kg)': Object.entries(r.skus)
           .map(([k, v]) => `${k} (${fmt.tonnage(v)})`)
           .join(', '),
@@ -3036,9 +3005,13 @@
         `*Opportunités Rapides (≤3 restants) :* ${kpis.quickWins} clients\n` +
         `\n_Vento MSL_`;
 
-    navigator.clipboard.writeText(summary).then(() => {
-      showToast(state.lang === 'ar' ? 'تم نسخ التقرير لواتساب !' : 'Résumé WhatsApp copié !', 'success');
-    });
+    copyToClipboard(summary)
+      .then(() => {
+        showToast(state.lang === 'ar' ? 'تم نسخ التقرير لواتساب !' : 'Résumé WhatsApp copié !', 'success');
+      })
+      .catch(() => {
+        showToast(state.lang === 'ar' ? 'تعذر النسخ إلى الحافظة.' : 'Impossible de copier dans le presse-papiers.', 'danger');
+      });
   });
 
   // =========================================================================
