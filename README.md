@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/vento-msl-hero.jpg" alt="Vento MSL — Offline PWA Preview" width="100%" />
+  <img src="assets/vento-msl-hero.webp" alt="Vento MSL — Offline PWA Preview" width="100%" />
 </p>
 
 <h1 align="center">Vento MSL</h1>
