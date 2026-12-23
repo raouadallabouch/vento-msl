@@ -69,3 +69,9 @@
 2. Open the sidebar menu and tap **Install App** (or in iOS Safari: **Share → Add to Home Screen**).
 3. Import your Excel tracking file (`.xlsx` / `.xls`), search for your vendor name, and select your profile.
 4. Launch directly from your home screen anytime — **completely offline**.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). The bundled SheetJS Community Edition library (`libs/xlsx.full.min.js`) remains under its original Apache-2.0 license.
