@@ -23,17 +23,17 @@
 
 ## Overview
 
-**Vento MSL** is an offline-first Progressive Web App (PWA) designed for FMCG field sales representatives and distributors. It converts multi-vendor **Must-Stock-List (MSL)** Excel tracking reports into a fast, responsive mobile and desktop workspace — allowing reps to track per-store SKU activation, spot **2% rebate opportunities**, and inspect **7 MTO pillar thresholds** in seconds during store visits.
+**Vento MSL** is an independent, offline-first Progressive Web App (PWA) built specifically for **Lesieur Cristal** field sales representatives and distributors. It converts Lesieur Cristal's multi-vendor **Must-Stock-List (MSL)** Excel tracking reports (*Suivi Plan MSL*) into a fast, responsive mobile and desktop workspace — allowing reps to track per-store SKU activation, spot **2% rebate opportunities**, and inspect the **7 MTO pillar thresholds** in seconds during store visits.
 
 **Zero bundled data & zero backend:** The application itself ships **completely empty of data**. Each employee imports their own Excel file (`.xlsx` / `.xls`) directly on their device while offline. There is **no backend, no remote server, and no external database** receiving, processing, or saving any files or sales records — all parsing and persistence happen 100% locally in the browser via `IndexedDB`.
 
 > [!NOTE]
 > **Disclaimer**
 >
-> **Vento MSL** is an independent, unofficial open-source PWA built around Moroccan FMCG Must-Stock-List (MSL) distribution workflows (currently preconfigured for Lesieur Cristal-style MSL tracking sheets). It is **not affiliated with, endorsed by, or sponsored by Lesieur Cristal**.
+> **Vento MSL** is an independent, unofficial open-source project built specifically around Lesieur Cristal's MSL tracking structure and commercial rebate rules. It is **not affiliated with, endorsed by, or sponsored by Lesieur Cristal**.
 >
-> - The application ships **completely empty of data** — users import their own Excel spreadsheets locally and offline, with **no backend, server, or third party** ever receiving or storing their data.
-> - All product and brand names referenced in the compatibility rules (`Cristal`, `Huilor`, `Alhorra`, `Familia`, `LEDDA`, `Taous`, `El Kef`, `El Menjel`) are trademarks of their respective owners and are used strictly for spreadsheet compatibility.
+> - The application ships **completely empty of data** — employees import their own Excel spreadsheets locally and offline, with **no backend, server, or third party** ever receiving or storing their data.
+> - All product and brand names referenced in the compatibility rules (`Lesieur Cristal`, `Cristal`, `Huilor`, `Alhorra`, `Familia`, `LEDDA`, `Taous`, `El Kef`, `El Menjel`) are trademarks of their respective owners and are used strictly for spreadsheet compatibility.
 
 ---
 
