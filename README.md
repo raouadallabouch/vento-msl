@@ -1,65 +1,71 @@
 <p align="center">
-  <img src="assets/vento-msl-hero.webp" alt="Vento MSL — Offline PWA Preview" width="100%" />
+  <img src="assets/vento-msl-hero.webp" alt="Vento MSL — Offline-First PWA Preview" width="100%" />
 </p>
 
 <h1 align="center">Vento MSL</h1>
 
 <p align="center">
-  <strong>Pilotage Commercial &amp; Couverture Terrain — Offline-First PWA</strong>
+  <strong>Offline-First Field Distribution &amp; Must-Stock-List (MSL) Analytics PWA</strong>
 </p>
 
 <p align="center">
-  <a href="https://raouadallabouch.github.io/vento-msl/"><img src="https://img.shields.io/badge/Ouvrir%20l'App-Vento%20MSL-22c55e?style=for-the-badge" alt="Ouvrir Vento MSL" /></a>
-  <img src="https://img.shields.io/badge/PWA-100%25%20Hors--ligne-181818?style=for-the-badge" alt="100% Hors-ligne" />
-  <img src="https://img.shields.io/badge/Langues-FR%20%2F%20AR-181818?style=for-the-badge" alt="FR / AR" />
-  <img src="https://img.shields.io/badge/Backend-Z%C3%A9ro%20Serveur-181818?style=for-the-badge" alt="Zéro Serveur" />
+  <a href="https://raouadallabouch.github.io/vento-msl/"><img src="https://img.shields.io/badge/Live%20App-Vento%20MSL-22c55e?style=for-the-badge" alt="Open Vento MSL" /></a>
+  <img src="https://img.shields.io/badge/PWA-100%25%20Offline-181818?style=for-the-badge" alt="100% Offline PWA" />
+  <img src="https://img.shields.io/badge/UI-FR%20%2F%20AR%20RTL-181818?style=for-the-badge" alt="Bilingual FR / AR RTL" />
+  <img src="https://img.shields.io/badge/Architecture-Zero%20Backend-181818?style=for-the-badge" alt="Zero Backend" />
 </p>
 
 <p align="center">
-  <sub><em>Les visuels ci-dessus utilisent uniquement des données fictives de démonstration.</em></sub>
+  <sub><em>Preview mockups above use synthetic demo data only.</em></sub>
 </p>
 
 ---
 
-## À propos de Vento MSL
+## Overview
 
-**Vento MSL** est une application web progressive (**PWA hors-ligne**) conçue pour les vendeurs terrain et agents de distribution FMCG. Elle transforme un fichier Excel de suivi **MSL (*Must Stock List*)** en une interface mobile et bureau rapide pour suivre la couverture de chaque boutique, repérer les opportunités de **remise 2%** et vérifier les **7 piliers MTO** en quelques secondes lors des visites terrain.
+**Vento MSL** is an offline-first Progressive Web App (PWA) designed for FMCG field sales representatives and distributors. It converts multi-vendor **Must-Stock-List (MSL)** Excel tracking reports into a fast, responsive mobile and desktop workspace — allowing reps to track per-store SKU activation, spot **2% rebate opportunities**, and inspect **7 MTO pillar thresholds** in seconds during store visits.
 
-**Zéro donnée intégrée & zéro serveur :** l'application est livrée **totalement vide de données**. C'est le vendeur / l'employé lui-même qui importe son propre fichier Excel (`.xlsx` / `.xls`) directement sur son téléphone ou son ordinateur, **100% hors-ligne**. Il n'existe **aucun backend, aucun serveur distant et aucune base externe** qui reçoit, transmet ou enregistre vos fichiers ou vos données commerciales — tout est traité et mémorisé exclusivement en local dans le navigateur (`IndexedDB`).
+**Zero bundled data & zero backend:** The application itself ships **completely empty of data**. Each employee imports their own Excel file (`.xlsx` / `.xls`) directly on their device while offline. There is **no backend, no remote server, and no external database** receiving, processing, or saving any files or sales records — all parsing and persistence happen 100% locally in the browser via `IndexedDB`.
 
 > [!NOTE]
-> **Disclaimer / Avertissement**
+> **Disclaimer**
 >
 > **Vento MSL** is an independent, unofficial open-source PWA built around Moroccan FMCG Must-Stock-List (MSL) distribution workflows (currently preconfigured for Lesieur Cristal-style MSL tracking sheets). It is **not affiliated with, endorsed by, or sponsored by Lesieur Cristal**.
 >
-> - The application itself ships **completely empty of data** — employees import their own Excel files locally and offline, with **no backend, server, or third party** ever receiving or storing their data.
+> - The application ships **completely empty of data** — users import their own Excel spreadsheets locally and offline, with **no backend, server, or third party** ever receiving or storing their data.
 > - All product and brand names referenced in the compatibility rules (`Cristal`, `Huilor`, `Alhorra`, `Familia`, `LEDDA`, `Taous`, `El Kef`, `El Menjel`) are trademarks of their respective owners and are used strictly for spreadsheet compatibility.
->
-> *Projet open-source indépendant et non officiel, non affilié à, approuvé ou sponsorisé par Lesieur Cristal. Toutes les marques citées appartiennent à leurs propriétaires respectifs et sont uniquement utilisées à des fins de compatibilité avec les fichiers de suivi Excel.*
 
 ---
 
-## Fonctionnalités Principales
+## Key Features
 
-- **100% Hors-Ligne (PWA) :** S'installe directement sur l'écran d'accueil du téléphone (Android & iOS) et fonctionne sans aucune connexion internet.
-- **Sauvegarde Permanente sur l'Appareil (`IndexedDB`) :** Une fois le fichier Excel importé, les données et le profil du vendeur mémorisé restent disponibles même après fermeture de l'application ou redémarrage du téléphone.
-- **Interface Bilingue (Français / العربية) :** Prise en charge complète du mode RTL (droite à gauche), typographie Cairo en arabe, et thème Sombre / Clair avec transition radiale.
-- **Navigation Épurée (Clients / Profil / Agence) :**
-  - Recherche rapide par nom de vendeur (à partir de 3 caractères) avec tolérance orthographique et phonétique.
-  - Filtres latéraux par segment (`A`, `B`, `C`, `D`), tri et actions rapides (*Opportunités*, *Non Activés*, *En Cours*, *Bien Engagés*, *100% Validé*, *Top 20% CA*).
-  - Classement global affichant uniquement le rang réel du vendeur actif.
-- **Diagnostic Client & Éligibilité Remise MSL (2%) :**
-  - Suivi des **7 Piliers MTO** et validation automatique de l'éligibilité remise 2% (quota atteint + au moins 1 pilier MTO validé).
-  - Priorités de vente recommandées selon la pénétration des produits dans le même segment.
-- **Export & Partage :**
-  - Export Excel individuel multi-feuilles par vendeur (*Synthèse* + *Matrice Détaillée*).
-  - Partage rapide de fiches clients et du résumé quotidien via WhatsApp.
+- **100% Offline-First PWA:** Installs directly to the home screen on iOS and Android via Service Worker caching and runs without an internet connection after the first visit.
+- **Persistent Local Storage (`IndexedDB`):** Imported spreadsheets and the pinned vendor profile persist across app restarts and device reboots, with automatic fallback handling for large multi-vendor files.
+- **Bilingual UI (French / Arabic RTL):** Full right-to-left layout support, Cairo Arabic typography, and Dark/Light themes with a radial View Transitions API animation.
+- **Streamlined Workspace (Clients / Profile / Agency):**
+  - Mandatory vendor picker (3-character minimum) with accent-insensitive, word-order, and phonetic fuzzy search.
+  - Collapsible sidebar (docked on desktop, slide-over drawer on mobile/tablet) with segment filters (`A`, `B`, `C`, `D`), sorting, and quick status filters (*Quick Wins*, *0% Inactive*, *In Progress*, *Engaged*, *100% Validated*, *Top 20% Revenue*).
+  - Profile KPI breakdown and an Agency view displaying only the active vendor's true overall rank.
+- **Client Diagnostic & 2% Rebate Eligibility:**
+  - Real-time evaluation of the **7 MTO pillars** and automatic 2% rebate eligibility checking (segment quota reached + at least 1 validated MTO pillar).
+  - Prioritized SKU pitch recommendations ranked by peer penetration within the same store segment.
+- **Export & Field Sharing:**
+  - Multi-sheet Excel export filtered to the active vendor (*Summary* + *Detailed MSL Matrix*).
+  - One-tap WhatsApp summary and per-client diagnostic sharing.
 
 ---
 
-## Installation sur Téléphone (Sans Internet)
+## Architecture
 
-1. Ouvrez [Vento MSL](https://raouadallabouch.github.io/vento-msl/) une première fois avec une connexion Wi-Fi / 4G.
-2. Ouvrez le menu latéral et appuyez sur **« Installer l'App / تثبيت التطبيق »** (ou sur iPhone Safari : **Partager → Sur l'écran d'accueil**).
-3. Importez votre fichier Excel (`.xlsx` / `.xls`), recherchez et sélectionnez votre nom de vendeur.
-4. L'application reste accessible à tout moment depuis l'écran d'accueil, **même sans internet**.
+- **Zero-framework frontend:** Pure vanilla JavaScript, semantic HTML5, and custom CSS design tokens (no build step required).
+- **Client-side Excel engine:** Local `.xlsx` / `.xls` parsing and multi-sheet generation powered by bundled SheetJS (`libs/xlsx.full.min.js`).
+- **Offline persistence:** `IndexedDB` dataset storage paired with a network-first Service Worker (`sw.js`) and offline navigation fallback.
+
+---
+
+## Install as an Offline Mobile App
+
+1. Open [Vento MSL](https://raouadallabouch.github.io/vento-msl/) once with an active internet connection.
+2. Open the sidebar menu and tap **Install App** (or in iOS Safari: **Share → Add to Home Screen**).
+3. Import your Excel tracking file (`.xlsx` / `.xls`), search for your vendor name, and select your profile.
+4. Launch directly from your home screen anytime — **completely offline**.

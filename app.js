@@ -2914,7 +2914,7 @@
       return;
     }
 
-    // Sheet 1: Synthese_Vendeur
+    // Sheet 1: Vendor Summary
     const summaryRows = vendorRecords.map((r) => {
       const target = r.msl_target || (r.msl_act + r.sku_rem);
       const validPillars = countValidPillars(r);
@@ -2935,7 +2935,7 @@
       };
     });
 
-    // Sheet 2: Matrice_Complete_MSL
+    // Sheet 2: Detailed MSL Matrix
     const matrixRows = vendorRecords.map((r) => {
       const row = {
         Agence: r.agence,
