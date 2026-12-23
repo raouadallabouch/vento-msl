@@ -2,289 +2,177 @@
 <html lang="fr" data-theme="dark" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Plateforme intelligente et minimaliste de suivi de distribution, analyse MSL et pilotage des ventes terrain.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Plateforme minimaliste hors-ligne de suivi de distribution et d'analyse MSL terrain.">
   <meta name="theme-color" content="#121212" id="metaThemeColor">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Vento MSL">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=8">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=8">
-  <title>Vento MSL | Suivi de Distribution Terrain</title>
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=10">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=10">
+  <title>Vento MSL</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans + Cairo (Arabic) + JetBrains Mono -->
+  <!-- Apply saved theme/dir before first paint -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('vento_theme') || 'dark';
+        var l = localStorage.getItem('vento_lang') || 'fr';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('lang', l);
+        document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+        var m = document.getElementById('metaThemeColor');
+        if (m) m.setAttribute('content', t === 'light' ? '#ffffff' : '#121212');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Critical inline styles for instant 0ms splash screen -->
+  <style>
+    html, body { margin: 0; padding: 0; background: #121212; color: #f5f5f5; }
+    html[data-theme="light"], html[data-theme="light"] body { background: #ffffff; color: #111111; }
+    #appLoader {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: #121212; color: #f5f5f5;
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      transition: opacity 200ms ease, visibility 200ms ease;
+    }
+    html[data-theme="light"] #appLoader { background: #ffffff; color: #111111; }
+    #appLoader.loader-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-bar-track { width: 120px; height: 2px; background: rgba(128,128,128,0.22); border-radius: 2px; overflow: hidden; }
+    .loader-bar-fill { width: 45%; height: 100%; background: #22c55e; border-radius: 2px; animation: loaderSlide 1.1s ease-in-out infinite; }
+    .loader-text { font-size: 13px; color: #8e8e93; }
+    @keyframes loaderSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+  </style>
+
+  <!-- Fonts: Plus Jakarta Sans + Cairo (full weights for crisp Latin & Arabic text + numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="index.css?v=6">
-
-  <!-- SheetJS Library (Offline local copy with CDN fallback) -->
-  <script src="libs/xlsx.full.min.js"></script>
-  <script>
-    if (typeof XLSX === 'undefined') {
-      document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>');
-    }
-  </script>
+  <link rel="stylesheet" href="index.css?v=19">
 </head>
 <body>
+  <!-- Instant Splash / Loading Screen -->
+  <div id="appLoader" role="status" aria-live="polite">
+    <svg viewBox="0 0 512 512" width="54" height="54" aria-hidden="true">
+      <polygon points="256,48 352,144 256,240 160,144" fill="#22c55e"/>
+      <polygon points="368,160 464,256 368,352 272,256" fill="currentColor"/>
+      <polygon points="256,272 352,368 256,464 160,368" fill="currentColor"/>
+      <polygon points="144,160 240,256 144,352 48,256" fill="currentColor"/>
+    </svg>
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+    <div id="loaderMessage" class="loader-text">Chargement...</div>
+  </div>
+
+  <!-- App Layout: Persistent Docked Sidebar on Desktop (>1024px) + Slide Drawer on Mobile/Tablet -->
   <div id="app" class="app-layout">
 
-    <!-- Minimal Native-Style Top App Bar -->
-    <header class="top-nav">
-      <div class="nav-left">
-        <div class="brand-logo">
-          <span class="brand-title">
-            <svg class="brand-mark" viewBox="0 0 512 512" width="20" height="20" aria-hidden="true">
-              <polygon points="256,48 352,144 256,240 160,144" fill="#22c55e"/>
-              <polygon points="368,160 464,256 368,352 272,256" fill="currentColor"/>
-              <polygon points="256,272 352,368 256,464 160,368" fill="currentColor"/>
-              <polygon points="144,160 240,256 144,352 48,256" fill="currentColor"/>
-            </svg>
-            VENTO <span class="brand-badge">MSL</span>
-          </span>
-          <span class="brand-subtitle" data-i18n="appSubtitle">Pilotage Commercial & Couverture Terrain</span>
-        </div>
-      </div>
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
 
-      <div class="nav-center">
-        <div id="activeFileIndicator" class="active-file-pill hidden">
-          <span id="activeFileName" class="file-name-text">Fichier chargé</span>
-          <span class="dot-sep">·</span>
-          <span id="activeFileStats" class="file-stat-text">0</span>
-        </div>
-      </div>
-
-      <div class="nav-right">
-        <!-- Install PWA -->
-        <button id="btnInstallPwa" class="btn btn-ghost btn-sm hidden" title="Installer l'application hors-ligne">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          <span class="btn-label-desktop" data-i18n="btnInstallApp">Installer</span>
-        </button>
-
-        <!-- Import Excel -->
-        <label for="excelFileInput" class="btn btn-primary btn-sm upload-btn" title="Importer Excel">
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span class="btn-label-desktop" data-i18n="btnImport">Importer</span>
-          <input type="file" id="excelFileInput" accept=".xlsx, .xls" class="visually-hidden">
-        </label>
-
-        <!-- Export Excel -->
-        <div class="btn-with-info">
-          <button id="btnExportVendorExcel" class="btn btn-ghost btn-sm" title="Exporter Excel" disabled>
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span class="btn-label-desktop" data-i18n="btnExport">Exporter</span>
-          </button>
-          <button class="info-pop-btn desktop-only-info" data-info="export" aria-label="Aide Export">!</button>
-        </div>
-
-        <!-- Language Switcher -->
-        <button id="langToggle" class="btn btn-ghost btn-sm lang-toggle-btn" title="Changer de langue / تغيير اللغة" aria-label="Changer de langue">
-          <span class="lang-text" id="langToggleText">العربية</span>
-        </button>
-
-        <!-- Theme Toggle -->
-        <button id="themeToggle" class="btn btn-ghost btn-icon" title="Thème" aria-label="Basculer thème">
-          <svg id="themeIconSun" class="icon-sm hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg id="themeIconMoon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Empty State / File Drop Zone (Minimal Flat) -->
-    <section id="dropZoneSection" class="dropzone-section">
-      <div class="dropzone-box" id="dropZoneArea">
-        <div class="dropzone-icon-wrap">
-          <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="12" y1="18" x2="12" y2="12"/>
-            <polyline points="9 15 12 12 15 15"/>
+    <!-- Sidebar (Always Open on Desktop, Collapsible Drawer on Mobile/Tablet) -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="Menu principal">
+      <div class="sidebar-header">
+        <div class="brand-logo" dir="ltr">
+          <svg class="brand-mark" viewBox="0 0 512 512" width="22" height="22" aria-hidden="true">
+            <polygon points="256,48 352,144 256,240 160,144" fill="#22c55e"/>
+            <polygon points="368,160 464,256 368,352 272,256" fill="currentColor"/>
+            <polygon points="256,272 352,368 256,464 160,368" fill="currentColor"/>
+            <polygon points="144,160 240,256 144,352 48,256" fill="currentColor"/>
           </svg>
+          <span class="brand-title"><span class="brand-vento">VENTO</span> <span class="brand-msl">MSL</span></span>
         </div>
-        <h2 class="dropzone-title" data-i18n="dropTitle">Glissez votre fichier de Suivi Excel ici</h2>
-        <p class="dropzone-subtitle" data-i18n="dropSubtitle">Formats acceptés : .xlsx, .xls (Fichier volumineux multi-vendeurs ou individuel)</p>
-
-        <div class="dropzone-actions">
-          <label for="excelFileInputDrop" class="btn btn-primary btn-md upload-btn">
-            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span data-i18n="btnSelectFile">Sélectionner le fichier Excel (.xlsx)</span>
-            <input type="file" id="excelFileInputDrop" accept=".xlsx, .xls" class="visually-hidden">
-          </label>
-        </div>
+        <button id="btnCloseSidebar" class="btn btn-ghost btn-icon mobile-only-close" aria-label="Fermer le menu">&times;</button>
       </div>
-    </section>
 
-    <!-- Main Workspace (Cardless, Flat, Dark Grey Minimalist) -->
-    <main id="mainWorkspace" class="main-workspace hidden">
-
-      <!-- Vendor Selector + Search + Desktop Tabs -->
-      <section class="vendor-strip">
-        <div class="vendor-strip-main">
-          <div class="vendor-select-group">
-            <button id="btnSetDefaultVendor" class="btn btn-ghost btn-sm pin-profile-btn" title="Mémoriser ce profil comme votre compte par défaut">
-              <svg id="starIcon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span id="starBtnText" class="star-btn-label" data-i18n="pinProfile">Mémoriser mon profil</span>
+      <div class="sidebar-body">
+        <!-- Primary Navigation (Desktop & Drawer) -->
+        <div id="sidebarNavSection" class="sidebar-section hidden">
+          <div class="sidebar-section-label" data-i18n="sidebarNavSection">Navigation</div>
+          <nav class="sidebar-nav" role="tablist">
+            <button class="sidebar-item sidebar-tab-btn active" data-tab="clients" role="tab">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span data-i18n="navClientsShort">Clients</span>
             </button>
-            <select id="vendorSelect" class="vendor-dropdown" aria-label="Sélectionner un vendeur">
-              <!-- Populated dynamically -->
-            </select>
-            <button class="info-pop-btn" data-info="vendor_selector" aria-label="Aide Vendeur">!</button>
-          </div>
-
-          <!-- Desktop View Tabs (Hidden on Mobile; replaced by Native Bottom Tab Bar) -->
-          <nav class="view-tabs" role="tablist">
-            <button class="tab-btn active" data-tab="clients" role="tab">
-              <span data-i18n="tabClients">Clients & Ventes</span>
+            <button class="sidebar-item sidebar-tab-btn" data-tab="profile" role="tab">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span data-i18n="navProfileShort">Profil</span>
             </button>
-            <button class="tab-btn" data-tab="products" role="tab">
-              <span data-i18n="tabCatalog">Catalogue SKUs</span>
-            </button>
-            <button class="tab-btn" data-tab="leaderboard" role="tab">
-              <span data-i18n="tabLeaderboard">Classement Agence</span>
+            <button class="sidebar-item sidebar-tab-btn" data-tab="leaderboard" role="tab">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+              <span data-i18n="navAgencyShort">Agence</span>
             </button>
           </nav>
         </div>
 
-        <!-- Vendor Search & Horizontal Pills -->
-        <div class="vendor-search-row">
-          <div class="vendor-search-input-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="vendorSearchInput" class="search-input vendor-search-input" placeholder="Rechercher un vendeur par nom..." autocomplete="off">
-            <button id="btnClearVendorSearch" class="btn-clear hidden" title="Effacer">&times;</button>
+        <!-- Client Filters Section (Moved cleanly out of main Clients page into Sidebar) -->
+        <div id="sidebarFiltersSection" class="sidebar-section hidden">
+          <div class="sidebar-section-head">
+            <span class="sidebar-section-label" data-i18n="sidebarFiltersSection">Filtres Clients</span>
+            <button id="btnSidebarResetFilters" class="sidebar-reset-link hidden" data-i18n="btnResetShort">Réinitialiser</button>
           </div>
-          <span id="vendorSearchCount" class="vendor-search-count hidden"></span>
-          <div id="vendorPillList" class="vendor-pill-list">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-      </section>
 
-      <!-- KPI Metrics Strip (Flat Hairline 2x2 Grid on Mobile, 4-Column Hairline Row on Desktop) -->
-      <section class="kpi-strip">
-        <!-- Metric 1: CA TTC -->
-        <div class="kpi-flat-cell">
-          <div class="kpi-flat-header">
-            <span class="kpi-label" data-i18n="kpiRevenue">Chiffre d'Affaires</span>
-            <button class="info-pop-btn" data-info="ca_ttc" aria-label="Aide CA">!</button>
+          <!-- Sort -->
+          <div class="sidebar-filter-block">
+            <label for="sortSelect" class="sidebar-filter-label" data-i18n="filterSort">Trier par</label>
+            <select id="sortSelect" class="sidebar-select">
+              <option value="ca_desc" data-i18n="sortCADesc">CA TTC (Plus élevé)</option>
+              <option value="ca_asc" data-i18n="sortCAAsc">CA TTC (Moins élevé)</option>
+              <option value="act_desc" data-i18n="sortActDesc">Activation % (Décroissant)</option>
+              <option value="act_asc" data-i18n="sortActAsc">Activation % (Croissant)</option>
+              <option value="rem_asc" data-i18n="sortRemAsc">SKUs restants (Proches 100%)</option>
+              <option value="nom_asc" data-i18n="sortNomAsc">Nom Client (A - Z)</option>
+            </select>
           </div>
-          <div class="kpi-flat-val font-mono" id="kpiTotalCA">0 DH</div>
-          <div class="kpi-flat-sub">
-            <span data-i18n="kpiAvgBasket">Panier moyen :</span> <strong id="kpiAvgBasket">0 DH</strong>
-          </div>
-        </div>
 
-        <!-- Metric 2: Taux MSL -->
-        <div class="kpi-flat-cell">
-          <div class="kpi-flat-header">
-            <span class="kpi-label" data-i18n="kpiMslRate">Taux d'Activation MSL</span>
-            <button class="info-pop-btn" data-info="msl_rate" aria-label="Aide Taux MSL">!</button>
-          </div>
-          <div class="kpi-flat-val font-mono text-success" id="kpiActivationRate">0.0%</div>
-          <div class="kpi-flat-sub font-mono">
-            <span id="kpiSkuCoverage">0 / 0 SKUs</span>
-          </div>
-        </div>
-
-        <!-- Metric 3: Portefeuille Clients -->
-        <div class="kpi-flat-cell">
-          <div class="kpi-flat-header">
-            <span class="kpi-label" data-i18n="kpiClients">Portefeuille Clients</span>
-            <button class="info-pop-btn" data-info="portfolio" aria-label="Aide Portefeuille">!</button>
-          </div>
-          <div class="kpi-flat-val font-mono">
-            <span id="kpiTotalClients">0</span>
-            <span class="kpi-mini-tag" id="kpiActiveClientsBadge">0 actifs</span>
-          </div>
-          <div class="kpi-flat-sub">
-            <strong id="kpiInactiveClients">0</strong> <span data-i18n="kpiDormant">dormants (0 DH)</span>
-          </div>
-        </div>
-
-        <!-- Metric 4: Opportunités Rapides / 100% -->
-        <div class="kpi-flat-cell">
-          <div class="kpi-flat-header">
-            <span class="kpi-label" data-i18n="kpiOpportunities">Opportunités Clés</span>
-            <button class="info-pop-btn" data-info="quick_wins" aria-label="Aide Opportunités">!</button>
-          </div>
-          <div class="kpi-flat-val font-mono text-warning">
-            <span id="kpiQuickWinsCount">0</span>
-            <span class="kpi-mini-tag text-warning" data-i18n="kpiNear100">≤ 3 restants</span>
-          </div>
-          <div class="kpi-flat-sub">
-            <strong id="kpi100PercentClients" class="text-success">0</strong> <span data-i18n="kpiReached100">à 100% validé</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 1: CLIENTS & SALES -->
-      <section id="tabContentClients" class="tab-pane active">
-
-        <!-- Search & Filters Strip (Flat, Horizontal Scroll on Mobile) -->
-        <div class="filter-strip">
-          <div class="filter-strip-top">
-            <div class="search-input-wrapper">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="clientSearchInput" placeholder="Rechercher par nom de boutique ou code client..." class="search-input" autocomplete="off">
-              <button id="btnClearSearch" class="btn-clear hidden" title="Effacer">&times;</button>
+          <!-- Segment -->
+          <div class="sidebar-filter-block">
+            <div class="sidebar-filter-label-row">
+              <span class="sidebar-filter-label" data-i18n="filterSegment">Segment</span>
+              <button class="info-pop-btn" data-info="segments" aria-label="Aide Segments">!</button>
             </div>
-
-            <div class="filter-controls-row">
-              <div class="filter-group">
-                <div class="pill-group" id="segmentFilterPills">
-                  <button class="pill-btn active" data-seg="ALL" data-i18n="all">Tous</button>
-                  <button class="pill-btn" data-seg="A">A</button>
-                  <button class="pill-btn" data-seg="B">B</button>
-                  <button class="pill-btn" data-seg="C">C</button>
-                  <button class="pill-btn" data-seg="D">D</button>
-                </div>
-                <button class="info-pop-btn" data-info="segments" aria-label="Aide Segments">!</button>
-              </div>
-
-              <div class="filter-group sort-group">
-                <select id="sortSelect" class="sort-dropdown" aria-label="Trier">
-                  <option value="ca_desc" data-i18n="sortCADesc">CA TTC (Plus élevé)</option>
-                  <option value="ca_asc" data-i18n="sortCAAsc">CA TTC (Moins élevé)</option>
-                  <option value="act_desc" data-i18n="sortActDesc">Taux Activation % (Décroissant)</option>
-                  <option value="act_asc" data-i18n="sortActAsc">Taux Activation % (Croissant)</option>
-                  <option value="rem_asc" data-i18n="sortRemAsc">SKUs restants (Proches 100%)</option>
-                  <option value="nom_asc" data-i18n="sortNomAsc">Nom Client (A - Z)</option>
-                </select>
-              </div>
+            <div class="pill-group sidebar-seg-group" id="segmentFilterPills">
+              <button class="pill-btn active" data-seg="ALL" data-i18n="all">Tous</button>
+              <button class="pill-btn" data-seg="A">A</button>
+              <button class="pill-btn" data-seg="B">B</button>
+              <button class="pill-btn" data-seg="C">C</button>
+              <button class="pill-btn" data-seg="D">D</button>
             </div>
           </div>
 
-          <!-- Smart Priority Chips (Single clean horizontal scrollable row on mobile) -->
-          <div class="smart-chips-strip">
-            <div class="smart-chips-group" id="smartChipsGroup">
-              <button class="chip-btn active" data-smart="ALL">
+          <!-- Priority Status Chips -->
+          <div class="sidebar-filter-block">
+            <span class="sidebar-filter-label" data-i18n="smartFilterLabel">Statut MSL</span>
+            <div class="sidebar-chips-list" id="smartChipsGroup">
+              <button class="sidebar-chip-btn active" data-smart="ALL">
                 <span data-i18n="all">Tous</span>
                 <span class="chip-count" id="chipCountAll">0</span>
               </button>
-              <button class="chip-btn chip-warning" data-smart="QUICK_WINS">
+              <button class="sidebar-chip-btn chip-warning" data-smart="QUICK_WINS">
                 <span data-i18n="chipQuickWins">Opportunités (≤3)</span>
                 <span class="chip-count" id="chipCountQuickWins">0</span>
               </button>
-              <button class="chip-btn chip-danger" data-smart="ZERO_ACT">
+              <button class="sidebar-chip-btn chip-danger" data-smart="ZERO_ACT">
                 <span data-i18n="chipZero">Non Activés (0%)</span>
                 <span class="chip-count" id="chipCountZero">0</span>
               </button>
-              <button class="chip-btn chip-info" data-smart="MID_ACT">
+              <button class="sidebar-chip-btn chip-info" data-smart="MID_ACT">
                 <span data-i18n="chipMid">En Cours (1-50%)</span>
                 <span class="chip-count" id="chipCountMid">0</span>
               </button>
-              <button class="chip-btn chip-success" data-smart="HIGH_ACT">
+              <button class="sidebar-chip-btn chip-success" data-smart="HIGH_ACT">
                 <span data-i18n="chipHigh">Bien Engagés (&gt;50%)</span>
                 <span class="chip-count" id="chipCountHigh">0</span>
               </button>
-              <button class="chip-btn chip-gold" data-smart="FULL_100">
+              <button class="sidebar-chip-btn chip-gold" data-smart="FULL_100">
                 <span data-i18n="chipFull">100% Validé</span>
                 <span class="chip-count" id="chipCountFull">0</span>
               </button>
-              <button class="chip-btn" data-smart="TOP_CA">
+              <button class="sidebar-chip-btn" data-smart="TOP_CA">
                 <span data-i18n="chipTopCA">Top 20% CA</span>
                 <span class="chip-count" id="chipCountTopCA">0</span>
               </button>
@@ -292,138 +180,283 @@
           </div>
         </div>
 
-        <!-- Results Count & Quick Actions -->
-        <div class="table-meta-bar">
-          <div class="results-count-text">
-            <span data-i18n="showing">Affichage de</span> <strong id="visibleClientsCount">0</strong> <span data-i18n="clientsOf">client(s) sur</span> <span id="totalFilterClientsCount">0</span>
-          </div>
-          <div class="table-actions">
-            <button id="btnPrintRouteSheet" class="btn btn-ghost btn-sm" title="Imprimer / PDF">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              <span class="btn-label-desktop" data-i18n="btnPrint">Imprimer / PDF</span>
-            </button>
-            <button id="btnCopyDailySummary" class="btn btn-ghost btn-sm" title="Résumé WhatsApp">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span data-i18n="btnCopyWhatsApp">WhatsApp</span>
-            </button>
-          </div>
+        <!-- Data & Export Actions -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-label" data-i18n="sidebarDataSection">Données & Export</div>
+          <label for="excelFileInput" class="sidebar-item upload-btn">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-i18n="btnImport">Importer Excel</span>
+            <input type="file" id="excelFileInput" accept=".xlsx, .xls" class="visually-hidden">
+          </label>
+          <button id="btnSidebarChangeVendor" class="sidebar-item hidden">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+            <span data-i18n="btnChangeVendor">Changer de vendeur</span>
+          </button>
+          <button id="btnExportVendorExcel" class="sidebar-item" disabled>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="btnExport">Exporter Excel</span>
+          </button>
+          <button id="btnCopyDailySummary" class="sidebar-item" disabled>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="btnCopyWhatsApp">Résumé WhatsApp</span>
+          </button>
+          <button id="btnPrintRouteSheet" class="sidebar-item" disabled>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span data-i18n="btnPrint">Imprimer / PDF</span>
+          </button>
         </div>
 
-        <!-- Desktop Table + Mobile Native Flat List -->
-        <div class="flat-table-wrapper">
-          <table class="data-table desktop-table" id="clientsTable">
-            <thead>
-              <tr>
-                <th class="th-w-code" data-i18n="thCode">Code</th>
-                <th class="th-w-client" data-i18n="thClient">Boutique / Client</th>
-                <th class="th-w-seg" data-i18n="thSegment">Segment</th>
-                <th class="th-w-ca text-right" data-i18n="thCA">CA TTC</th>
-                <th class="th-w-act" data-i18n="thActivation">Activation MSL</th>
-                <th class="th-w-rem text-center" data-i18n="thRemaining">SKUs Restants</th>
-                <th class="th-w-actions text-center">
-                  <span data-i18n="thDiagnostic">Diagnostic</span>
-                  <button class="info-pop-btn" data-info="diagnostic" aria-label="Aide Diagnostic">!</button>
-                </th>
-              </tr>
-            </thead>
-            <tbody id="clientsTableBody">
-              <!-- Dynamically populated rows -->
-            </tbody>
-          </table>
+        <!-- Preferences -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-label" data-i18n="sidebarPrefsSection">Préférences</div>
+          <button id="langToggle" class="sidebar-item">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="langToggleText">العربية</span>
+          </button>
+          <button id="themeToggle" class="sidebar-item">
+            <svg id="themeIconSun" class="icon-sm hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="themeIconMoon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="themeToggleText">Mode Clair</span>
+          </button>
+          <button id="btnInstallPwa" class="sidebar-item hidden">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span data-i18n="btnInstallApp">Installer l'App</span>
+          </button>
+        </div>
+      </div>
 
-          <!-- Mobile Native Flat Hairline List (Zero Cards, Zero Overflow) -->
-          <div id="clientsMobileList" class="mobile-flat-list">
-            <!-- Dynamically populated flat rows -->
+      <!-- Quiet Single-Mention Dataset Stats Footer -->
+      <div id="sidebarFooter" class="sidebar-footer hidden">
+        <span id="sidebarDatasetStats"></span>
+      </div>
+    </aside>
+
+    <!-- Main Right/Left Column (Fluid flex: 1) -->
+    <div class="app-main-column">
+
+      <!-- Minimal Top Bar -->
+      <header class="top-nav">
+        <div class="nav-left">
+          <button id="btnToggleSidebar" class="btn btn-ghost btn-icon mobile-menu-btn" aria-label="Menu" title="Menu">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+
+          <div class="brand-logo mobile-brand" dir="ltr">
+            <svg class="brand-mark" viewBox="0 0 512 512" width="22" height="22" aria-hidden="true">
+              <polygon points="256,48 352,144 256,240 160,144" fill="#22c55e"/>
+              <polygon points="368,160 464,256 368,352 272,256" fill="currentColor"/>
+              <polygon points="256,272 352,368 256,464 160,368" fill="currentColor"/>
+              <polygon points="144,160 240,256 144,352 48,256" fill="currentColor"/>
+            </svg>
+            <span class="brand-title"><span class="brand-vento">VENTO</span> <span class="brand-msl">MSL</span></span>
           </div>
 
-          <!-- Empty filtered state -->
-          <div id="noResultsState" class="empty-results-box hidden">
-            <h3 data-i18n="noResultsTitle">Aucun client trouvé</h3>
-            <p data-i18n="noResultsDesc">Essayez de modifier votre recherche ou de réinitialiser les filtres.</p>
-            <button id="btnResetFilters" class="btn btn-secondary btn-sm" data-i18n="btnReset">Réinitialiser les filtres</button>
-          </div>
+          <h1 id="pageHeaderTitle" class="page-header-title" data-i18n="navClientsShort">Clients</h1>
         </div>
 
-        <!-- Pagination Controls -->
-        <div class="pagination-footer">
-          <div class="pagination-info" id="paginationInfo">Page 1 sur 1</div>
-          <div class="pagination-btns">
-            <button id="btnPrevPage" class="btn btn-secondary btn-sm" data-i18n="btnPrev" disabled>Précédent</button>
-            <button id="btnNextPage" class="btn btn-secondary btn-sm" data-i18n="btnNext">Suivant</button>
+        <!-- Tablet Tabs (Shown only on 769px–1024px where sidebar is drawer and bottom bar is hidden) -->
+        <nav id="tabletViewTabs" class="view-tabs tablet-only-tabs hidden" role="tablist">
+          <button class="tab-btn active" data-tab="clients" role="tab"><span data-i18n="navClientsShort">Clients</span></button>
+          <button class="tab-btn" data-tab="profile" role="tab"><span data-i18n="navProfileShort">Profil</span></button>
+          <button class="tab-btn" data-tab="leaderboard" role="tab"><span data-i18n="navAgencyShort">Agence</span></button>
+        </nav>
+
+        <!-- Active Vendor Switcher -->
+        <div class="nav-right">
+          <button id="btnOpenVendorPicker" class="vendor-trigger-btn hidden" title="Changer de vendeur">
+            <svg id="navStarIcon" class="icon-xs hidden" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="activeVendorNameText" class="vendor-trigger-name">—</span>
+            <svg class="icon-xs chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Empty State / File Drop Zone -->
+      <section id="dropZoneSection" class="dropzone-section">
+        <div class="dropzone-box" id="dropZoneArea">
+          <div class="dropzone-icon-wrap">
+            <svg viewBox="0 0 512 512" width="44" height="44" aria-hidden="true">
+              <polygon points="256,48 352,144 256,240 160,144" fill="#22c55e"/>
+              <polygon points="368,160 464,256 368,352 272,256" fill="currentColor"/>
+              <polygon points="256,272 352,368 256,464 160,368" fill="currentColor"/>
+              <polygon points="144,160 240,256 144,352 48,256" fill="currentColor"/>
+            </svg>
+          </div>
+          <h2 class="dropzone-title" data-i18n="dropTitle">Importer votre fichier Excel</h2>
+          <p class="dropzone-subtitle" data-i18n="dropSubtitle">Sélectionnez le fichier de suivi (.xlsx) pour commencer.</p>
+
+          <div class="dropzone-actions">
+            <label for="excelFileInputDrop" class="btn btn-primary btn-md upload-btn">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span data-i18n="btnSelectFile">Sélectionner le fichier Excel</span>
+              <input type="file" id="excelFileInputDrop" accept=".xlsx, .xls" class="visually-hidden">
+            </label>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: PRODUCTS & SKU MATRIX -->
-      <section id="tabContentProducts" class="tab-pane hidden">
-        <div class="flat-sub-header">
-          <div>
-            <h2 class="sub-header-title">
-              <span data-i18n="skuMatrixTitle">Matrice de Couverture des Références (MSL)</span>
-              <button class="info-pop-btn" data-info="sku_matrix" aria-label="Aide Matrice">!</button>
-            </h2>
-            <p class="sub-header-desc" data-i18n="skuMatrixDesc">Analyse de la pénétration de chaque article dans le portefeuille du vendeur sélectionné.</p>
-          </div>
-          <div class="product-filter-bar">
-            <div class="search-input-wrapper sku-search-wrap">
+      <!-- Main Workspace -->
+      <main id="mainWorkspace" class="main-workspace hidden">
+
+        <!-- TAB 1: CLIENTS ONLY (Ultra-Clean — Just Search + Clients!) -->
+        <section id="tabContentClients" class="tab-pane active">
+          <div class="clients-search-bar">
+            <div class="search-input-wrapper">
               <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="skuSearchInput" placeholder="Filtrer les articles..." class="search-input">
+              <input type="text" id="clientSearchInput" placeholder="Rechercher par nom de boutique ou code client..." class="search-input" autocomplete="off">
+              <button id="btnClearSearch" class="btn-clear hidden" title="Effacer">&times;</button>
             </div>
-            <div class="pill-group scrollable-pills" id="skuCategoryPills">
-              <button class="pill-btn active" data-cat="ALL" data-i18n="all">Tous</button>
-              <button class="pill-btn" data-cat="HUILES" data-i18n="catHuiles">Huiles</button>
-              <button class="pill-btn" data-cat="ENTRETIEN" data-i18n="catEntretien">Entretien</button>
-              <button class="pill-btn" data-cat="SOINS & HYGIENE" data-i18n="catSoins">Soins & Hygiène</button>
-              <button class="pill-btn" data-cat="ALIMENTAIRE" data-i18n="catAlim">Alimentaire</button>
+            <button id="btnMobileOpenFilters" class="btn btn-secondary btn-sm mobile-filter-btn" title="Filtres">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span id="activeFilterBadge" class="filter-dot hidden"></span>
+            </button>
+          </div>
+
+          <div class="table-meta-bar">
+            <div class="results-count-text">
+              <span data-i18n="showing">Affichage de</span> <strong id="visibleClientsCount">0</strong> <span data-i18n="clientsOf">client(s) sur</span> <span id="totalFilterClientsCount">0</span>
+            </div>
+            <div id="activeFilterSummary" class="active-filter-summary hidden"></div>
+          </div>
+
+          <div class="flat-table-wrapper">
+            <table class="data-table desktop-table" id="clientsTable">
+              <thead>
+                <tr>
+                  <th class="th-w-code" data-i18n="thCode">Code</th>
+                  <th class="th-w-client" data-i18n="thClient">Boutique / Client</th>
+                  <th class="th-w-seg text-center" data-i18n="thSegment">Seg</th>
+                  <th class="th-w-ca text-right" data-i18n="thCA">CA TTC</th>
+                  <th class="th-w-act" data-i18n="thActivation">Activation MSL</th>
+                  <th class="th-w-rem text-center" data-i18n="thRemaining">Restants</th>
+                  <th class="th-w-actions text-center">
+                    <span data-i18n="thDiagnostic">Diagnostic</span>
+                    <button class="info-pop-btn" data-info="diagnostic" aria-label="Aide Diagnostic">!</button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="clientsTableBody"></tbody>
+            </table>
+
+            <div id="clientsMobileList" class="mobile-flat-list"></div>
+
+            <div id="noResultsState" class="empty-results-box hidden">
+              <h3 data-i18n="noResultsTitle">Aucun client trouvé</h3>
+              <p data-i18n="noResultsDesc">Essayez de modifier votre recherche ou de réinitialiser les filtres.</p>
+              <button id="btnResetFilters" class="btn btn-secondary btn-sm" data-i18n="btnReset">Réinitialiser les filtres</button>
             </div>
           </div>
-        </div>
 
-        <div class="flat-table-wrapper">
-          <table class="data-table desktop-table" id="skusTable">
-            <thead>
-              <tr>
-                <th data-i18n="thProduct">Produit / Référence</th>
-                <th data-i18n="thCategory">Famille</th>
-                <th class="text-center" data-i18n="thBuyers">Magasins Acheteurs</th>
-                <th data-i18n="thPenetration">Taux de Pénétration</th>
-                <th class="text-right" data-i18n="thTotalSales">Volume / Tonnage (Kg)</th>
-                <th class="text-center" data-i18n="thStatus">Statut</th>
-              </tr>
-            </thead>
-            <tbody id="skusTableBody">
-              <!-- Dynamically populated -->
-            </tbody>
-          </table>
-
-          <!-- Mobile Native Flat SKU List -->
-          <div id="skusMobileList" class="mobile-flat-list">
-            <!-- Dynamically populated -->
+          <div class="pagination-footer">
+            <div class="pagination-info" id="paginationInfo">Page 1 sur 1</div>
+            <div class="pagination-btns">
+              <button id="btnPrevPage" class="btn btn-secondary btn-sm" data-i18n="btnPrev" disabled>Précédent</button>
+              <button id="btnNextPage" class="btn btn-secondary btn-sm" data-i18n="btnNext">Suivant</button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- TAB 3: AGENCY LEADERBOARD (Cardless Flat Hairline Rows) -->
-      <section id="tabContentLeaderboard" class="tab-pane hidden">
-        <div class="flat-sub-header">
-          <div>
-            <h2 class="sub-header-title">
-              <span data-i18n="leaderboardTitle">Classement des Vendeurs de l'Agence</span>
-              <button class="info-pop-btn" data-info="leaderboard" aria-label="Aide Classement">!</button>
-            </h2>
-            <p class="sub-header-desc" data-i18n="leaderboardDesc">Comparatif de performance globale du chiffre d'affaires et de taux MSL.</p>
+        <!-- TAB 2: PROFILE (Vendor KPIs, Performance & Segment Breakdown) -->
+        <section id="tabContentProfile" class="tab-pane hidden">
+          <div class="profile-header">
+            <div class="profile-identity">
+              <h2 id="profileVendorName" class="profile-vendor-name">—</h2>
+              <span id="profileAgencyName" class="profile-agency-sub">AGENCE</span>
+            </div>
+            <div class="profile-header-actions">
+              <button id="btnSetDefaultVendor" class="btn btn-secondary btn-sm pin-profile-btn">
+                <svg id="starIcon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span id="starBtnText" data-i18n="pinProfile">Mémoriser mon profil</span>
+              </button>
+              <button id="btnProfileChangeVendor" class="btn btn-ghost btn-sm" data-i18n="btnChangeVendor">Changer de vendeur</button>
+            </div>
           </div>
-          <div class="agency-badge" id="agencyBadgeName">AGENCE</div>
-        </div>
 
-        <div class="leaderboard-list" id="leaderboardGrid">
-          <!-- Dynamically populated flat vendor rows -->
-        </div>
-      </section>
+          <!-- KPI Metrics (Lives ONLY here on Profile — 2x2 Hairline Cross Grid!) -->
+          <section class="kpi-strip">
+            <div class="kpi-flat-cell">
+              <div class="kpi-flat-header">
+                <span class="kpi-label" data-i18n="kpiRevenue">Chiffre d'Affaires</span>
+                <button class="info-pop-btn" data-info="ca_ttc" aria-label="Aide CA">!</button>
+              </div>
+              <div class="kpi-flat-val font-mono" id="kpiTotalCA">0 DH</div>
+              <div class="kpi-flat-sub">
+                <span data-i18n="kpiAvgBasket">Panier moyen :</span> <strong id="kpiAvgBasket">0 DH</strong>
+              </div>
+            </div>
 
-    </main>
+            <div class="kpi-flat-cell">
+              <div class="kpi-flat-header">
+                <span class="kpi-label" data-i18n="kpiMslRate">Taux d'Activation MSL</span>
+                <button class="info-pop-btn" data-info="msl_rate" aria-label="Aide Taux MSL">!</button>
+              </div>
+              <div class="kpi-flat-val font-mono text-success" id="kpiActivationRate">0.0%</div>
+              <div class="kpi-flat-sub font-mono">
+                <span id="kpiSkuCoverage" dir="ltr">0 / 0 SKUs</span>
+              </div>
+            </div>
 
-    <!-- Mobile Fixed Native Bottom Tab Bar (Matches Nano Banana Design) -->
+            <div class="kpi-flat-cell">
+              <div class="kpi-flat-header">
+                <span class="kpi-label" data-i18n="kpiClients">Portefeuille Clients</span>
+                <button class="info-pop-btn" data-info="portfolio" aria-label="Aide Portefeuille">!</button>
+              </div>
+              <div class="kpi-flat-val font-mono">
+                <span id="kpiTotalClients">0</span>
+                <span class="kpi-mini-tag" id="kpiActiveClientsBadge">0 actifs</span>
+              </div>
+              <div class="kpi-flat-sub">
+                <strong id="kpiInactiveClients">0</strong> <span data-i18n="kpiDormant">dormants (0 DH)</span>
+              </div>
+            </div>
+
+            <div class="kpi-flat-cell">
+              <div class="kpi-flat-header">
+                <span class="kpi-label" data-i18n="kpiOpportunities">Opportunités Remise (2%)</span>
+                <button class="info-pop-btn" data-info="quick_wins" aria-label="Aide Opportunités">!</button>
+              </div>
+              <div class="kpi-flat-val font-mono text-warning">
+                <span id="kpiQuickWinsCount">0</span>
+                <span class="kpi-mini-tag text-warning" data-i18n="kpiNear100">≤ 3 restants</span>
+              </div>
+              <div class="kpi-flat-sub">
+                <strong id="kpi100PercentClients" class="text-success">0</strong> <span data-i18n="kpiReached100">Remise 2% Validée</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Clean Flat Segment Breakdown -->
+          <section class="profile-section">
+            <div class="profile-section-header">
+              <h3 class="profile-section-title" data-i18n="profileSegTitle">Répartition par Segment</h3>
+              <button class="info-pop-btn" data-info="segments" aria-label="Aide Segments">!</button>
+            </div>
+            <div id="profileSegmentBreakdown" class="profile-segment-list"></div>
+          </section>
+        </section>
+
+        <!-- TAB 3: AGENCY LEADERBOARD -->
+        <section id="tabContentLeaderboard" class="tab-pane hidden">
+          <div class="flat-sub-header">
+            <div>
+              <h2 class="sub-header-title">
+                <span data-i18n="leaderboardTitle">Classement Agence</span>
+                <button class="info-pop-btn" data-info="leaderboard" aria-label="Aide Classement">!</button>
+              </h2>
+              <p class="sub-header-desc" data-i18n="leaderboardDesc">Comparatif du chiffre d'affaires et du taux MSL.</p>
+            </div>
+            <div class="agency-badge" id="agencyBadgeName">AGENCE</div>
+          </div>
+
+          <div class="leaderboard-list" id="leaderboardGrid"></div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Fixed Bottom Tab Bar (Clients / Profile / Agency) -->
     <nav id="mobileBottomNav" class="mobile-bottom-nav hidden" role="tablist" aria-label="Navigation principale">
       <button class="bottom-tab-btn active" data-tab="clients" role="tab">
         <svg class="bottom-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -431,58 +464,82 @@
         </svg>
         <span data-i18n="navClientsShort">Clients</span>
       </button>
-      <button class="bottom-tab-btn" data-tab="products" role="tab">
+      <button class="bottom-tab-btn" data-tab="profile" role="tab">
         <svg class="bottom-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
         </svg>
-        <span data-i18n="navCatalogShort">Catalogue</span>
+        <span data-i18n="navProfileShort">Profil</span>
       </button>
       <button class="bottom-tab-btn" data-tab="leaderboard" role="tab">
         <svg class="bottom-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+          <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
         </svg>
         <span data-i18n="navAgencyShort">Agence</span>
       </button>
     </nav>
 
-    <!-- Client Drill-Down Sheet (Full-Screen Sheet on Mobile, Flat Minimal Modal on Desktop) -->
+    <!-- Vendor Onboarding & Switcher Popup (Min 3 Chars to Display — No "ALL" Option!) -->
+    <div id="vendorPickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="vendorPickerTitle">
+      <div class="modal-window vendor-picker-window">
+        <div class="modal-header">
+          <div class="modal-header-left">
+            <h2 id="vendorPickerTitle" class="modal-client-title" data-i18n="vendorPickerTitle">Trouvez votre nom</h2>
+            <p class="modal-client-subline" data-i18n="vendorPickerSubtitle">Tapez au moins 3 lettres de votre nom puis cliquez dessus.</p>
+          </div>
+          <button id="btnCloseVendorPicker" class="modal-close-btn hidden" aria-label="Fermer">&times;</button>
+        </div>
+
+        <div class="vendor-picker-search-box">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="vendorPickerSearch" class="search-input" placeholder="Tapez au moins 3 lettres..." autocomplete="off">
+            <button id="btnClearVendorPicker" class="btn-clear hidden" title="Effacer">&times;</button>
+          </div>
+          <div id="vendorPickerCount" class="vendor-picker-count"></div>
+        </div>
+
+        <div id="vendorPickerList" class="vendor-picker-list"></div>
+      </div>
+    </div>
+
+    <!-- Client Drill-Down Sheet (Clean Cardless Diagnostic) -->
     <div id="clientModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
       <div class="modal-window">
         <div class="modal-header">
           <div class="modal-header-left">
             <div class="modal-client-badge-group">
-              <span id="modalClientSegBadge" class="badge-seg">SEG C</span>
+              <span id="modalClientSegBadge" class="badge-seg">C</span>
               <span id="modalClientCode" class="modal-client-code">#000000</span>
             </div>
             <h2 id="modalClientName" class="modal-client-title">Nom du Client</h2>
             <div class="modal-client-subline">
-              <span data-i18n="modalVendor">Vendeur :</span> <strong id="modalClientVendor">Nom du Vendeur</strong>
+              <span id="modalClientVendor">—</span>
               <span class="dot-sep">·</span>
-              <span data-i18n="modalCA">CA TTC :</span> <strong id="modalClientCA" class="font-mono">0 DH</strong>
+              <strong id="modalClientCA" class="font-mono">0 DH</strong>
             </div>
           </div>
           <button id="btnCloseModal" class="modal-close-btn" aria-label="Fermer la fiche">&times;</button>
         </div>
 
         <div class="modal-body">
-          <!-- MSL Progress Strip -->
+          <!-- Section 1: Clean 2-Stat MSL Summary -->
           <div class="modal-section">
-            <div class="scorecard-top">
-              <div class="scorecard-col">
+            <div class="modal-kpi-row">
+              <div class="modal-kpi-cell">
                 <div class="scorecard-title-row">
-                  <span class="scorecard-label" data-i18n="modalActivation">Quota d'Activation MSL</span>
+                  <span class="scorecard-label" data-i18n="modalActivation">Quota MSL</span>
                   <button class="info-pop-btn" data-info="modal_msl_score" aria-label="Aide Quota MSL">!</button>
                 </div>
-                <span id="modalScoreText" class="scorecard-value">0 / 20 (0%)</span>
+                <div id="modalScoreText" class="scorecard-value font-mono">0 / 20 (0%)</div>
                 <div id="modalCatalogBreakdownText" class="scorecard-sub-breakdown"></div>
               </div>
-              <div class="scorecard-col scorecard-col-end">
-                <div class="scorecard-title-row scorecard-title-row-right">
-                  <span class="scorecard-label" data-i18n="modalRemaining">SKUs Manquants</span>
+              <div class="modal-kpi-cell">
+                <div class="scorecard-title-row">
+                  <span class="scorecard-label" data-i18n="modalRemaining">Restants (Remise 2%)</span>
                   <button class="info-pop-btn" data-info="modal_remaining_score" aria-label="Aide SKUs Manquants">!</button>
                 </div>
-                <span id="modalRemainingText" class="scorecard-value-warning">0</span>
-                <div id="modalRemainingSubText" class="scorecard-sub-breakdown text-warning"></div>
+                <div id="modalRemainingText" class="scorecard-value font-mono">0</div>
+                <div id="modalRemainingSubText" class="scorecard-sub-breakdown"></div>
               </div>
             </div>
             <div class="progress-bar-track-lg">
@@ -490,67 +547,58 @@
             </div>
           </div>
 
-          <!-- 7 Essential Eligibility Pillars (Flat Hairline Section, No Card Box) -->
+          <!-- Section 2: 7 Essential MTO Pillars (Cardless Flat Hairline Rows) -->
           <div class="modal-section">
-            <div class="pillars-box-header">
-              <div class="pillars-header-title">
-                <strong data-i18n="modalPillarsTitle">Les 7 Piliers & Règle MTO (Remise 2%)</strong>
+            <div class="diag-section-head">
+              <div class="diag-section-title">
+                <span data-i18n="modalPillarsTitle">Les 7 Piliers MTO (Remise 2%)</span>
                 <button class="info-pop-btn" data-info="pillars_eligibility" aria-label="Aide Éligibilité 7 Piliers">!</button>
               </div>
-              <div id="modalPillarsStatusBadge" class="pillars-status-badge"></div>
+              <span id="modalPillarsStatusBadge" class="pillars-status-badge"></span>
             </div>
-            <div class="pillars-grid" id="modalPillarsGrid"></div>
+            <div class="pillars-list" id="modalPillarsGrid"></div>
           </div>
 
-          <!-- Smart Recommendation Pitch (Flat Hairline Section) -->
+          <!-- Section 3: Top 3 Priorities (Minimal Flat List) -->
           <div class="modal-section">
-            <div class="pitch-box-header">
-              <div class="pitch-box-title">
-                <strong data-i18n="modalPitchTitle">Diagnostic Terrain & Priorités</strong>
+            <div class="diag-section-head">
+              <div class="diag-section-title">
+                <span data-i18n="modalPitchTitle">Priorités à proposer</span>
                 <button class="info-pop-btn" data-info="modal_pitch" aria-label="Aide Pitch">!</button>
               </div>
-              <span class="pitch-tag" id="modalPitchTag" data-i18n="modalPitchTag">Priorités</span>
             </div>
-            <div id="modalPitchRecommendations" class="pitch-recommendations-list"></div>
+            <div id="modalPitchRecommendations" class="pitch-list"></div>
           </div>
 
-          <!-- Ordered vs Missing SKUs (Flat Split Sections, No Boxed Cards) -->
-          <div class="modal-skus-split">
-            <div class="skus-column">
-              <div class="column-header">
-                <div class="col-title text-success">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span data-i18n="modalOrderedSkus">Articles Commandés</span> (<span id="modalActiveSkusCount">0</span>)
-                  <button class="info-pop-btn" data-info="modal_bought_skus" aria-label="Aide Articles Commandés">!</button>
-                </div>
-                <div id="modalActiveSkusSub" class="col-subtext"></div>
-              </div>
-              <div class="modal-sku-search-wrap">
-                <input type="text" id="modalActiveSkusSearch" class="search-input search-input-sm" placeholder="Rechercher article commandé...">
-              </div>
-              <div id="modalActiveSkusList" class="sku-item-list"></div>
+          <!-- Section 4: Ordered / Missing SKUs (Clean Single 2-Tab Switcher) -->
+          <div class="modal-section modal-section-skus">
+            <div class="modal-sku-tabs" role="tablist">
+              <button type="button" id="btnModalTabOrdered" class="modal-sku-tab active" data-modal-tab="ordered" role="tab">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="modalOrderedSkus">Commandés</span>
+                <span id="modalActiveSkusCount" class="modal-tab-count font-mono">0</span>
+              </button>
+              <button type="button" id="btnModalTabMissing" class="modal-sku-tab" data-modal-tab="missing" role="tab">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span data-i18n="modalMissingSkus">Non détenus</span>
+                <span id="modalMissingSkusCount" class="modal-tab-count font-mono">0</span>
+              </button>
             </div>
-
-            <div class="skus-column">
-              <div class="column-header">
-                <div class="col-title text-warning">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                  <span data-i18n="modalMissingSkus">Articles Non Détenus</span> (<span id="modalMissingSkusCount">0</span>)
-                  <button class="info-pop-btn" data-info="modal_missing_skus" aria-label="Aide Articles Non Détenus">!</button>
-                </div>
-                <div id="modalMissingSkusSub" class="col-subtext"></div>
+            <div id="modalSkuTabSub" class="col-subtext"></div>
+            <div class="modal-sku-search-wrap">
+              <div class="search-input-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="modalSkuSearch" class="search-input search-input-sm" placeholder="Rechercher un article..." autocomplete="off">
               </div>
-              <div class="modal-sku-search-wrap">
-                <input type="text" id="modalMissingSkusSearch" class="search-input search-input-sm" placeholder="Rechercher article non détenu...">
-              </div>
-              <div id="modalMissingSkusList" class="sku-item-list"></div>
             </div>
+            <div id="modalSkuList" class="sku-item-list"></div>
           </div>
         </div>
 
         <div class="modal-footer">
           <button id="btnShareWhatsAppClient" class="btn btn-secondary btn-sm">
-            <span data-i18n="modalBtnWhatsApp">Partager via WhatsApp</span>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span data-i18n="modalBtnWhatsApp">Partager WhatsApp</span>
           </button>
           <button id="btnCloseModalBottom" class="btn btn-primary btn-sm" data-i18n="modalBtnClose">Fermer</button>
         </div>
@@ -571,7 +619,8 @@
 
   </div>
 
-  <!-- Application Logic -->
-  <script src="app.js?v=6"></script>
+  <!-- Deferred Non-Blocking Scripts -->
+  <script src="libs/xlsx.full.min.js" defer></script>
+  <script src="app.js?v=15" defer></script>
 </body>
 </html>

@@ -27,8 +27,13 @@
       tabCatalog: 'Catalogue SKUs',
       tabLeaderboard: 'Classement Agence',
       navClientsShort: 'Clients',
-      navCatalogShort: 'Catalogue',
+      navProfileShort: 'Profil',
       navAgencyShort: 'Agence',
+      sidebarNavSection: 'Navigation',
+      sidebarFiltersSection: 'Filtres Clients',
+      btnResetShort: 'Réinitialiser',
+      profileSegTitle: 'Répartition par Segment',
+      vendorPickerMinChars: 'Tapez au moins 3 lettres pour rechercher votre nom',
       kpiRevenue: "Chiffre d'Affaires",
       kpiAvgBasket: 'Panier moyen :',
       kpiMslRate: "Taux d'Activation MSL",
@@ -48,12 +53,12 @@
       sortRemAsc: 'SKUs restants (Proches 100%)',
       sortNomAsc: 'Nom Client (A - Z)',
       smartFilterLabel: 'Actions rapides :',
-      chipQuickWins: '🚀 Opportunités Rapides (≤3)',
-      chipZero: '⚠️ Non Activés (0%)',
+      chipQuickWins: 'Opportunités (≤3)',
+      chipZero: 'Non Activés (0%)',
       chipMid: 'En Cours (1% - 50%)',
       chipHigh: 'Bien Engagés (>50%)',
-      chipFull: '⭐ 100% Validé',
-      chipTopCA: '💎 Top 20% CA',
+      chipFull: '100% Validé',
+      chipTopCA: 'Top 20% CA',
       showing: 'Affichage de',
       clientsOf: 'client(s) sur',
       btnPrint: 'Imprimer / PDF',
@@ -86,21 +91,30 @@
       leaderboardDesc: "Comparatif de performance globale du chiffre d'affaires et de taux MSL.",
       modalVendor: 'Vendeur :',
       modalCA: 'CA TTC :',
-      modalActivation: "Quota d'Activation MSL",
-      modalRemaining: 'SKUs Manquants pour la Remise 2%',
-      modalPillarsTitle: 'Éligibilité Remise MSL (2% pour le magasin) : Les 7 Piliers & Règle MTO',
-      modalPitchTitle: 'Diagnostic Terrain & Argumentaire de Vente',
-      modalPitchTag: 'Priorités Visite',
-      modalOrderedSkus: 'Articles Commandés au Catalogue (Tonnage Kg)',
-      modalMissingSkus: 'Articles Non Détenus au Catalogue',
-      modalSearchOrderedPlaceholder: 'Rechercher article commandé...',
-      modalSearchMissingPlaceholder: 'Rechercher article non détenu...',
+      modalActivation: 'Quota MSL',
+      modalRemaining: 'Restants (Remise 2%)',
+      modalPillarsTitle: 'Les 7 Piliers MTO (Remise 2%)',
+      modalPitchTitle: 'Priorités à proposer',
+      modalPitchTag: 'Priorités',
+      modalOrderedSkus: 'Commandés',
+      modalMissingSkus: 'Non détenus',
+      modalSkuSearchPlaceholder: 'Rechercher un article...',
       modalNoSkuFound: 'Aucun article trouvé',
-      modalBtnWhatsApp: 'Partager via WhatsApp',
+      modalBtnWhatsApp: 'Partager WhatsApp',
       modalBtnClose: 'Fermer',
       searchPlaceholder: 'Rechercher par nom de boutique ou code client...',
-      vendorSearchPlaceholder: 'Rechercher un vendeur par nom...',
+      vendorSearchPlaceholder: 'Tapez au moins 3 lettres...',
       noVendorFound: 'Aucun vendeur trouvé',
+      vendorPickerTitle: 'Trouvez votre nom',
+      vendorPickerSubtitle: 'Tapez au moins 3 lettres de votre nom puis cliquez dessus.',
+      sidebarVendorSection: 'Profil Vendeur',
+      btnChangeVendor: 'Changer de vendeur',
+      sidebarDataSection: 'Données & Export',
+      sidebarPrefsSection: 'Préférences',
+      themeDark: 'Mode Sombre',
+      themeLight: 'Mode Clair',
+      loadingApp: 'Chargement...',
+      loadingFile: 'Analyse du fichier Excel...',
       skuSearchPlaceholder: 'Filtrer les articles...',
     },
     ar: {
@@ -118,8 +132,13 @@
       tabCatalog: 'دليل المنتجات',
       tabLeaderboard: 'ترتيب الوكالة',
       navClientsShort: 'الزبناء',
-      navCatalogShort: 'المنتجات',
+      navProfileShort: 'حسابي',
       navAgencyShort: 'الوكالة',
+      sidebarNavSection: 'القائمة',
+      sidebarFiltersSection: 'تصفية الزبناء',
+      btnResetShort: 'إعادة ضبط',
+      profileSegTitle: 'التوزيع حسب الصنف',
+      vendorPickerMinChars: 'اكتب 3 أحرف على الأقل للبحث عن اسمك',
       kpiRevenue: 'المبيعات الكلية (CA)',
       kpiAvgBasket: 'متوسط السلة :',
       kpiMslRate: 'نسبة التفعيل الإلزامي (MSL)',
@@ -139,12 +158,12 @@
       sortRemAsc: 'المتبقي (الأقرب للهدف)',
       sortNomAsc: 'اسم المحل (أ - ي)',
       smartFilterLabel: 'تصفية سريعة :',
-      chipQuickWins: '🚀 فرص سريعة (≤3 منتجات)',
-      chipZero: '⚠️ غير مفعّلة (0%)',
+      chipQuickWins: 'فرص سريعة (≤3)',
+      chipZero: 'غير مفعّلة (0%)',
       chipMid: 'قيد التفعيل (1% - 50%)',
       chipHigh: 'متقدمة (>50%)',
-      chipFull: '⭐ تم تحقيق 100%',
-      chipTopCA: '💎 أعلى 20% مبيعات',
+      chipFull: 'تم تحقيق 100%',
+      chipTopCA: 'أعلى 20% مبيعات',
       showing: 'عرض',
       clientsOf: 'محل من أصل',
       btnPrint: 'طباعة / PDF',
@@ -177,21 +196,30 @@
       leaderboardDesc: 'مقارنة الأداء الشامل في المبيعات ونسبة تفعيل المنتجات الإلزامية.',
       modalVendor: 'البائع :',
       modalCA: 'المبيعات :',
-      modalActivation: 'كوتا التفعيل الإلزامي (MSL)',
-      modalRemaining: 'المنتجات الناقصة لتأهيل المحل لخصم 2%',
-      modalPillarsTitle: 'تأهيل المحل لخصم MSL الشهري (2% للبقال): الأركان الأساسية الـ 7 وشرط MTO',
-      modalPitchTitle: 'تشخيص المحل وأهم أولويات البيع لإقناع البقال',
-      modalPitchTag: 'أولويات الزيارة',
-      modalOrderedSkus: 'المنتجات المطلوبة من الكتالوج (الحجم بالكيلوغرام)',
-      modalMissingSkus: 'المنتجات غير المطلوبة من الكتالوج',
-      modalSearchOrderedPlaceholder: 'ابحث في المواد المطلوبة...',
-      modalSearchMissingPlaceholder: 'ابحث في المواد غير المطلوبة...',
+      modalActivation: 'كوتا التفعيل (MSL)',
+      modalRemaining: 'المتبقي (خصم 2%)',
+      modalPillarsTitle: 'الأركان الـ 7 الأساسية (MTO)',
+      modalPitchTitle: 'أولويات البيع المقترحة',
+      modalPitchTag: 'أولويات',
+      modalOrderedSkus: 'المطلوبة',
+      modalMissingSkus: 'غير المطلوبة',
+      modalSkuSearchPlaceholder: 'ابحث عن منتج...',
       modalNoSkuFound: 'لم يتم العثور على أي مادة',
-      modalBtnWhatsApp: 'مشاركة عبر واتساب',
+      modalBtnWhatsApp: 'مشاركة واتساب',
       modalBtnClose: 'إغلاق',
       searchPlaceholder: 'ابحث باسم المحل أو رمز الزبون...',
-      vendorSearchPlaceholder: 'ابحث عن بائع بالاسم...',
+      vendorSearchPlaceholder: 'اكتب 3 أحرف على الأقل...',
       noVendorFound: 'لم يتم العثور على أي بائع',
+      vendorPickerTitle: 'ابحث عن اسمك',
+      vendorPickerSubtitle: 'اكتب 3 أحرف على الأقل من اسمك ثم اضغط عليه.',
+      sidebarVendorSection: 'حساب البائع',
+      btnChangeVendor: 'تغيير البائع',
+      sidebarDataSection: 'البيانات والتصدير',
+      sidebarPrefsSection: 'الإعدادات',
+      themeDark: 'الوضع الداكن',
+      themeLight: 'الوضع الفاتح',
+      loadingApp: 'جاري التحميل...',
+      loadingFile: 'جاري قراءة ملف الإكسيل...',
       skuSearchPlaceholder: 'ابحث عن منتج...',
     },
   };
@@ -460,7 +488,7 @@
               <div class="pop-item-body">
                 <div class="pop-item-head"><span class="pop-item-title">Huiles de Table (HT)</span><span class="pop-badge">≥ 6 L</span></div>
                 <div class="pop-item-sub">Même calibre obligatoire</div>
-                <div class="pop-item-warn">⚠️ Exemple : 5 L ne suffit pas pour valider ce pilier.</div>
+                <div class="pop-item-warn">Exemple : 5 L ne suffit pas pour valider ce pilier.</div>
               </div>
             </li>
             <li>
@@ -506,7 +534,7 @@
               </div>
             </li>
           </ol>
-          <div class="pop-note pop-note-success">✅ <strong>7/7 piliers + quota segment</strong> = <strong>2% de remise</strong> sur tout le CA mensuel du client !</div>
+          <div class="pop-note pop-note-success"><strong>7/7 piliers + quota segment</strong> = <strong>2% de remise</strong> sur tout le CA mensuel du client.</div>
         `,
       },
       ar: {
@@ -519,7 +547,7 @@
               <div class="pop-item-body">
                 <div class="pop-item-head"><span class="pop-item-title">زيوت المائدة (HT)</span><span class="pop-badge">≥ 6 لتر</span></div>
                 <div class="pop-item-sub">من نفس الصنف</div>
-                <div class="pop-item-warn">⚠️ مثال: شراء 5 لتر فقط لا يُحتسب ولا يؤهّل هذا الركن.</div>
+                <div class="pop-item-warn">مثال: شراء 5 لتر فقط لا يُحتسب ولا يؤهّل هذا الركن.</div>
               </div>
             </li>
             <li>
@@ -565,7 +593,7 @@
               </div>
             </li>
           </ol>
-          <div class="pop-note pop-note-success">✅ تحقيق <strong>الأركان الـ 7 + كوتا الصنف</strong> يمنح البقال <strong>خصم 2%</strong> — أقوى حجة تفاوضية للبائع!</div>
+          <div class="pop-note pop-note-success">تحقيق <strong>الأركان الـ 7 + كوتا الصنف</strong> يمنح البقال <strong>خصم 2%</strong> — أقوى حجة تفاوضية للبائع.</div>
         `,
       },
     },
@@ -666,8 +694,9 @@
     fileName: '',
     vendors: [],
     vendorStats: new Map(),
-    activeVendor: 'ALL',
+    activeVendor: null,
     vendorSearchQuery: '',
+    vendorPickerMandatory: false,
     pinnedVendor: localStorage.getItem('vento_pinned_vendor') || null,
     activeTab: 'clients',
     theme: localStorage.getItem('vento_theme') || 'dark',
@@ -685,9 +714,9 @@
     skuSearchQuery: '',
     skuCategoryFilter: 'ALL',
 
-    // Modal SKU search queries
-    modalActiveSearchQuery: '',
-    modalMissingSearchQuery: '',
+    // Modal SKU state
+    modalSkuTab: 'ordered',
+    modalSkuSearchQuery: '',
 
     selectedClientForModal: null,
     activePopover: null,
@@ -697,7 +726,27 @@
   // DOM ELEMENT REFERENCES
   // =========================================================================
   const dom = {
+    appLoader: document.getElementById('appLoader'),
+    loaderMessage: document.getElementById('loaderMessage'),
+
+    btnToggleSidebar: document.getElementById('btnToggleSidebar'),
+    btnCloseSidebar: document.getElementById('btnCloseSidebar'),
+    appSidebar: document.getElementById('appSidebar'),
+    sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+    sidebarNavSection: document.getElementById('sidebarNavSection'),
+    sidebarFiltersSection: document.getElementById('sidebarFiltersSection'),
+    btnSidebarResetFilters: document.getElementById('btnSidebarResetFilters'),
+    btnSidebarChangeVendor: document.getElementById('btnSidebarChangeVendor'),
+    btnProfileChangeVendor: document.getElementById('btnProfileChangeVendor'),
+    btnMobileOpenFilters: document.getElementById('btnMobileOpenFilters'),
+    activeFilterBadge: document.getElementById('activeFilterBadge'),
+    activeFilterSummary: document.getElementById('activeFilterSummary'),
+    pageHeaderTitle: document.getElementById('pageHeaderTitle'),
+    sidebarFooter: document.getElementById('sidebarFooter'),
+    sidebarDatasetStats: document.getElementById('sidebarDatasetStats'),
+
     themeToggle: document.getElementById('themeToggle'),
+    themeToggleText: document.getElementById('themeToggleText'),
     themeIconSun: document.getElementById('themeIconSun'),
     themeIconMoon: document.getElementById('themeIconMoon'),
     metaThemeColor: document.getElementById('metaThemeColor'),
@@ -711,28 +760,35 @@
     excelFileInputDrop: document.getElementById('excelFileInputDrop'),
 
     mainWorkspace: document.getElementById('mainWorkspace'),
-    activeFileIndicator: document.getElementById('activeFileIndicator'),
-    activeFileName: document.getElementById('activeFileName'),
-    activeFileStats: document.getElementById('activeFileStats'),
+    tabletViewTabs: document.getElementById('tabletViewTabs'),
     btnExportVendorExcel: document.getElementById('btnExportVendorExcel'),
 
-    vendorSelect: document.getElementById('vendorSelect'),
+    btnOpenVendorPicker: document.getElementById('btnOpenVendorPicker'),
+    activeVendorNameText: document.getElementById('activeVendorNameText'),
+    navStarIcon: document.getElementById('navStarIcon'),
     btnSetDefaultVendor: document.getElementById('btnSetDefaultVendor'),
     starBtnText: document.getElementById('starBtnText'),
-    vendorSearchInput: document.getElementById('vendorSearchInput'),
-    btnClearVendorSearch: document.getElementById('btnClearVendorSearch'),
-    vendorSearchCount: document.getElementById('vendorSearchCount'),
-    vendorPillList: document.getElementById('vendorPillList'),
+
+    vendorPickerModal: document.getElementById('vendorPickerModal'),
+    btnCloseVendorPicker: document.getElementById('btnCloseVendorPicker'),
+    vendorPickerSearch: document.getElementById('vendorPickerSearch'),
+    btnClearVendorPicker: document.getElementById('btnClearVendorPicker'),
+    vendorPickerCount: document.getElementById('vendorPickerCount'),
+    vendorPickerList: document.getElementById('vendorPickerList'),
 
     // View tabs
     tabBtns: document.querySelectorAll('.tab-btn'),
+    sidebarTabBtns: document.querySelectorAll('.sidebar-tab-btn'),
     bottomTabBtns: document.querySelectorAll('.bottom-tab-btn'),
     mobileBottomNav: document.getElementById('mobileBottomNav'),
     tabPaneClients: document.getElementById('tabContentClients'),
-    tabPaneProducts: document.getElementById('tabContentProducts'),
+    tabPaneProfile: document.getElementById('tabContentProfile'),
     tabPaneLeaderboard: document.getElementById('tabContentLeaderboard'),
 
-    // Executive KPIs
+    // Profile & KPIs
+    profileVendorName: document.getElementById('profileVendorName'),
+    profileAgencyName: document.getElementById('profileAgencyName'),
+    profileSegmentBreakdown: document.getElementById('profileSegmentBreakdown'),
     kpiTotalCA: document.getElementById('kpiTotalCA'),
     kpiAvgBasket: document.getElementById('kpiAvgBasket'),
     kpiActivationRate: document.getElementById('kpiActivationRate'),
@@ -748,7 +804,7 @@
     btnClearSearch: document.getElementById('btnClearSearch'),
     segmentFilterPills: document.querySelectorAll('#segmentFilterPills .pill-btn'),
     sortSelect: document.getElementById('sortSelect'),
-    smartChips: document.querySelectorAll('#smartChipsGroup .chip-btn'),
+    smartChips: document.querySelectorAll('#smartChipsGroup .sidebar-chip-btn'),
     visibleClientsCount: document.getElementById('visibleClientsCount'),
     totalFilterClientsCount: document.getElementById('totalFilterClientsCount'),
     clientsTableBody: document.getElementById('clientsTableBody'),
@@ -761,12 +817,6 @@
 
     btnPrintRouteSheet: document.getElementById('btnPrintRouteSheet'),
     btnCopyDailySummary: document.getElementById('btnCopyDailySummary'),
-
-    // SKU tab controls
-    skuSearchInput: document.getElementById('skuSearchInput'),
-    skuCategoryPills: document.querySelectorAll('#skuCategoryPills .pill-btn'),
-    skusTableBody: document.getElementById('skusTableBody'),
-    skusMobileList: document.getElementById('skusMobileList'),
 
     // Leaderboard
     leaderboardGrid: document.getElementById('leaderboardGrid'),
@@ -789,14 +839,12 @@
     modalPillarsStatusBadge: document.getElementById('modalPillarsStatusBadge'),
     modalPillarsGrid: document.getElementById('modalPillarsGrid'),
     modalPitchRecommendations: document.getElementById('modalPitchRecommendations'),
+    modalSkuTabBtns: document.querySelectorAll('.modal-sku-tab'),
     modalActiveSkusCount: document.getElementById('modalActiveSkusCount'),
-    modalActiveSkusSub: document.getElementById('modalActiveSkusSub'),
-    modalActiveSkusSearch: document.getElementById('modalActiveSkusSearch'),
-    modalActiveSkusList: document.getElementById('modalActiveSkusList'),
     modalMissingSkusCount: document.getElementById('modalMissingSkusCount'),
-    modalMissingSkusSub: document.getElementById('modalMissingSkusSub'),
-    modalMissingSkusSearch: document.getElementById('modalMissingSkusSearch'),
-    modalMissingSkusList: document.getElementById('modalMissingSkusList'),
+    modalSkuTabSub: document.getElementById('modalSkuTabSub'),
+    modalSkuSearch: document.getElementById('modalSkuSearch'),
+    modalSkuList: document.getElementById('modalSkuList'),
     btnShareWhatsAppClient: document.getElementById('btnShareWhatsAppClient'),
 
     // Feature Explanations Popover
@@ -847,6 +895,16 @@
   };
 
   // =========================================================================
+  // MONOCHROME SVG ICONS (No emojis anywhere)
+  // =========================================================================
+  const SVG_ICONS = {
+    checkCircle: '<svg class="pillar-status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    alertCircle: '<svg class="pillar-status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    circle: '<svg class="pillar-status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>',
+    starPinned: '<svg class="icon-xs" style="color:var(--success)" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  };
+
+  // =========================================================================
   // 7 ESSENTIAL ELIGIBILITY PILLARS & MTO MECHANISM (October 2026 Direct Deployment Rules)
   // =========================================================================
   const SEVEN_PILLARS = [
@@ -855,7 +913,6 @@
       brand: 'HT',
       nameFr: 'Huiles de Table',
       nameAr: 'زيوت المائدة',
-      icon: '🛢️',
       mto: 6.0,
       mtoDisplayFr: '6 L',
       mtoDisplayAr: '6 لتر',
@@ -868,7 +925,6 @@
       brand: 'HO',
       nameFr: "Huile d'Olive",
       nameAr: 'زيت الزيتون',
-      icon: '🫒',
       mto: 3.0,
       mtoDisplayFr: '3 L',
       mtoDisplayAr: '3 لتر',
@@ -881,7 +937,6 @@
       brand: 'Familia',
       nameFr: 'Familia',
       nameAr: 'فاميليا',
-      icon: '🧈',
       mto: 1.0,
       mtoDisplayFr: '1 Kg',
       mtoDisplayAr: '1 كغ',
@@ -894,7 +949,6 @@
       brand: 'LEDDA',
       nameFr: 'LEDDA',
       nameAr: 'اللذة',
-      icon: '🧈',
       mto: 1.0,
       mtoDisplayFr: '1 Kg',
       mtoDisplayAr: '1 كغ',
@@ -907,7 +961,6 @@
       brand: 'Taous',
       nameFr: 'Taous',
       nameAr: 'طاووس',
-      icon: '🧼',
       mto: 0.900,
       mtoDisplayFr: '900 g',
       mtoDisplayAr: '900 غ',
@@ -920,7 +973,6 @@
       brand: 'El Ekef',
       nameFr: 'El Ekef',
       nameAr: 'الكف',
-      icon: '🧽',
       mto: 2.7,
       mtoDisplayFr: '2,7 Kg',
       mtoDisplayAr: '2.7 كغ',
@@ -933,7 +985,6 @@
       brand: 'El Menjel',
       nameFr: 'El Menjel',
       nameAr: 'المنجل',
-      icon: '🧼',
       mto: 2.7,
       mtoDisplayFr: '2,7 Kg',
       mtoDisplayAr: '2.7 كغ',
@@ -955,8 +1006,67 @@
   }
 
   // =========================================================================
+  // SPLASH / LOADING SCREEN & COLLAPSIBLE SIDEBAR
+  // =========================================================================
+  function showLoader(message) {
+    if (!dom.appLoader) return;
+    const t = i18n[state.lang] || i18n.fr;
+    if (dom.loaderMessage) dom.loaderMessage.textContent = message || t.loadingApp;
+    dom.appLoader.classList.remove('loader-hidden');
+  }
+
+  function hideLoader() {
+    if (!dom.appLoader) return;
+    dom.appLoader.classList.add('loader-hidden');
+  }
+
+  function openSidebar() {
+    if (!dom.appSidebar) return;
+    dom.appSidebar.classList.add('open');
+    dom.appSidebar.setAttribute('aria-hidden', 'false');
+    if (dom.sidebarBackdrop) {
+      dom.sidebarBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => dom.sidebarBackdrop.classList.add('open'));
+    }
+  }
+
+  function closeSidebar() {
+    if (!dom.appSidebar) return;
+    dom.appSidebar.classList.remove('open');
+    dom.appSidebar.setAttribute('aria-hidden', 'true');
+    if (dom.sidebarBackdrop) {
+      dom.sidebarBackdrop.classList.remove('open');
+      setTimeout(() => {
+        if (!dom.appSidebar.classList.contains('open')) {
+          dom.sidebarBackdrop.classList.add('hidden');
+        }
+      }, 220);
+    }
+  }
+
+  if (dom.btnToggleSidebar) dom.btnToggleSidebar.addEventListener('click', openSidebar);
+  if (dom.btnCloseSidebar) dom.btnCloseSidebar.addEventListener('click', closeSidebar);
+  if (dom.sidebarBackdrop) dom.sidebarBackdrop.addEventListener('click', closeSidebar);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (dom.appSidebar && dom.appSidebar.classList.contains('open')) {
+        closeSidebar();
+      } else if (dom.vendorPickerModal && !dom.vendorPickerModal.classList.contains('hidden') && !state.vendorPickerMandatory) {
+        closeVendorPicker();
+      }
+    }
+  });
+
+  // =========================================================================
   // THEME MANAGEMENT
   // =========================================================================
+  function updateThemeToggleLabel() {
+    if (!dom.themeToggleText) return;
+    const t = i18n[state.lang] || i18n.fr;
+    dom.themeToggleText.textContent = state.theme === 'dark' ? t.themeLight : t.themeDark;
+  }
+
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
@@ -970,27 +1080,80 @@
       dom.themeIconMoon.classList.add('hidden');
       if (dom.metaThemeColor) dom.metaThemeColor.setAttribute('content', '#121212');
     }
+    updateThemeToggleLabel();
   }
 
-  dom.themeToggle.addEventListener('click', () => {
-    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+  dom.themeToggle.addEventListener('click', (e) => {
+    const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
+    const rect = dom.themeToggle.getBoundingClientRect();
+    const x = e.clientX || (rect.left + rect.width / 2);
+    const y = e.clientY || (rect.top + rect.height / 2);
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    if (typeof document.startViewTransition === 'function') {
+      const transition = document.startViewTransition(() => {
+        applyTheme(nextTheme);
+      });
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 500,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      }).catch(() => {});
+    } else {
+      // Smooth radial overlay fallback for older browsers
+      const ripple = document.createElement('div');
+      ripple.className = 'theme-ripple-fallback';
+      ripple.style.background = nextTheme === 'light' ? '#ffffff' : '#121212';
+      ripple.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+      document.body.appendChild(ripple);
+      const anim = ripple.animate(
+        [
+          { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0.9 },
+          { clipPath: `circle(${endRadius}px at ${x}px ${y}px)`, opacity: 0.9 },
+        ],
+        { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+      anim.onfinish = () => {
+        applyTheme(nextTheme);
+        ripple.remove();
+      };
+    }
   });
 
   // =========================================================================
   // LOCALIZATION SYSTEM (FR / AR)
   // =========================================================================
+  function updateSidebarDatasetStats() {
+    if (!dom.sidebarDatasetStats || !state.records || state.records.length === 0) return;
+    const clientWord = state.lang === 'ar' ? 'محل' : 'clients';
+    const vendorWord = state.lang === 'ar' ? 'بائع' : 'vendeurs';
+    dom.sidebarDatasetStats.textContent = `${state.records.length.toLocaleString('fr-FR')} ${clientWord} · ${state.vendors.length} ${vendorWord}`;
+    if (dom.sidebarFooter) dom.sidebarFooter.classList.remove('hidden');
+  }
+
   function applyLanguage(lang) {
     state.lang = lang;
     localStorage.setItem('vento_lang', lang);
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
 
-    // Update button text to offer the alternative language
     dom.langToggleText.textContent = lang === 'fr' ? 'العربية' : 'Français';
 
     const t = i18n[lang] || i18n.fr;
 
-    // Update text content of elements with data-i18n
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (t[key] !== undefined) {
@@ -998,22 +1161,25 @@
       }
     });
 
+    updateThemeToggleLabel();
+
     // Update placeholders
     dom.clientSearchInput.placeholder = t.searchPlaceholder;
-    if (dom.vendorSearchInput) dom.vendorSearchInput.placeholder = t.vendorSearchPlaceholder;
-    if (dom.skuSearchInput) dom.skuSearchInput.placeholder = t.skuSearchPlaceholder;
-    if (dom.modalActiveSkusSearch) dom.modalActiveSkusSearch.placeholder = t.modalSearchOrderedPlaceholder;
-    if (dom.modalMissingSkusSearch) dom.modalMissingSkusSearch.placeholder = t.modalSearchMissingPlaceholder;
+    if (dom.vendorPickerSearch) dom.vendorPickerSearch.placeholder = t.vendorSearchPlaceholder;
+    if (dom.modalSkuSearch) dom.modalSkuSearch.placeholder = t.modalSkuSearchPlaceholder;
+
+    updatePageHeaderTitle();
 
     // Re-render views if dataset is loaded
     if (state.records && state.records.length > 0) {
-      const clientWord = lang === 'ar' ? 'محل' : 'clients';
-      const vendorWord = lang === 'ar' ? 'بائع' : 'vendeur(s)';
-      dom.activeFileStats.textContent = `${state.records.length.toLocaleString('fr-FR')} ${clientWord} • ${state.vendors.length} ${vendorWord}`;
-      populateVendorDropdown();
-      renderVendorPills();
-      renderCurrentVendorView();
-      updatePinnedVendorButton();
+      updateSidebarDatasetStats();
+      if (dom.vendorPickerModal && !dom.vendorPickerModal.classList.contains('hidden')) {
+        renderVendorPickerList();
+      }
+      if (state.activeVendor) {
+        renderCurrentVendorView();
+        updatePinnedVendorButton();
+      }
       if (state.selectedClientForModal) {
         openClientModal(state.selectedClientForModal.code);
       }
@@ -1053,7 +1219,7 @@
   function getPopoverClientContext() {
     const client = state.selectedClientForModal;
     if (!client) return null;
-    const target = client.msl_act + client.sku_rem;
+    const target = client.msl_target || (client.msl_act + client.sku_rem);
     const totalCatalog = state.allSkus.length;
     const totalBought = Object.keys(client.skus || {}).length;
     const extraBought = Math.max(0, totalBought - client.msl_act);
@@ -1197,9 +1363,15 @@
         if (!code && !nom && !vendeur) continue;
 
         const mslAct = colMap.mslAct !== undefined ? Math.round(Number(row[colMap.mslAct]) || 0) : 0;
+        const rawSkuRem = colMap.skuRem !== undefined ? Math.round(Number(row[colMap.skuRem]) || 0) : 0;
+        const mslTarget = Math.max(0, mslAct + rawSkuRem);
+        const skuRem = Math.max(0, rawSkuRem);
         let tauxAct = colMap.tauxAct !== undefined ? Number(row[colMap.tauxAct]) || 0 : 0;
-        if (tauxAct <= 1.0 && tauxAct > 0) tauxAct = Math.round(tauxAct * 1000) / 10;
-        const skuRem = colMap.skuRem !== undefined ? Math.round(Number(row[colMap.skuRem]) || 0) : 0;
+        if (mslTarget > 0) {
+          tauxAct = Math.round((mslAct / mslTarget) * 1000) / 10;
+        } else if (tauxAct > 0 && tauxAct <= 10) {
+          tauxAct = Math.round(tauxAct * 1000) / 10;
+        }
         const caTTC = colMap.caTTC !== undefined ? Math.round((Number(row[colMap.caTTC]) || 0) * 100) / 100 : 0;
 
         const skus = {};
@@ -1219,6 +1391,7 @@
           code: code || `C-${r}`,
           segment: ['A', 'B', 'C', 'D'].includes(segment) ? segment : 'C',
           msl_act: mslAct,
+          msl_target: mslTarget,
           taux_act: tauxAct,
           sku_rem: skuRem,
           ca_ttc: caTTC,
@@ -1227,15 +1400,45 @@
         });
       }
 
-      loadDatasetIntoApp(records, Array.from(allSkusSet), fileName);
-      showToast(state.lang === 'ar' ? `تم تحميل الملف بنجاح (${records.length} محل).` : `Fichier chargé avec succès (${records.length} clients).`, 'success');
+      loadDatasetIntoApp(records, Array.from(allSkusSet), fileName, { isFreshUpload: true });
     } catch (err) {
       console.error('Error parsing excel:', err);
-      showToast('Erreur de lecture du fichier.', 'danger');
+      showToast(state.lang === 'ar' ? 'خطأ في قراءة الملف.' : 'Erreur de lecture du fichier.', 'danger');
+    } finally {
+      hideLoader();
     }
   }
 
-  function loadDatasetIntoApp(records, allSkus, fileName) {
+  function revealWorkspaceForVendor() {
+    dom.dropZoneSection.classList.add('hidden');
+    dom.mainWorkspace.classList.remove('hidden');
+    if (dom.tabletViewTabs) dom.tabletViewTabs.classList.remove('hidden');
+    if (dom.mobileBottomNav) dom.mobileBottomNav.classList.remove('hidden');
+    if (dom.btnOpenVendorPicker) dom.btnOpenVendorPicker.classList.remove('hidden');
+    if (dom.sidebarNavSection) dom.sidebarNavSection.classList.remove('hidden');
+    if (dom.sidebarFiltersSection) dom.sidebarFiltersSection.classList.remove('hidden');
+    if (dom.btnSidebarChangeVendor) dom.btnSidebarChangeVendor.classList.remove('hidden');
+    if (dom.btnExportVendorExcel) dom.btnExportVendorExcel.disabled = false;
+    if (dom.btnCopyDailySummary) dom.btnCopyDailySummary.disabled = false;
+    if (dom.btnPrintRouteSheet) dom.btnPrintRouteSheet.disabled = false;
+  }
+
+  function loadDatasetIntoApp(records, allSkus, fileName, options = {}) {
+    const isFreshUpload = Boolean(options.isFreshUpload);
+
+    // Sanitize records (fixes negative sku_rem and >100% taux_act even from previously cached IndexedDB data)
+    records.forEach((r) => {
+      const mslAct = Math.round(Number(r.msl_act) || 0);
+      const rawRem = Math.round(Number(r.sku_rem) || 0);
+      const target = r.msl_target !== undefined ? Math.max(0, Math.round(Number(r.msl_target) || 0)) : Math.max(0, mslAct + rawRem);
+      r.msl_act = mslAct;
+      r.msl_target = target;
+      r.sku_rem = Math.max(0, rawRem);
+      if (target > 0) {
+        r.taux_act = Math.round((mslAct / target) * 1000) / 10;
+      }
+    });
+
     state.records = records;
     state.allSkus = allSkus;
     state.fileName = fileName;
@@ -1255,39 +1458,37 @@
     state.vendorStats = vendorMap;
     state.vendors = Array.from(vendorMap.keys()).sort((a, b) => vendorMap.get(b).ca - vendorMap.get(a).ca);
 
-    if (state.pinnedVendor && state.vendors.includes(state.pinnedVendor)) {
-      state.activeVendor = state.pinnedVendor;
-    } else if (state.vendors.length === 1) {
-      state.activeVendor = state.vendors[0];
-    } else {
-      state.activeVendor = state.vendors[0] || 'ALL';
-    }
-
-    // UI Updates
-    dom.activeFileName.textContent = fileName;
-    dom.activeFileStats.textContent = `${records.length.toLocaleString('fr-FR')} clients • ${state.vendors.length} vendeur(s)`;
-    dom.activeFileIndicator.classList.remove('hidden');
-    dom.btnExportVendorExcel.disabled = false;
-
-    if (records[0] && records[0].agence) {
+    if (records[0] && records[0].agence && dom.agencyBadgeName) {
       dom.agencyBadgeName.textContent = `AGENCE ${records[0].agence.toUpperCase()}`;
     }
 
-    dom.dropZoneSection.classList.add('hidden');
-    dom.mainWorkspace.classList.remove('hidden');
-    if (dom.mobileBottomNav) dom.mobileBottomNav.classList.remove('hidden');
-
-    state.vendorSearchQuery = '';
-    if (dom.vendorSearchInput) dom.vendorSearchInput.value = '';
-    if (dom.btnClearVendorSearch) dom.btnClearVendorSearch.classList.add('hidden');
-    if (dom.vendorSearchCount) dom.vendorSearchCount.classList.add('hidden');
-
-    populateVendorDropdown();
-    renderVendorPills();
-    updatePinnedVendorButton();
-    renderCurrentVendorView();
-
+    updateSidebarDatasetStats();
     savePersistentDataset({ records, allSkus, fileName });
+
+    // Single-vendor file: enter directly
+    if (state.vendors.length === 1) {
+      state.activeVendor = state.vendors[0];
+      revealWorkspaceForVendor();
+      updateVendorHeaderUI();
+      updatePinnedVendorButton();
+      renderCurrentVendorView();
+      return;
+    }
+
+    // Returning session with a saved pinned vendor: go straight to their dashboard
+    if (!isFreshUpload && state.pinnedVendor && state.vendors.includes(state.pinnedVendor)) {
+      state.activeVendor = state.pinnedVendor;
+      revealWorkspaceForVendor();
+      updateVendorHeaderUI();
+      updatePinnedVendorButton();
+      renderCurrentVendorView();
+      return;
+    }
+
+    // Fresh upload (or no saved vendor yet): prompt the user to search and pick their name first!
+    state.activeVendor = null;
+    dom.dropZoneSection.classList.add('hidden');
+    openVendorPicker(true);
   }
 
   // =========================================================================
@@ -1324,13 +1525,15 @@
       })
       .catch(() => {});
 
-    // 2. Fallback to localStorage / sessionStorage
-    try {
-      const serialized = JSON.stringify(payload);
-      localStorage.setItem('vento_persistent_dataset', serialized);
-      sessionStorage.setItem('vento_session_dataset', serialized);
-    } catch (e) {
-      // Ignore quota errors if dataset exceeds 5MB localStorage limit (IndexedDB handles it)
+    // 2. Fallback to localStorage only for small datasets (IndexedDB handles large ones cleanly)
+    if (payload && payload.records && payload.records.length < 1500) {
+      try {
+        const serialized = JSON.stringify(payload);
+        localStorage.setItem('vento_persistent_dataset', serialized);
+        sessionStorage.setItem('vento_session_dataset', serialized);
+      } catch (e) {
+        // Ignore quota errors
+      }
     }
   }
 
@@ -1362,32 +1565,16 @@
   }
 
   // =========================================================================
-  // VENDOR SELECTION & PINNING LOGIC
+  // VENDOR PICKER POPUP & PINNING LOGIC (NO "ALL" OPTION — NAMES ONLY)
   // =========================================================================
-  function populateVendorDropdown() {
-    dom.vendorSelect.innerHTML = '';
-    const clientWord = state.lang === 'ar' ? 'محل' : 'clients';
-
-    if (state.vendors.length > 1) {
-      const optAll = document.createElement('option');
-      optAll.value = 'ALL';
-      optAll.textContent = state.lang === 'ar' 
-        ? `جميع البائعين (${state.records.length} ${clientWord})` 
-        : `Tous les vendeurs (${state.records.length} ${clientWord})`;
-      dom.vendorSelect.appendChild(optAll);
+  function updateVendorHeaderUI() {
+    if (!state.activeVendor) return;
+    if (dom.activeVendorNameText) dom.activeVendorNameText.textContent = state.activeVendor;
+    if (dom.profileVendorName) dom.profileVendorName.textContent = state.activeVendor;
+    if (dom.navStarIcon) {
+      if (state.pinnedVendor === state.activeVendor) dom.navStarIcon.classList.remove('hidden');
+      else dom.navStarIcon.classList.add('hidden');
     }
-
-    state.vendors.forEach((v) => {
-      const vStat = state.vendorStats.get(v) || { count: 0, ca: 0 };
-      const opt = document.createElement('option');
-      opt.value = v;
-      opt.textContent = state.lang === 'ar'
-        ? `${v} (${vStat.count} محل — ${fmt.currency(vStat.ca)})`
-        : `${v} (${vStat.count} clients — ${fmt.currency(vStat.ca)})`;
-      dom.vendorSelect.appendChild(opt);
-    });
-
-    dom.vendorSelect.value = state.activeVendor;
   }
 
   function normalizeVendorSearch(str) {
@@ -1482,7 +1669,12 @@
 
   function getFilteredVendors() {
     const q = normalizeVendorSearch(state.vendorSearchQuery);
-    if (!q) return state.vendors;
+    if (!q) {
+      if (state.pinnedVendor && state.vendors.includes(state.pinnedVendor)) {
+        return [state.pinnedVendor, ...state.vendors.filter((v) => v !== state.pinnedVendor)];
+      }
+      return state.vendors;
+    }
     return state.vendors
       .map((v, idx) => ({ v, idx, score: scoreVendorMatch(v, q) }))
       .filter((item) => item.score > 0)
@@ -1490,108 +1682,165 @@
       .map((item) => item.v);
   }
 
-  function renderVendorPills() {
-    dom.vendorPillList.innerHTML = '';
-    dom.vendorPillList.scrollLeft = 0;
+  function renderVendorPickerList() {
+    if (!dom.vendorPickerList) return;
+    dom.vendorPickerList.innerHTML = '';
     const clientWord = state.lang === 'ar' ? 'محل' : 'clients';
+    const vendorWord = state.lang === 'ar' ? 'بائع' : 'vendeurs';
     const t = i18n[state.lang] || i18n.fr;
-    const query = normalizeVendorSearch(state.vendorSearchQuery);
-    const filteredVendors = getFilteredVendors();
+    const trimmed = state.vendorSearchQuery.trim();
 
-    if (dom.vendorSearchCount) {
-      if (query) {
-        dom.vendorSearchCount.textContent = `${filteredVendors.length} / ${state.vendors.length}`;
-        dom.vendorSearchCount.classList.remove('hidden');
-      } else {
-        dom.vendorSearchCount.classList.add('hidden');
-      }
+    // Require at least 3 characters before displaying any vendor names
+    if (trimmed.length < 3) {
+      if (dom.vendorPickerCount) dom.vendorPickerCount.textContent = '';
+      const promptEl = document.createElement('div');
+      promptEl.className = 'vendor-picker-empty';
+      promptEl.textContent = t.vendorPickerMinChars;
+      dom.vendorPickerList.appendChild(promptEl);
+      return;
     }
 
-    if (!query && state.vendors.length > 1) {
-      const pillAll = document.createElement('div');
-      pillAll.className = `vendor-pill ${state.activeVendor === 'ALL' ? 'active' : ''}`;
-      pillAll.innerHTML = `<span>${state.lang === 'ar' ? 'جميع البائعين' : 'Tous'}</span> <span class="vendor-pill-badge">${state.records.length} ${clientWord}</span>`;
-      pillAll.addEventListener('click', () => switchVendor('ALL'));
-      dom.vendorPillList.appendChild(pillAll);
+    const filteredVendors = getFilteredVendors();
+
+    if (dom.vendorPickerCount) {
+      dom.vendorPickerCount.textContent = `${filteredVendors.length} ${vendorWord}`;
     }
 
     if (filteredVendors.length === 0) {
-      const emptyEl = document.createElement('span');
-      emptyEl.className = 'vendor-no-match';
+      const emptyEl = document.createElement('div');
+      emptyEl.className = 'vendor-picker-empty';
       emptyEl.textContent = t.noVendorFound;
-      dom.vendorPillList.appendChild(emptyEl);
+      dom.vendorPickerList.appendChild(emptyEl);
       return;
     }
 
     filteredVendors.forEach((v) => {
       const vStat = state.vendorStats.get(v) || { count: 0 };
       const isPinned = state.pinnedVendor === v;
-      const pill = document.createElement('div');
-      pill.className = `vendor-pill ${state.activeVendor === v ? 'active' : ''}`;
-      pill.innerHTML = `
-        <span>${isPinned ? '⭐ ' : ''}${v}</span>
-        <span class="vendor-pill-badge">${vStat.count} ${clientWord}</span>
+      const isActive = state.activeVendor === v;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `vendor-picker-row ${isActive ? 'active' : ''}`;
+      btn.innerHTML = `
+        <span class="vendor-picker-row-name">
+          ${isPinned ? SVG_ICONS.starPinned : ''}
+          <span>${v}</span>
+        </span>
+        <span class="vendor-picker-row-count">${vStat.count} ${clientWord}</span>
       `;
-      pill.addEventListener('click', () => switchVendor(v));
-      dom.vendorPillList.appendChild(pill);
+      btn.addEventListener('click', () => selectVendorFromPicker(v));
+      dom.vendorPickerList.appendChild(btn);
     });
   }
 
-  if (dom.vendorSearchInput) {
-    dom.vendorSearchInput.addEventListener('input', (e) => {
-      state.vendorSearchQuery = e.target.value;
-      if (dom.btnClearVendorSearch) {
-        if (state.vendorSearchQuery) dom.btnClearVendorSearch.classList.remove('hidden');
-        else dom.btnClearVendorSearch.classList.add('hidden');
+  function openVendorPicker(mandatory = false) {
+    if (!dom.vendorPickerModal || state.vendors.length === 0) return;
+    state.vendorPickerMandatory = Boolean(mandatory) || !state.activeVendor;
+    state.vendorSearchQuery = '';
+    if (dom.vendorPickerSearch) dom.vendorPickerSearch.value = '';
+    if (dom.btnClearVendorPicker) dom.btnClearVendorPicker.classList.add('hidden');
+    if (dom.btnCloseVendorPicker) {
+      if (state.vendorPickerMandatory) dom.btnCloseVendorPicker.classList.add('hidden');
+      else dom.btnCloseVendorPicker.classList.remove('hidden');
+    }
+    renderVendorPickerList();
+    dom.vendorPickerModal.classList.remove('hidden');
+    if (dom.vendorPickerSearch) {
+      setTimeout(() => dom.vendorPickerSearch.focus(), 40);
+    }
+  }
+
+  function closeVendorPicker() {
+    if (state.vendorPickerMandatory || !dom.vendorPickerModal) return;
+    dom.vendorPickerModal.classList.add('hidden');
+  }
+
+  function selectVendorFromPicker(vendorName) {
+    state.vendorPickerMandatory = false;
+    state.pinnedVendor = vendorName;
+    localStorage.setItem('vento_pinned_vendor', vendorName);
+    if (dom.vendorPickerModal) dom.vendorPickerModal.classList.add('hidden');
+    switchVendor(vendorName);
+    showToast(
+      state.lang === 'ar' ? `تم اختيار ${vendorName}` : `Profil sélectionné : ${vendorName}`,
+      'success',
+      2400
+    );
+  }
+
+  if (dom.btnOpenVendorPicker) {
+    dom.btnOpenVendorPicker.addEventListener('click', () => openVendorPicker(false));
+  }
+
+  if (dom.btnSidebarChangeVendor) {
+    dom.btnSidebarChangeVendor.addEventListener('click', () => {
+      closeSidebar();
+      openVendorPicker(false);
+    });
+  }
+
+  if (dom.btnCloseVendorPicker) {
+    dom.btnCloseVendorPicker.addEventListener('click', closeVendorPicker);
+  }
+
+  if (dom.vendorPickerModal) {
+    dom.vendorPickerModal.addEventListener('click', (e) => {
+      if (e.target === dom.vendorPickerModal && !state.vendorPickerMandatory) {
+        closeVendorPicker();
       }
-      renderVendorPills();
+    });
+  }
+
+  if (dom.btnProfileChangeVendor) {
+    dom.btnProfileChangeVendor.addEventListener('click', () => openVendorPicker(false));
+  }
+
+  if (dom.btnMobileOpenFilters) {
+    dom.btnMobileOpenFilters.addEventListener('click', openSidebar);
+  }
+
+  if (dom.vendorPickerSearch) {
+    dom.vendorPickerSearch.addEventListener('input', (e) => {
+      state.vendorSearchQuery = e.target.value;
+      if (dom.btnClearVendorPicker) {
+        if (state.vendorSearchQuery) dom.btnClearVendorPicker.classList.remove('hidden');
+        else dom.btnClearVendorPicker.classList.add('hidden');
+      }
+      renderVendorPickerList();
     });
 
-    dom.vendorSearchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+    dom.vendorPickerSearch.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && state.vendorSearchQuery.trim().length >= 3) {
         const matches = getFilteredVendors();
         if (matches.length > 0) {
-          switchVendor(matches[0]);
+          selectVendorFromPicker(matches[0]);
         }
-      } else if (e.key === 'Escape') {
-        dom.vendorSearchInput.value = '';
-        state.vendorSearchQuery = '';
-        if (dom.btnClearVendorSearch) dom.btnClearVendorSearch.classList.add('hidden');
-        renderVendorPills();
       }
     });
   }
 
-  if (dom.btnClearVendorSearch) {
-    dom.btnClearVendorSearch.addEventListener('click', () => {
-      dom.vendorSearchInput.value = '';
+  if (dom.btnClearVendorPicker) {
+    dom.btnClearVendorPicker.addEventListener('click', () => {
+      dom.vendorPickerSearch.value = '';
       state.vendorSearchQuery = '';
-      dom.btnClearVendorSearch.classList.add('hidden');
-      renderVendorPills();
-      dom.vendorSearchInput.focus();
+      dom.btnClearVendorPicker.classList.add('hidden');
+      renderVendorPickerList();
+      dom.vendorPickerSearch.focus();
     });
   }
 
   function switchVendor(vendorName) {
+    if (!vendorName) return;
     state.activeVendor = vendorName;
-    dom.vendorSelect.value = vendorName;
     state.currentPage = 1;
-    renderVendorPills();
+    revealWorkspaceForVendor();
+    updateVendorHeaderUI();
     updatePinnedVendorButton();
     renderCurrentVendorView();
   }
 
-  dom.vendorSelect.addEventListener('change', (e) => {
-    switchVendor(e.target.value);
-  });
-
   function updatePinnedVendorButton() {
-    if (state.activeVendor === 'ALL') {
-      dom.btnSetDefaultVendor.classList.add('hidden');
-      return;
-    }
-    dom.btnSetDefaultVendor.classList.remove('hidden');
-
+    if (!dom.btnSetDefaultVendor || !state.activeVendor) return;
     const isPinned = state.pinnedVendor === state.activeVendor;
     const t = i18n[state.lang] || i18n.fr;
 
@@ -1602,10 +1851,11 @@
       dom.btnSetDefaultVendor.classList.remove('pinned');
       dom.starBtnText.textContent = t.pinProfile;
     }
+    updateVendorHeaderUI();
   }
 
   dom.btnSetDefaultVendor.addEventListener('click', () => {
-    if (state.activeVendor === 'ALL') return;
+    if (!state.activeVendor) return;
 
     if (state.pinnedVendor === state.activeVendor) {
       state.pinnedVendor = null;
@@ -1614,9 +1864,8 @@
     } else {
       state.pinnedVendor = state.activeVendor;
       localStorage.setItem('vento_pinned_vendor', state.activeVendor);
-      showToast(state.lang === 'ar' ? `تم حفظ "${state.activeVendor}" كحسابك الافتراضي!` : `"${state.activeVendor}" est mémorisé comme votre profil!`, 'success');
+      showToast(state.lang === 'ar' ? `تم حفظ "${state.activeVendor}" كحسابك الافتراضي!` : `"${state.activeVendor}" mémorisé comme profil !`, 'success');
     }
-    renderVendorPills();
     updatePinnedVendorButton();
   });
 
@@ -1624,9 +1873,7 @@
   // FILTERING & AGGREGATION LOGIC
   // =========================================================================
   function getVendorRecords() {
-    if (state.activeVendor === 'ALL') {
-      return state.records;
-    }
+    if (!state.activeVendor) return [];
     return state.records.filter((r) => r.vendeur === state.activeVendor);
   }
 
@@ -1640,8 +1887,8 @@
 
     vendorRecords.forEach((r) => {
       totalCA += r.ca_ttc;
-      const target = r.msl_act + r.sku_rem;
-      mslActSum += r.msl_act;
+      const target = r.msl_target || (r.msl_act + r.sku_rem);
+      mslActSum += Math.min(r.msl_act, target > 0 ? target : r.msl_act);
       mslTargetSum += target;
 
       if (r.ca_ttc > 0 || r.msl_act > 0) activeClients++;
@@ -1800,7 +2047,7 @@
       .map((client) => {
         const isQuickWin = client.sku_rem > 0 && client.sku_rem <= 3;
         const isFull100 = client.sku_rem === 0 && client.msl_act > 0;
-        const target = client.msl_act + client.sku_rem;
+        const target = client.msl_target || (client.msl_act + client.sku_rem);
 
         let barClass = 'bar-gray';
         if (client.taux_act >= 100) barClass = 'bar-green';
@@ -1811,12 +2058,12 @@
         let remText = state.lang === 'ar' ? `${client.sku_rem} متبقي` : `${client.sku_rem} restants`;
         if (isFull100) {
           remBadgeClass = 'rem-badge-zero';
-          remText = state.lang === 'ar' ? '✓ تم الهدف' : '✓ Validé';
+          remText = state.lang === 'ar' ? 'تم الهدف' : 'Validé';
         } else if (isQuickWin) {
           remBadgeClass = 'rem-badge-few';
         }
 
-        const quickWinBadgeText = state.lang === 'ar' ? '🚀 قريب من 100%' : '🚀 Proche 100%';
+        const quickWinBadgeText = state.lang === 'ar' ? 'قريب من 100%' : 'Proche 100%';
         const diagnosticBtnText = state.lang === 'ar' ? 'تشخيص' : 'Diagnostic';
 
         return `
@@ -1826,20 +2073,20 @@
             <div class="client-name-cell">
               <span>${client.nom}</span>
               ${isQuickWin ? `<span class="client-quick-badge">${quickWinBadgeText}</span>` : ''}
-              ${isFull100 ? `<span class="text-success font-mono" style="font-size:0.7rem">⭐ 100%</span>` : ''}
+              ${isFull100 ? `<span class="text-success font-mono" style="font-size:0.7rem">100%</span>` : ''}
             </div>
           </td>
-          <td>
-            <span class="badge-seg badge-seg-${client.segment.toLowerCase()}">SEG ${client.segment}</span>
+          <td class="text-center">
+            <span class="badge-seg badge-seg-${client.segment.toLowerCase()}">${client.segment}</span>
           </td>
-          <td class="text-right font-mono" style="font-weight:700">
+          <td class="text-right font-mono client-ca-cell">
             ${fmt.currency(client.ca_ttc)}
           </td>
           <td>
             <div class="table-act-wrap">
               <div class="table-act-header">
                 <span class="table-act-rate ${client.taux_act >= 100 ? 'text-success' : ''}">${client.taux_act.toFixed(1)}%</span>
-                <span class="table-act-skus">${client.msl_act} / ${target}</span>
+                <span class="table-act-skus" dir="ltr">${client.msl_act} / ${target}</span>
               </div>
               <div class="table-progress-track">
                 <div class="table-progress-bar ${barClass}" style="width: ${Math.min(100, client.taux_act)}%"></div>
@@ -1885,7 +2132,7 @@
         .map((client) => {
           const isQuickWin = client.sku_rem > 0 && client.sku_rem <= 3;
           const isFull100 = client.sku_rem === 0 && client.msl_act > 0;
-          const target = client.msl_act + client.sku_rem;
+          const target = client.msl_target || (client.msl_act + client.sku_rem);
 
           let barClass = 'bar-gray';
           let pctClass = '';
@@ -1893,9 +2140,9 @@
           else if (client.taux_act > 50) { barClass = 'bar-green'; pctClass = 'text-success'; }
           else if (client.taux_act > 0) { barClass = 'bar-amber'; pctClass = 'text-warning'; }
 
-          let statusLabel = state.lang === 'ar' ? `${client.sku_rem} متبقي` : `${client.sku_rem} SKUs restants`;
+          let statusLabel = state.lang === 'ar' ? `${client.sku_rem} متبقي` : `${client.sku_rem} restants`;
           if (isFull100) {
-            statusLabel = state.lang === 'ar' ? '✓ 100% مؤهل' : '✓ 100% Validé';
+            statusLabel = state.lang === 'ar' ? '100% مؤهل' : '100% Validé';
           } else if (isQuickWin) {
             statusLabel = state.lang === 'ar'
               ? `${client.sku_rem} متبقي · فرصة سريعة`
@@ -1954,32 +2201,91 @@
     renderClientsTable();
   });
 
-  // Segment Filter Pills
+  function updateActiveFilterUI() {
+    const hasFilter = state.segmentFilter !== 'ALL' || state.smartFilter !== 'ALL';
+    if (dom.btnSidebarResetFilters) {
+      if (hasFilter) dom.btnSidebarResetFilters.classList.remove('hidden');
+      else dom.btnSidebarResetFilters.classList.add('hidden');
+    }
+    if (dom.activeFilterBadge) {
+      if (hasFilter) dom.activeFilterBadge.classList.remove('hidden');
+      else dom.activeFilterBadge.classList.add('hidden');
+    }
+    if (dom.activeFilterSummary) {
+      if (!hasFilter) {
+        dom.activeFilterSummary.classList.add('hidden');
+        dom.activeFilterSummary.textContent = '';
+      } else {
+        const parts = [];
+        if (state.segmentFilter !== 'ALL') {
+          parts.push(state.lang === 'ar' ? `الصنف ${state.segmentFilter}` : `Seg ${state.segmentFilter}`);
+        }
+        if (state.smartFilter !== 'ALL') {
+          const activeChip = Array.from(dom.smartChips).find((c) => c.getAttribute('data-smart') === state.smartFilter);
+          if (activeChip) {
+            const labelSpan = activeChip.querySelector('span:first-child');
+            if (labelSpan) parts.push(labelSpan.textContent);
+          }
+        }
+        dom.activeFilterSummary.textContent = parts.join(' · ');
+        dom.activeFilterSummary.classList.remove('hidden');
+      }
+    }
+  }
+
+  function resetAllClientFilters() {
+    state.searchQuery = '';
+    dom.clientSearchInput.value = '';
+    dom.btnClearSearch.classList.add('hidden');
+    state.segmentFilter = 'ALL';
+    dom.segmentFilterPills.forEach((p) => {
+      if (p.getAttribute('data-seg') === 'ALL') p.classList.add('active');
+      else p.classList.remove('active');
+    });
+    state.smartFilter = 'ALL';
+    dom.smartChips.forEach((c) => {
+      if (c.getAttribute('data-smart') === 'ALL') c.classList.add('active');
+      else c.classList.remove('active');
+    });
+    state.currentPage = 1;
+    updateActiveFilterUI();
+    renderClientsTable();
+  }
+
+  // Segment Filter Pills (inside Sidebar)
   dom.segmentFilterPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       dom.segmentFilterPills.forEach((p) => p.classList.remove('active'));
       pill.classList.add('active');
       state.segmentFilter = pill.getAttribute('data-seg');
       state.currentPage = 1;
-      renderClientsTable();
+      updateActiveFilterUI();
+      if (state.activeTab !== 'clients') switchTab('clients');
+      else renderClientsTable();
+      if (window.innerWidth <= 1024) closeSidebar();
     });
   });
 
-  // Sort dropdown
+  // Sort dropdown (inside Sidebar)
   dom.sortSelect.addEventListener('change', (e) => {
     state.sortKey = e.target.value;
     state.currentPage = 1;
-    renderClientsTable();
+    if (state.activeTab !== 'clients') switchTab('clients');
+    else renderClientsTable();
+    if (window.innerWidth <= 1024) closeSidebar();
   });
 
-  // Smart Action Chips
+  // Smart Action Chips (inside Sidebar)
   dom.smartChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       dom.smartChips.forEach((c) => c.classList.remove('active'));
       chip.classList.add('active');
       state.smartFilter = chip.getAttribute('data-smart');
       state.currentPage = 1;
-      renderClientsTable();
+      updateActiveFilterUI();
+      if (state.activeTab !== 'clients') switchTab('clients');
+      else renderClientsTable();
+      if (window.innerWidth <= 1024) closeSidebar();
     });
   });
 
@@ -1996,26 +2302,13 @@
     renderClientsTable();
   });
 
-  dom.btnResetFilters.addEventListener('click', () => {
-    state.searchQuery = '';
-    dom.clientSearchInput.value = '';
-    dom.btnClearSearch.classList.add('hidden');
-    state.segmentFilter = 'ALL';
-    dom.segmentFilterPills.forEach((p) => {
-      if (p.getAttribute('data-seg') === 'ALL') p.classList.add('active');
-      else p.classList.remove('active');
-    });
-    state.smartFilter = 'ALL';
-    dom.smartChips.forEach((c) => {
-      if (c.getAttribute('data-smart') === 'ALL') c.classList.add('active');
-      else c.classList.remove('active');
-    });
-    state.currentPage = 1;
-    renderClientsTable();
-  });
+  dom.btnResetFilters.addEventListener('click', resetAllClientFilters);
+  if (dom.btnSidebarResetFilters) {
+    dom.btnSidebarResetFilters.addEventListener('click', resetAllClientFilters);
+  }
 
   // =========================================================================
-  // CLIENT DRILL-DOWN MODAL & RECOMMENDATIONS
+  // CLIENT DRILL-DOWN MODAL & RECOMMENDATIONS (Clean, Cardless, Zero Emojis)
   // =========================================================================
   function openClientModal(clientCode) {
     const client = state.records.find((r) => r.code === clientCode);
@@ -2029,78 +2322,82 @@
     dom.modalClientVendor.textContent = client.vendeur;
     dom.modalClientCA.textContent = fmt.currency(client.ca_ttc);
 
-    dom.modalClientSegBadge.textContent = `SEG ${client.segment}`;
+    dom.modalClientSegBadge.textContent = client.segment;
     dom.modalClientSegBadge.className = `badge-seg badge-seg-${client.segment.toLowerCase()}`;
 
-    const target = client.msl_act + client.sku_rem;
-    const activatedEntries = Object.entries(client.skus);
+    const target = client.msl_target || (client.msl_act + client.sku_rem);
+    const activatedEntries = Object.entries(client.skus || {});
     const totalBoughtCount = activatedEntries.length;
     const mslAct = client.msl_act;
     const extraBought = Math.max(0, totalBoughtCount - mslAct);
-    const totalMissingCount = state.allSkus.length - totalBoughtCount;
-    const mslRemaining = client.sku_rem;
+    const totalMissingCount = Math.max(0, state.allSkus.length - totalBoughtCount);
+    const mslRemaining = Math.max(0, client.sku_rem);
     const nonMslMissing = Math.max(0, totalMissingCount - mslRemaining);
+    const surplus = Math.max(0, mslAct - target);
 
     if (state.lang === 'ar') {
-      dom.modalScoreText.textContent = `${mslAct} / ${target} (${client.taux_act.toFixed(1)}%)`;
+      dom.modalScoreText.innerHTML = `<span dir="ltr">${mslAct} / ${target}</span> <span class="${client.taux_act >= 100 ? 'text-success' : ''}">(${client.taux_act.toFixed(1)}%)</span>`;
       if (dom.modalCatalogBreakdownText) {
-        dom.modalCatalogBreakdownText.innerHTML = `<strong>${mslAct}</strong> منتج إلزامي محقق من كوتا ${target} • إجمالي ما اشتراه المحل: <strong>${totalBoughtCount}</strong> منتجاً (${mslAct} كوتا + ${extraBought} إضافية)`;
+        dom.modalCatalogBreakdownText.textContent = `${totalBoughtCount} منتج مطلوب${extraBought > 0 ? ` · ${extraBought} خارج الكوتا` : ''}`;
       }
 
-      dom.modalRemainingText.textContent = mslRemaining === 0 
-        ? '✓ تم تحقيق 100% !' 
-        : `${mslRemaining} منتج متبقي`;
-      if (dom.modalRemainingSubText) {
-        dom.modalRemainingSubText.innerHTML = mslRemaining === 0 
-          ? '✓ المحل حقق 100% وهو مؤهل للاستفادة من خصم MSL الشهري (2%)' 
-          : `طلب هذه الـ <strong>${mslRemaining}</strong> مواد إضافية يُمكّن المحل من الاستفادة من خصم 2% على كامل فاتورة الشهر`;
+      if (mslRemaining === 0 && mslAct > 0) {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-success';
+        dom.modalRemainingText.textContent = surplus > 0 ? `تم الهدف (+${surplus})` : 'تم تحقيق 100%';
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = 'الكوتا الإلزامية مكتملة لخصم 2%';
+        }
+      } else {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-warning';
+        dom.modalRemainingText.textContent = `${mslRemaining} متبقي`;
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = `لإكمال الكوتا والتأهل لخصم 2%`;
+        }
       }
 
-      if (dom.modalActiveSkusSub) {
-        dom.modalActiveSkusSub.textContent = `${mslAct} ضمن كوتا MSL • ${extraBought} مبيعات إضافية خارج الكوتا`;
-      }
-      if (dom.modalMissingSkusSub) {
-        dom.modalMissingSkusSub.textContent = `منها ${mslRemaining} منتجات إلزامية لإنهاء كوتا 100% • ${nonMslMissing} مواد اختيارية`;
-      }
+      state.modalOrderedSubText = `${mslAct} ضمن كوتا MSL${extraBought > 0 ? ` · ${extraBought} إضافية` : ''}`;
+      state.modalMissingSubText = mslRemaining > 0
+        ? `منها ${mslRemaining} إلزامية لإنهاء الكوتا · ${nonMslMissing} اختيارية`
+        : `${totalMissingCount} منتج اختياري متاح في الكتالوج`;
     } else {
-      dom.modalScoreText.textContent = `${mslAct} / ${target} Références MSL (${client.taux_act.toFixed(1)}%)`;
+      dom.modalScoreText.innerHTML = `<span dir="ltr">${mslAct} / ${target}</span> <span class="${client.taux_act >= 100 ? 'text-success' : ''}">(${client.taux_act.toFixed(1)}%)</span>`;
       if (dom.modalCatalogBreakdownText) {
-        dom.modalCatalogBreakdownText.innerHTML = `<strong>${mslAct}</strong> validées sur quota ${target} • Total acheté : <strong>${totalBoughtCount}</strong> articles (${mslAct} quota + ${extraBought} hors quota)`;
+        dom.modalCatalogBreakdownText.textContent = `${totalBoughtCount} commandés${extraBought > 0 ? ` · ${extraBought} hors quota` : ''}`;
       }
 
-      dom.modalRemainingText.textContent = mslRemaining === 0 
-        ? '✓ Quota 100% Atteint !' 
-        : `${mslRemaining} Articles Restants`;
-      if (dom.modalRemainingSubText) {
-        dom.modalRemainingSubText.innerHTML = mslRemaining === 0 
-          ? '✓ Quota 100% validé : le magasin débloque sa Remise MSL (2%)' 
-          : `Plus que <strong>${mslRemaining}</strong> références pour faire gagner au magasin sa Remise de 2% sur le mois`;
+      if (mslRemaining === 0 && mslAct > 0) {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-success';
+        dom.modalRemainingText.textContent = surplus > 0 ? `Validé (+${surplus})` : 'Validé (100%)';
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = 'Quota MSL atteint pour la remise 2%';
+        }
+      } else {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-warning';
+        dom.modalRemainingText.textContent = `${mslRemaining} restant(s)`;
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = 'Pour débloquer la remise 2%';
+        }
       }
 
-      if (dom.modalActiveSkusSub) {
-        dom.modalActiveSkusSub.textContent = `${mslAct} dans le quota MSL • ${extraBought} hors quota`;
-      }
-      if (dom.modalMissingSkusSub) {
-        dom.modalMissingSkusSub.textContent = `dont ${mslRemaining} obligatoires pour le 100% • ${nonMslMissing} optionnels`;
-      }
+      state.modalOrderedSubText = `${mslAct} dans le quota MSL${extraBought > 0 ? ` · ${extraBought} hors quota` : ''}`;
+      state.modalMissingSubText = mslRemaining > 0
+        ? `dont ${mslRemaining} obligatoires · ${nonMslMissing} optionnels`
+        : `${totalMissingCount} articles optionnels au catalogue`;
     }
 
     dom.modalProgressBar.style.width = `${Math.min(100, client.taux_act)}%`;
 
     // 7 Essential Eligibility Pillars & MTO Evaluation
     const pillarsStatus = SEVEN_PILLARS.map((pillar) => {
-      const matchedEntries = Object.entries(client.skus).filter(
+      const matchedEntries = Object.entries(client.skus || {}).filter(
         ([name, qty]) => pillar.matches(name) && Number(qty) > 0
       );
       const maxQty = matchedEntries.length > 0 ? Math.max(...matchedEntries.map(([_, q]) => Number(q))) : 0;
       const isMtoReached = maxQty >= pillar.mto;
 
       let status = 'missing';
-      if (isMtoReached) {
-        status = 'valid';
-      } else if (matchedEntries.length > 0) {
-        status = 'insufficient'; // e.g. bought 5L for HT when 6L is required!
-      }
+      if (isMtoReached) status = 'valid';
+      else if (matchedEntries.length > 0) status = 'insufficient';
 
       return {
         ...pillar,
@@ -2118,23 +2415,23 @@
     if (dom.modalPillarsStatusBadge) {
       if (isAllPillarsValid) {
         dom.modalPillarsStatusBadge.className = 'pillars-status-badge eligible';
-        dom.modalPillarsStatusBadge.innerHTML = state.lang === 'ar'
-          ? '✅ 7 / 7 أركان محققة وفق شرط MTO • المحل مؤهل لخصم 2% للبقال'
-          : '✅ 7 / 7 Piliers MTO Validés • Magasin Éligible Remise 2%';
+        dom.modalPillarsStatusBadge.textContent = state.lang === 'ar'
+          ? '7 / 7 محققة · مؤهل لخصم 2%'
+          : '7 / 7 validés · Éligible 2%';
       } else {
         const missingCount = nonValidPillars.filter((p) => p.status === 'missing').length;
         const insuffCount = nonValidPillars.filter((p) => p.status === 'insufficient').length;
-        const summaryParts = [];
+        const parts = [];
         if (state.lang === 'ar') {
-          if (missingCount > 0) summaryParts.push(`${missingCount} غير مطلوب`);
-          if (insuffCount > 0) summaryParts.push(`${insuffCount} أقل من MTO`);
+          if (missingCount > 0) parts.push(`${missingCount} ناقص`);
+          if (insuffCount > 0) parts.push(`${insuffCount} أقل من MTO`);
           dom.modalPillarsStatusBadge.className = 'pillars-status-badge incomplete';
-          dom.modalPillarsStatusBadge.innerHTML = `⚠️ <strong>${validPillarsCount} / 7</strong> محققة • ${summaryParts.join(' • ')}`;
+          dom.modalPillarsStatusBadge.textContent = `${validPillarsCount} / 7 · ${parts.join(' · ')}`;
         } else {
-          if (missingCount > 0) summaryParts.push(`${missingCount} manquant(s)`);
-          if (insuffCount > 0) summaryParts.push(`${insuffCount} sous MTO`);
+          if (missingCount > 0) parts.push(`${missingCount} manquant(s)`);
+          if (insuffCount > 0) parts.push(`${insuffCount} sous MTO`);
           dom.modalPillarsStatusBadge.className = 'pillars-status-badge incomplete';
-          dom.modalPillarsStatusBadge.innerHTML = `⚠️ <strong>${validPillarsCount} / 7</strong> validés • ${summaryParts.join(' • ')}`;
+          dom.modalPillarsStatusBadge.textContent = `${validPillarsCount} / 7 · ${parts.join(' · ')}`;
         }
       }
     }
@@ -2146,55 +2443,40 @@
           const mtoTag = state.lang === 'ar' ? p.mtoDisplayAr : p.mtoDisplayFr;
           const ruleText = state.lang === 'ar' ? p.ruleAr : p.ruleFr;
 
-          let statusClass = 'missing';
-          let checkHtml = '';
-
+          let iconSvg = SVG_ICONS.circle;
+          let valText = state.lang === 'ar' ? 'ناقص' : 'Manque';
           if (p.status === 'valid') {
-            statusClass = 'valid';
-            checkHtml = `<span class="pillar-check" title="${ruleText}">✓ ${fmt.tonnage(p.maxQty)}</span>`;
+            iconSvg = SVG_ICONS.checkCircle;
+            valText = fmt.tonnage(p.maxQty);
           } else if (p.status === 'insufficient') {
-            statusClass = 'insufficient';
-            const tooltip = state.lang === 'ar'
-              ? `الكمية غير كافية: طلب ${fmt.tonnage(p.maxQty)} فقط ولا تبلغ شرط ${mtoTag} الأدنى المطلوب (${ruleText})`
-              : `Quantité insuffisante : ${fmt.tonnage(p.maxQty)} sur ${mtoTag} minimum requis (${ruleText})`;
-            checkHtml = `<span class="pillar-check" title="${tooltip}">⚠️ ${fmt.tonnage(p.maxQty)} &lt; MTO</span>`;
-          } else {
-            statusClass = 'missing';
-            const tooltip = state.lang === 'ar'
-              ? `غير مطلوب إطلاقاً (شرط MTO: ${mtoTag})`
-              : `Non commandé (MTO requis : ${mtoTag})`;
-            checkHtml = `<span class="pillar-check" title="${tooltip}">✗ 0 (${state.lang === 'ar' ? 'ناقص' : 'Manque'})</span>`;
+            iconSvg = SVG_ICONS.alertCircle;
+            valText = `${fmt.tonnage(p.maxQty)} < ${mtoTag}`;
           }
 
           return `
-            <div class="pillar-chip ${statusClass}" title="${name} — ${ruleText}">
-              <div class="pillar-chip-main">
-                <span class="pillar-chip-name">
-                  <span>${p.icon}</span>
-                  <span>${name}</span>
-                </span>
-                <span class="pillar-mto-tag">MTO: ${mtoTag}</span>
+            <div class="pillar-row ${p.status}" title="${name} — ${ruleText}">
+              <div class="pillar-row-left">
+                ${iconSvg}
+                <div class="pillar-row-text">
+                  <span class="pillar-row-name">${name}</span>
+                  <span class="pillar-row-mto">≥ ${mtoTag}</span>
+                </div>
               </div>
-              ${checkHtml}
+              <span class="pillar-row-val">${valText}</span>
             </div>
           `;
         })
         .join('');
     }
 
-    // Activated SKUs (Display Tonnage / Volume in Kg)
+    // Activated & Missing SKUs
     state.currentModalActivatedEntries = activatedEntries.sort((a, b) => b[1] - a[1]);
-    state.modalActiveSearchQuery = '';
-    state.modalMissingSearchQuery = '';
-    if (dom.modalActiveSkusSearch) dom.modalActiveSkusSearch.value = '';
-    if (dom.modalMissingSkusSearch) dom.modalMissingSkusSearch.value = '';
 
-    // Recommendations Engine (Boost Missing / Insufficient Pillars to the Top)
     const segmentPeers = state.records.filter((r) => r.segment === client.segment && r.code !== client.code);
     const peerSkuPopularity = {};
 
     segmentPeers.forEach((peer) => {
-      Object.keys(peer.skus).forEach((skuName) => {
+      Object.keys(peer.skus || {}).forEach((skuName) => {
         peerSkuPopularity[skuName] = (peerSkuPopularity[skuName] || 0) + 1;
       });
     });
@@ -2218,40 +2500,52 @@
 
     state.currentModalMissingSkus = missingSkus;
 
-    // Render both lists (supports search & shows entire SKU name with no truncation)
-    renderModalActiveList();
-    renderModalMissingList();
+    // Reset modal SKU tab & search
+    state.modalSkuTab = 'ordered';
+    state.modalSkuSearchQuery = '';
+    if (dom.modalSkuSearch) dom.modalSkuSearch.value = '';
+    if (dom.modalActiveSkusCount) dom.modalActiveSkusCount.textContent = state.currentModalActivatedEntries.length;
+    if (dom.modalMissingSkusCount) dom.modalMissingSkusCount.textContent = state.currentModalMissingSkus.length;
+    setModalSkuTab('ordered');
 
-    // Pitch bullets with sales closing argument for the vendor
-    const top3Missing = missingSkus.slice(0, 3);
-    if (top3Missing.length > 0) {
-      dom.modalPitchRecommendations.innerHTML = top3Missing
+    // Clean Top 3 Priorities (Distinct pillars first so it doesn't repeat the same brand 3x if multiple pillars are missing!)
+    const pickedTop = [];
+    const seenPillars = new Set();
+    for (const sku of missingSkus) {
+      if (pickedTop.length >= 3) break;
+      if (sku.belongsToPillar && seenPillars.has(sku.belongsToPillar.id)) continue;
+      if (sku.belongsToPillar) seenPillars.add(sku.belongsToPillar.id);
+      pickedTop.push(sku);
+    }
+    for (const sku of missingSkus) {
+      if (pickedTop.length >= 3) break;
+      if (!pickedTop.includes(sku)) pickedTop.push(sku);
+    }
+
+    if (pickedTop.length > 0) {
+      dom.modalPitchRecommendations.innerHTML = pickedTop
         .map((sku, idx) => {
           const p = sku.belongsToPillar;
-          const pillarTag = p
+          const tagHtml = p
+            ? `<span class="pitch-tag">${state.lang === 'ar' ? p.nameAr : p.nameFr} · ≥ ${state.lang === 'ar' ? p.mtoDisplayAr : p.mtoDisplayFr}</span>`
+            : `<span class="pitch-tag">${sku.peerPenetration.toFixed(0)}% ${state.lang === 'ar' ? 'الصنف ' + client.segment : 'Seg ' + client.segment}</span>`;
+          const subText = p
             ? (state.lang === 'ar'
-                ? `<span class="pitch-tag" style="background:var(--warning-bg); color:var(--warning); margin-right:6px;">⭐ ركن مشروط MTO (${p.nameAr} ≥ ${p.mtoDisplayAr})</span>`
-                : `<span class="pitch-tag" style="background:var(--warning-bg); color:var(--warning); margin-left:6px;">⭐ Pilier MTO (${p.nameFr} ≥ ${p.mtoDisplayFr})</span>`)
-            : '';
-          const pitchDesc = p
-            ? (state.lang === 'ar'
-                ? `طلب هذه المادة بشرط MTO (على الأقل <strong>${p.mtoDisplayAr}</strong>) يُفعّل ركن <strong>${p.nameAr}</strong> ويؤهل المحل لخصم الـ 2%!`
-                : `Commander cet article au seuil MTO (au moins <strong>${p.mtoDisplayFr}</strong>) valide le pilier <strong>${p.nameFr}</strong> et rend le magasin éligible à la Remise 2% !`)
+                ? `يُفعّل ركن ${p.nameAr} المطلوب لخصم 2%`
+                : `Valide le pilier ${p.nameFr} requis pour la remise 2%`)
             : (state.lang === 'ar'
-                ? `تطلبه <strong>${sku.peerPenetration.toFixed(0)}%</strong> من محلات هذا الصنف. خطوة إضافية نحو الـ 100% لخصم البقال.`
-                : `Commandé par <strong>${sku.peerPenetration.toFixed(0)}%</strong> des confrères du segment (+1 SKU vers la Remise 2%).`);
+                ? `مطلوب لدى ${sku.peerPenetration.toFixed(0)}% من محلات نفس الصنف`
+                : `Commandé par ${sku.peerPenetration.toFixed(0)}% des magasins du segment ${client.segment}`);
 
           return `
-            <div class="pitch-item">
-              <span class="pitch-bullet">${idx + 1}.</span>
-              <div>
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <strong>${sku.name}</strong>
-                  ${pillarTag}
+            <div class="pitch-row">
+              <span class="pitch-num">${idx + 1}</span>
+              <div class="pitch-content">
+                <div class="pitch-head">
+                  <span class="pitch-name">${sku.name}</span>
+                  ${tagHtml}
                 </div>
-                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">
-                  ${pitchDesc}
-                </div>
+                <span class="pitch-sub">${subText}</span>
               </div>
             </div>
           `;
@@ -2259,8 +2553,8 @@
         .join('');
     } else {
       dom.modalPitchRecommendations.innerHTML = `
-        <div class="text-success" style="font-size:0.86rem; font-weight:600;">
-          ${state.lang === 'ar' ? 'تهانينا ! هذا المحل حقق جميع المنتجات المقترحة لصفه.' : 'Félicitations ! Ce client détient l\'ensemble des références de son segment.'}
+        <div class="text-success" style="font-size:0.84rem; font-weight:600; padding:8px 0;">
+          ${state.lang === 'ar' ? 'هذا المحل حقق جميع المنتجات المقترحة لصنفه.' : "Ce client détient l'ensemble des références de son segment."}
         </div>
       `;
     }
@@ -2268,58 +2562,76 @@
     dom.clientModal.classList.remove('hidden');
   }
 
-  function renderModalActiveList() {
-    if (!state.currentModalActivatedEntries) return;
-    const q = fmt.stripAccents((state.modalActiveSearchQuery || '').toLowerCase());
-    let filtered = state.currentModalActivatedEntries;
-    if (q) {
-      filtered = filtered.filter(([name]) => fmt.stripAccents(name.toLowerCase()).includes(q));
+  function setModalSkuTab(tab) {
+    state.modalSkuTab = tab;
+    if (dom.modalSkuTabBtns) {
+      dom.modalSkuTabBtns.forEach((btn) => {
+        if (btn.getAttribute('data-modal-tab') === tab) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
     }
-    if (dom.modalActiveSkusCount) {
-      dom.modalActiveSkusCount.textContent = filtered.length;
+    if (dom.modalSkuTabSub) {
+      dom.modalSkuTabSub.textContent = tab === 'ordered' ? (state.modalOrderedSubText || '') : (state.modalMissingSubText || '');
     }
-    if (filtered.length === 0) {
-      const emptyMsg = state.modalActiveSearchQuery
-        ? (i18n[state.lang]?.modalNoSkuFound || 'لم يتم العثور على أي مادة')
-        : (state.lang === 'ar' ? 'لم يتم طلب أي منتج بعد.' : 'Aucun article commandé.');
-      dom.modalActiveSkusList.innerHTML = `<p class="text-muted" style="font-size:0.8rem; padding:8px 4px;">${emptyMsg}</p>`;
+    renderModalSkuList();
+  }
+
+  function renderModalSkuList() {
+    if (!dom.modalSkuList) return;
+    const q = fmt.stripAccents((state.modalSkuSearchQuery || '').toLowerCase());
+
+    if (state.modalSkuTab === 'ordered') {
+      let filtered = state.currentModalActivatedEntries || [];
+      if (q) filtered = filtered.filter(([name]) => fmt.stripAccents(name.toLowerCase()).includes(q));
+      if (filtered.length === 0) {
+        const emptyMsg = q
+          ? (i18n[state.lang]?.modalNoSkuFound || 'Aucun article trouvé')
+          : (state.lang === 'ar' ? 'لم يتم طلب أي منتج بعد.' : 'Aucun article commandé.');
+        dom.modalSkuList.innerHTML = `<p class="text-muted" style="font-size:0.8rem; padding:12px 2px;">${emptyMsg}</p>`;
+      } else {
+        dom.modalSkuList.innerHTML = filtered
+          .map(([name, amount]) => `
+            <div class="sku-card-row">
+              <span class="sku-card-name">${name}</span>
+              <span class="sku-card-val is-ordered">${fmt.tonnage(amount)}</span>
+            </div>
+          `)
+          .join('');
+      }
     } else {
-      dom.modalActiveSkusList.innerHTML = filtered
-        .map(([name, amount]) => `
-          <div class="sku-card-row">
-            <span class="sku-card-name" title="${name}">${name}</span>
-            <span class="sku-card-val">${fmt.tonnage(amount)}</span>
-          </div>
-        `)
-        .join('');
+      let filtered = state.currentModalMissingSkus || [];
+      if (q) filtered = filtered.filter((item) => fmt.stripAccents(item.name.toLowerCase()).includes(q));
+      if (filtered.length === 0) {
+        const emptyMsg = q
+          ? (i18n[state.lang]?.modalNoSkuFound || 'Aucun article trouvé')
+          : (state.lang === 'ar' ? 'لا توجد منتجات ناقصة.' : 'Aucun article manquant.');
+        dom.modalSkuList.innerHTML = `<p class="text-muted" style="font-size:0.8rem; padding:12px 2px;">${emptyMsg}</p>`;
+      } else {
+        dom.modalSkuList.innerHTML = filtered
+          .map((item) => `
+            <div class="sku-card-row">
+              <span class="sku-card-name">${item.name}</span>
+              <span class="sku-card-val">${item.peerPenetration.toFixed(0)}%</span>
+            </div>
+          `)
+          .join('');
+      }
     }
   }
 
-  function renderModalMissingList() {
-    if (!state.currentModalMissingSkus) return;
-    const q = fmt.stripAccents((state.modalMissingSearchQuery || '').toLowerCase());
-    let filtered = state.currentModalMissingSkus;
-    if (q) {
-      filtered = filtered.filter((item) => fmt.stripAccents(item.name.toLowerCase()).includes(q));
-    }
-    if (dom.modalMissingSkusCount) {
-      dom.modalMissingSkusCount.textContent = filtered.length;
-    }
-    if (filtered.length === 0) {
-      const emptyMsg = state.modalMissingSearchQuery
-        ? (i18n[state.lang]?.modalNoSkuFound || 'لم يتم العثور على أي مادة')
-        : (state.lang === 'ar' ? 'لا توجد منتجات ناقصة.' : 'Aucun article manquant.');
-      dom.modalMissingSkusList.innerHTML = `<p class="text-muted" style="font-size:0.8rem; padding:8px 4px;">${emptyMsg}</p>`;
-    } else {
-      dom.modalMissingSkusList.innerHTML = filtered
-        .map((item) => `
-          <div class="sku-card-row">
-            <span class="sku-card-name" title="${item.name}">${item.name}</span>
-            <span class="sku-card-val text-warning" style="font-size:0.75rem">${item.peerPenetration.toFixed(0)}%</span>
-          </div>
-        `)
-        .join('');
-    }
+  if (dom.modalSkuTabBtns) {
+    dom.modalSkuTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setModalSkuTab(btn.getAttribute('data-modal-tab'));
+      });
+    });
+  }
+
+  if (dom.modalSkuSearch) {
+    dom.modalSkuSearch.addEventListener('input', (e) => {
+      state.modalSkuSearchQuery = e.target.value;
+      renderModalSkuList();
+    });
   }
 
   function closeClientModal() {
@@ -2333,284 +2645,215 @@
     if (e.target === dom.clientModal) closeClientModal();
   });
 
-  if (dom.modalActiveSkusSearch) {
-    dom.modalActiveSkusSearch.addEventListener('input', (e) => {
-      state.modalActiveSearchQuery = e.target.value;
-      renderModalActiveList();
-    });
-  }
-
-  if (dom.modalMissingSkusSearch) {
-    dom.modalMissingSkusSearch.addEventListener('input', (e) => {
-      state.modalMissingSearchQuery = e.target.value;
-      renderModalMissingList();
-    });
-  }
-
   dom.btnShareWhatsAppClient.addEventListener('click', () => {
     if (!state.selectedClientForModal) return;
     const c = state.selectedClientForModal;
-    const target = c.msl_act + c.sku_rem;
+    const target = c.msl_target || (c.msl_act + c.sku_rem);
     const text = state.lang === 'ar'
-      ? `🏪 *بيانات المحل - ${c.nom}* (#${c.code})\n` +
-        `🏷️ *الصنف :* ${c.segment} (الهدف ${target} منتج)\n` +
-        `💰 *المبيعات :* ${fmt.currency(c.ca_ttc)}\n` +
-        `🎯 *تفعيل MSL :* ${c.msl_act}/${target} (${c.taux_act.toFixed(1)}%)\n` +
-        `📦 *المنتجات المتبقية :* ${c.sku_rem}\n`
-      : `🏪 *FICHE CLIENT - ${c.nom}* (#${c.code})\n` +
-        `🏷️ *Segment :* ${c.segment} (Objectif ${target} SKUs)\n` +
-        `💰 *CA Réalisé :* ${fmt.currency(c.ca_ttc)}\n` +
-        `🎯 *Activation MSL :* ${c.msl_act}/${target} (${c.taux_act.toFixed(1)}%)\n` +
-        `📦 *Articles manquants :* ${c.sku_rem}\n`;
+      ? `*بيانات المحل - ${c.nom}* (#${c.code})\n` +
+        `*الصنف :* ${c.segment} (الهدف ${target} منتج)\n` +
+        `*المبيعات :* ${fmt.currency(c.ca_ttc)}\n` +
+        `*تفعيل MSL :* ${c.msl_act}/${target} (${c.taux_act.toFixed(1)}%)\n` +
+        `*المنتجات المتبقية :* ${c.sku_rem}\n`
+      : `*FICHE CLIENT - ${c.nom}* (#${c.code})\n` +
+        `*Segment :* ${c.segment} (Objectif ${target} SKUs)\n` +
+        `*CA Réalisé :* ${fmt.currency(c.ca_ttc)}\n` +
+        `*Activation MSL :* ${c.msl_act}/${target} (${c.taux_act.toFixed(1)}%)\n` +
+        `*Articles manquants :* ${c.sku_rem}\n`;
 
     navigator.clipboard.writeText(text).then(() => {
-      showToast(state.lang === 'ar' ? 'تم نسخ بيانات المحل لواتساب !' : 'Fiche copiée pour WhatsApp !', 'success');
+      showToast(state.lang === 'ar' ? 'تم نسخ بيانات المحل لواتساب.' : 'Fiche copiée pour WhatsApp.', 'success');
     });
   });
 
   // =========================================================================
-  // TAB 3: PRODUCTS & SKU MATRIX
+  // TAB 2: PROFILE (KPIs & Segment Breakdown for Active Vendor)
   // =========================================================================
-  function getSkuCategory(skuName) {
-    const s = skuName.toUpperCase();
-    if (s.includes('HUILE') || s.includes('SOJA') || s.includes('FRITURE') || s.includes('ECOPRO') || (s.includes('PET') && (s.includes('1L') || s.includes('2L') || s.includes('5L')))) {
-      return 'HUILES';
-    }
-    if (s.includes('DOUCHE') || s.includes('GEL') || s.includes('CREME') || s.includes('ALOE') || s.includes('ANTI BAC') || s.includes('LAIT') || s.includes('SAVON') || s.includes('120G X 4')) {
-      return 'SOINS & HYGIENE';
-    }
-    if (s.includes('LESSIVE') || s.includes('VAISSELLE') || s.includes('PATE') || s.includes('MENJEL') || s.includes('230G')) {
-      return 'ENTRETIEN';
-    }
-    if (s.includes('TARTINER') || s.includes('BARQUETTE') || s.includes('FORTIFIE') || s.includes('FEUILLETAGE') || s.includes('PATISSIERE') || s.includes('MAY') || s.includes('KETCH') || s.includes('MOUTARD')) {
-      return 'ALIMENTAIRE';
-    }
-    return 'AUTRES';
-  }
-
-  function renderSkuMatrix() {
+  function renderProfileView() {
     const vendorRecords = getVendorRecords();
-    const totalStores = vendorRecords.length;
+    const kpis = computeKPIs(vendorRecords);
+    updateKPIDisplay(kpis);
 
-    const skuAgg = {};
-    state.allSkus.forEach((sku) => {
-      skuAgg[sku] = { name: sku, buyers: 0, volume: 0, category: getSkuCategory(sku) };
-    });
-
-    vendorRecords.forEach((r) => {
-      Object.entries(r.skus).forEach(([sku, amt]) => {
-        if (!skuAgg[sku]) skuAgg[sku] = { name: sku, buyers: 0, volume: 0, category: getSkuCategory(sku) };
-        skuAgg[sku].buyers++;
-        skuAgg[sku].volume += amt;
-      });
-    });
-
-    let skuList = Object.values(skuAgg);
-
-    if (state.skuCategoryFilter !== 'ALL') {
-      skuList = skuList.filter((s) => s.category === state.skuCategoryFilter);
+    if (dom.profileVendorName) dom.profileVendorName.textContent = state.activeVendor || '—';
+    if (dom.profileAgencyName) {
+      const agency = vendorRecords[0]?.agence || '';
+      dom.profileAgencyName.textContent = agency ? agency.toUpperCase() : '';
     }
 
-    if (state.skuSearchQuery) {
-      const q = state.skuSearchQuery.toLowerCase().trim();
-      skuList = skuList.filter((s) => s.name.toLowerCase().includes(q));
-    }
+    if (!dom.profileSegmentBreakdown) return;
+    const segments = ['A', 'B', 'C', 'D'];
+    const clientWord = state.lang === 'ar' ? 'محل' : 'clients';
+    const segPrefix = state.lang === 'ar' ? 'الصنف' : 'Segment';
 
-    skuList.sort((a, b) => b.buyers - a.buyers);
-
-    dom.skusTableBody.innerHTML = skuList
-      .map((item) => {
-        const penetration = totalStores > 0 ? (item.buyers / totalStores) * 100 : 0;
-        let oppBadge = '';
-        if (penetration >= 40) {
-          oppBadge = `<span class="text-success font-mono font-bold" style="font-size:0.75rem">${state.lang === 'ar' ? '⭐ أساسي' : '⭐ Leader'}</span>`;
-        } else if (penetration >= 10) {
-          oppBadge = `<span class="text-warning font-mono font-bold" style="font-size:0.75rem">${state.lang === 'ar' ? '📈 في التطور' : '📈 Moyen'}</span>`;
-        } else {
-          oppBadge = `<span class="text-muted font-mono" style="font-size:0.75rem">${state.lang === 'ar' ? '⚠️ فرصة نمو' : '⚠️ Faible'}</span>`;
-        }
-
+    dom.profileSegmentBreakdown.innerHTML = segments
+      .map((seg) => {
+        const segRecs = vendorRecords.filter((r) => r.segment === seg);
+        const segKpis = computeKPIs(segRecs);
+        const barClass = segKpis.activationRate >= 50 ? 'bar-green' : segKpis.activationRate > 0 ? 'bar-amber' : 'bar-gray';
         return `
-        <tr>
-          <td><strong style="color:var(--text-primary)">${item.name}</strong></td>
-          <td><span class="badge-seg" style="font-size:0.7rem">${item.category}</span></td>
-          <td class="text-center font-mono"><strong>${item.buyers}</strong> / ${totalStores}</td>
-          <td>
-            <div class="table-act-wrap">
-              <span class="font-mono" style="font-size:0.76rem">${penetration.toFixed(1)}%</span>
+          <div class="profile-seg-row" data-seg="${seg}">
+            <div class="profile-seg-left">
+              <span class="badge-seg badge-seg-${seg.toLowerCase()}">${seg}</span>
+              <div>
+                <div class="font-bold" style="font-size:0.86rem">${segPrefix} ${seg}</div>
+                <div class="text-muted" style="font-size:0.74rem">${segRecs.length} ${clientWord}</div>
+              </div>
+            </div>
+            <div class="profile-seg-bar-wrap">
               <div class="table-progress-track">
-                <div class="table-progress-bar bar-blue" style="width:${Math.min(100, penetration)}%"></div>
+                <div class="table-progress-bar ${barClass}" style="width:${Math.min(100, segKpis.activationRate)}%"></div>
               </div>
             </div>
-          </td>
-          <td class="text-right font-mono" style="font-weight:700">${fmt.tonnage(item.volume)}</td>
-          <td class="text-center">${oppBadge}</td>
-        </tr>
-      `;
+            <div class="profile-seg-right">
+              <span class="font-mono font-bold">${fmt.currency(segKpis.totalCA)}</span>
+              <span class="font-mono font-bold ${segKpis.activationRate >= 50 ? 'text-success' : 'text-warning'}">${fmt.pct(segKpis.activationRate)}</span>
+            </div>
+          </div>
+        `;
       })
       .join('');
 
-    if (dom.skusMobileList) {
-      dom.skusMobileList.innerHTML = skuList
-        .map((item) => {
-          const penetration = totalStores > 0 ? (item.buyers / totalStores) * 100 : 0;
-          const barClass = penetration >= 40 ? 'bar-green' : penetration >= 10 ? 'bar-amber' : 'bar-gray';
-          return `
-            <div class="m-row" style="cursor:default">
-              <div class="m-row-main">
-                <div class="m-row-top">
-                  <span class="m-row-title">${item.name}</span>
-                  <span class="m-row-value">${fmt.tonnage(item.volume)}</span>
-                </div>
-                <div class="m-row-bar">
-                  <div class="table-progress-bar ${barClass}" style="width:${Math.min(100, penetration)}%"></div>
-                </div>
-                <div class="m-row-meta">
-                  <div class="m-row-stats">
-                    <span class="font-mono font-bold ${penetration >= 40 ? 'text-success' : penetration >= 10 ? 'text-warning' : ''}">${penetration.toFixed(1)}%</span>
-                    <span>·</span>
-                    <span class="font-mono">${item.buyers} / ${totalStores}</span>
-                  </div>
-                  <span class="m-row-code">${item.category}</span>
-                </div>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-    }
-  }
-
-  dom.skuSearchInput.addEventListener('input', (e) => {
-    state.skuSearchQuery = e.target.value;
-    renderSkuMatrix();
-  });
-
-  dom.skuCategoryPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      dom.skuCategoryPills.forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      state.skuCategoryFilter = pill.getAttribute('data-cat');
-      renderSkuMatrix();
-    });
-  });
-
-  // =========================================================================
-  // TAB 4: LEADERBOARD AGENCIA
-  // =========================================================================
-  function renderLeaderboard() {
-    const vendorLeaderboard = state.vendors.map((v) => {
-      const records = state.records.filter((r) => r.vendeur === v);
-      const kpis = computeKPIs(records);
-      return {
-        name: v,
-        ...kpis,
-      };
-    });
-
-    vendorLeaderboard.sort((a, b) => b.totalCA - a.totalCA);
-
-    dom.leaderboardGrid.innerHTML = vendorLeaderboard
-      .map((v, idx) => {
-        let rankClass = 'rank-default';
-        if (idx === 0) rankClass = 'rank-gold';
-        else if (idx === 1) rankClass = 'rank-silver';
-        else if (idx === 2) rankClass = 'rank-bronze';
-
-        const isCurrent = v.name === state.activeVendor;
-
-        return `
-        <div class="leaderboard-row ${isCurrent ? 'current-vendor' : ''}" data-vendor="${v.name}">
-          <div class="leaderboard-left">
-            <div class="leaderboard-rank-badge ${rankClass}">#${idx + 1}</div>
-            <div class="leaderboard-info">
-              <div class="leaderboard-vendor-name">
-                <span>${v.name}</span>
-                ${isCurrent ? `<span class="text-success" style="font-size:0.7rem">· ${state.lang === 'ar' ? 'الحالي' : 'Actif'}</span>` : ''}
-              </div>
-              <div class="leaderboard-sub">
-                <span>${v.totalClients} ${state.lang === 'ar' ? 'محل' : 'clients'}</span>
-                <span>·</span>
-                <span class="text-success">${v.clients100} (100%)</span>
-                <span>·</span>
-                <span class="text-warning">${v.quickWins} ≤3</span>
-              </div>
-            </div>
-          </div>
-          <div class="leaderboard-metrics">
-            <div class="lead-metric">
-              <div class="lead-stat-val">${fmt.currency(v.totalCA)}</div>
-              <div class="lead-stat-lbl">${state.lang === 'ar' ? 'المبيعات' : 'CA TTC'}</div>
-            </div>
-            <div class="lead-metric">
-              <div class="lead-stat-val text-success">${fmt.pct(v.activationRate)}</div>
-              <div class="lead-stat-lbl">MSL</div>
-            </div>
-          </div>
-        </div>
-      `;
-      })
-      .join('');
-
-    dom.leaderboardGrid.querySelectorAll('.leaderboard-row').forEach((row) => {
+    dom.profileSegmentBreakdown.querySelectorAll('.profile-seg-row').forEach((row) => {
       row.addEventListener('click', () => {
-        switchVendor(row.getAttribute('data-vendor'));
+        const seg = row.getAttribute('data-seg');
+        state.segmentFilter = seg;
+        dom.segmentFilterPills.forEach((p) => {
+          if (p.getAttribute('data-seg') === seg) p.classList.add('active');
+          else p.classList.remove('active');
+        });
+        state.currentPage = 1;
+        updateActiveFilterUI();
         switchTab('clients');
       });
     });
   }
 
   // =========================================================================
-  // VIEW TABS SWITCHER
+  // TAB 3: AGENCY RANK (Shows ONLY the active vendor's row and rank)
   // =========================================================================
-  function switchTab(tabId) {
-    state.activeTab = tabId;
+  function renderLeaderboard() {
+    if (!state.activeVendor) {
+      dom.leaderboardGrid.innerHTML = '';
+      return;
+    }
 
-    dom.tabBtns.forEach((btn) => {
-      if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
-      else btn.classList.remove('active');
+    const activeRecords = getVendorRecords();
+    const activeAgency = activeRecords[0]?.agence || '';
+    if (dom.agencyBadgeName && activeAgency) {
+      dom.agencyBadgeName.textContent = activeAgency.toUpperCase();
+    }
+
+    // Rank among ALL vendors in the dataset (sorted by total CA descending)
+    const ranked = state.vendors.map((v) => {
+      const recs = state.records.filter((r) => r.vendeur === v);
+      return { name: v, ...computeKPIs(recs) };
     });
 
-    if (dom.bottomTabBtns) {
-      dom.bottomTabBtns.forEach((btn) => {
+    ranked.sort((a, b) => b.totalCA - a.totalCA);
+
+    const myIdx = ranked.findIndex((v) => v.name === state.activeVendor);
+    if (myIdx === -1) {
+      dom.leaderboardGrid.innerHTML = '';
+      return;
+    }
+
+    const me = ranked[myIdx];
+    const totalPeers = ranked.length;
+    const rankNum = myIdx + 1;
+    let rankClass = 'rank-default';
+    if (myIdx === 0) rankClass = 'rank-gold';
+    else if (myIdx === 1) rankClass = 'rank-silver';
+    else if (myIdx === 2) rankClass = 'rank-bronze';
+
+    const rankOfLabel = state.lang === 'ar'
+      ? `الرتبة ${rankNum} من أصل ${totalPeers}`
+      : `Rang ${rankNum} sur ${totalPeers}`;
+
+    dom.leaderboardGrid.innerHTML = `
+      <div class="leaderboard-row current-vendor" style="cursor:default">
+        <div class="leaderboard-left">
+          <div class="leaderboard-rank-badge ${rankClass}">#${rankNum}</div>
+          <div class="leaderboard-info">
+            <div class="leaderboard-vendor-name">
+              <span>${me.name}</span>
+            </div>
+            <div class="leaderboard-sub">
+              <span>${rankOfLabel}</span>
+              <span>·</span>
+              <span>${me.totalClients} ${state.lang === 'ar' ? 'محل' : 'clients'}</span>
+              <span>·</span>
+              <span class="text-success">${me.clients100} (100%)</span>
+              <span>·</span>
+              <span class="text-warning">${me.quickWins} ≤3</span>
+            </div>
+          </div>
+        </div>
+        <div class="leaderboard-metrics">
+          <div class="lead-metric">
+            <div class="lead-stat-val">${fmt.currency(me.totalCA)}</div>
+            <div class="lead-stat-lbl">${state.lang === 'ar' ? 'المبيعات' : 'CA TTC'}</div>
+          </div>
+          <div class="lead-metric">
+            <div class="lead-stat-val text-success">${fmt.pct(me.activationRate)}</div>
+            <div class="lead-stat-lbl">MSL</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // VIEW TABS SWITCHER (Clients / Profile / Agency)
+  // =========================================================================
+  function updatePageHeaderTitle() {
+    if (!dom.pageHeaderTitle) return;
+    const t = i18n[state.lang] || i18n.fr;
+    if (state.activeTab === 'profile') dom.pageHeaderTitle.textContent = t.navProfileShort;
+    else if (state.activeTab === 'leaderboard') dom.pageHeaderTitle.textContent = t.navAgencyShort;
+    else dom.pageHeaderTitle.textContent = t.navClientsShort;
+  }
+
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    updatePageHeaderTitle();
+
+    [dom.tabBtns, dom.sidebarTabBtns, dom.bottomTabBtns].forEach((list) => {
+      if (!list) return;
+      list.forEach((btn) => {
         if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
         else btn.classList.remove('active');
       });
-    }
+    });
 
     dom.tabPaneClients.classList.add('hidden');
-    dom.tabPaneProducts.classList.add('hidden');
+    if (dom.tabPaneProfile) dom.tabPaneProfile.classList.add('hidden');
     dom.tabPaneLeaderboard.classList.add('hidden');
 
     if (tabId === 'clients') {
       dom.tabPaneClients.classList.remove('hidden');
       renderClientsTable();
-    } else if (tabId === 'products') {
-      dom.tabPaneProducts.classList.remove('hidden');
-      renderSkuMatrix();
+    } else if (tabId === 'profile') {
+      if (dom.tabPaneProfile) dom.tabPaneProfile.classList.remove('hidden');
+      renderProfileView();
     } else if (tabId === 'leaderboard') {
       dom.tabPaneLeaderboard.classList.remove('hidden');
       renderLeaderboard();
     }
 
-    if (window.innerWidth <= 768) {
+    if (window.innerWidth <= 1024) {
+      closeSidebar();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }
 
-  dom.tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      switchTab(btn.getAttribute('data-tab'));
-    });
-  });
-
-  if (dom.bottomTabBtns) {
-    dom.bottomTabBtns.forEach((btn) => {
+  [dom.tabBtns, dom.sidebarTabBtns, dom.bottomTabBtns].forEach((list) => {
+    if (!list) return;
+    list.forEach((btn) => {
       btn.addEventListener('click', () => {
         switchTab(btn.getAttribute('data-tab'));
       });
     });
-  }
+  });
 
   // =========================================================================
   // RENDER COMPLETE ACTIVE VENDOR VIEW
@@ -2620,9 +2863,10 @@
     const kpis = computeKPIs(vendorRecords);
     updateKPIDisplay(kpis);
     updateSmartFilterCounts(vendorRecords);
+    updateActiveFilterUI();
 
     if (state.activeTab === 'clients') renderClientsTable();
-    else if (state.activeTab === 'products') renderSkuMatrix();
+    else if (state.activeTab === 'profile') renderProfileView();
     else if (state.activeTab === 'leaderboard') renderLeaderboard();
   }
 
@@ -2695,34 +2939,39 @@
     showToast(state.lang === 'ar' ? `تم تصدير الملف بنجاح : ${outFileName}` : `Fichier exporté avec 2 feuilles : ${outFileName}`, 'success');
   }
 
-  dom.btnExportVendorExcel.addEventListener('click', exportFilteredVendorExcel);
+  dom.btnExportVendorExcel.addEventListener('click', () => {
+    closeSidebar();
+    exportFilteredVendorExcel();
+  });
 
   dom.btnPrintRouteSheet.addEventListener('click', () => {
-    window.print();
+    closeSidebar();
+    setTimeout(() => window.print(), 220);
   });
 
   dom.btnCopyDailySummary.addEventListener('click', () => {
+    closeSidebar();
     const vendorRecords = getVendorRecords();
     const kpis = computeKPIs(vendorRecords);
-    const vendorName = state.activeVendor === 'ALL' ? 'Agence' : state.activeVendor;
+    const vendorName = state.activeVendor || 'Vendeur';
 
     const summary = state.lang === 'ar'
-      ? `📊 *ملخص التتبع التجاري MSL*\n` +
-        `👤 *البائع :* ${vendorName}\n` +
-        `📍 *المحلات :* ${vendorRecords.length} محل (${kpis.activeClients} نشط)\n` +
-        `💰 *المبيعات الكلية :* ${fmt.currency(kpis.totalCA)}\n` +
-        `🎯 *نسبة MSL :* ${fmt.pct(kpis.activationRate)} (${fmt.int(kpis.mslActSum)}/${fmt.int(kpis.mslTargetSum)} منتج)\n` +
-        `⭐ *محلات 100% :* ${kpis.clients100} محل\n` +
-        `🚀 *فرص سريعة (≤3) :* ${kpis.quickWins} محل\n` +
-        `\n_تطبيق Vento MSL_`
-      : `📊 *POINT D'ACTIVITÉ SUIVI MSL*\n` +
-        `👤 *Vendeur :* ${vendorName}\n` +
-        `📍 *Portefeuille :* ${vendorRecords.length} clients (${kpis.activeClients} actifs)\n` +
-        `💰 *Chiffre d'Affaires :* ${fmt.currency(kpis.totalCA)}\n` +
-        `🎯 *Taux MSL :* ${fmt.pct(kpis.activationRate)} (${fmt.int(kpis.mslActSum)}/${fmt.int(kpis.mslTargetSum)} SKUs)\n` +
-        `⭐ *100% Validés :* ${kpis.clients100} clients\n` +
-        `🚀 *Opportunités Rapides (≤3 restants) :* ${kpis.quickWins} clients\n` +
-        `\n_Généré via Vento MSL_`;
+      ? `*ملخص التتبع التجاري MSL*\n` +
+        `*البائع :* ${vendorName}\n` +
+        `*المحلات :* ${vendorRecords.length} محل (${kpis.activeClients} نشط)\n` +
+        `*المبيعات الكلية :* ${fmt.currency(kpis.totalCA)}\n` +
+        `*نسبة MSL :* ${fmt.pct(kpis.activationRate)} (${fmt.int(kpis.mslActSum)}/${fmt.int(kpis.mslTargetSum)} منتج)\n` +
+        `*محلات 100% :* ${kpis.clients100} محل\n` +
+        `*فرص سريعة (≤3) :* ${kpis.quickWins} محل\n` +
+        `\n_Vento MSL_`
+      : `*POINT D'ACTIVITÉ SUIVI MSL*\n` +
+        `*Vendeur :* ${vendorName}\n` +
+        `*Portefeuille :* ${vendorRecords.length} clients (${kpis.activeClients} actifs)\n` +
+        `*Chiffre d'Affaires :* ${fmt.currency(kpis.totalCA)}\n` +
+        `*Taux MSL :* ${fmt.pct(kpis.activationRate)} (${fmt.int(kpis.mslActSum)}/${fmt.int(kpis.mslTargetSum)} SKUs)\n` +
+        `*100% Validés :* ${kpis.clients100} clients\n` +
+        `*Opportunités Rapides (≤3 restants) :* ${kpis.quickWins} clients\n` +
+        `\n_Vento MSL_`;
 
     navigator.clipboard.writeText(summary).then(() => {
       showToast(state.lang === 'ar' ? 'تم نسخ التقرير لواتساب !' : 'Résumé WhatsApp copié !', 'success');
@@ -2734,19 +2983,35 @@
   // =========================================================================
   function handleFileInput(file) {
     if (!file) return;
+    closeSidebar();
+    const t = i18n[state.lang] || i18n.fr;
+    showLoader(t.loadingFile);
     const reader = new FileReader();
     reader.onload = function (e) {
-      parseExcelData(e.target.result, file.name);
+      // Yield a paint frame so the loading screen renders smoothly before heavy Excel parsing
+      setTimeout(() => {
+        parseExcelData(e.target.result, file.name);
+      }, 30);
+    };
+    reader.onerror = function () {
+      hideLoader();
+      showToast(state.lang === 'ar' ? 'خطأ في قراءة الملف.' : 'Erreur de lecture du fichier.', 'danger');
     };
     reader.readAsArrayBuffer(file);
   }
 
   dom.excelFileInput.addEventListener('change', (e) => {
-    if (e.target.files && e.target.files[0]) handleFileInput(e.target.files[0]);
+    if (e.target.files && e.target.files[0]) {
+      handleFileInput(e.target.files[0]);
+      e.target.value = '';
+    }
   });
 
   dom.excelFileInputDrop.addEventListener('change', (e) => {
-    if (e.target.files && e.target.files[0]) handleFileInput(e.target.files[0]);
+    if (e.target.files && e.target.files[0]) {
+      handleFileInput(e.target.files[0]);
+      e.target.value = '';
+    }
   });
 
   ['dragenter', 'dragover'].forEach((eventName) => {
@@ -2832,8 +3097,8 @@
         } else if (isIos) {
           showToast(
             state.lang === 'ar'
-              ? 'لتثبيت التطبيق على آيفون: اضغط على زر المشاركة ⬆️ ثم اختر "إضافة إلى الشاشة الرئيسية"'
-              : 'Sur iPhone : appuyez sur Partager ⬆️ puis sur "Sur l\'écran d\'accueil"',
+              ? 'لتثبيت التطبيق على آيفون: اضغط على زر المشاركة ثم اختر "إضافة إلى الشاشة الرئيسية"'
+              : 'Sur iPhone : appuyez sur Partager puis sur "Sur l\'écran d\'accueil"',
             'info',
             6000
           );
@@ -2864,11 +3129,16 @@
     setupOfflinePwa();
 
     // Restore dataset permanently saved on the phone (IndexedDB / localStorage)
-    loadPersistentDataset().then((data) => {
-      if (data && data.records && data.records.length > 0) {
-        loadDatasetIntoApp(data.records, data.allSkus, data.fileName);
-      }
-    });
+    loadPersistentDataset()
+      .then((data) => {
+        if (data && data.records && data.records.length > 0) {
+          loadDatasetIntoApp(data.records, data.allSkus, data.fileName, { isFreshUpload: false });
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        hideLoader();
+      });
   }
 
   if (document.readyState === 'loading') {
