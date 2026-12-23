@@ -33,3 +33,14 @@ Application web progressive (**PWA hors-ligne**) conçue pour le suivi de distri
 ## 🔒 Confidentialité des Données
 
 Toutes les données Excel sont lues et traitées **exclusivement en local** sur votre appareil (navigateur / téléphone). Aucune donnée commerciale ou fichier client n'est envoyé vers un serveur externe.
+
+---
+
+## Disclaimer / Avertissement
+
+**Vento MSL** is an independent, unofficial open-source PWA built around Moroccan FMCG Must-Stock-List (MSL) distribution workflows (currently preconfigured for Lesieur Cristal-style MSL tracking sheets). It is **not affiliated with, endorsed by, or sponsored by Lesieur Cristal**.
+
+- All product and brand names referenced in the compatibility rules (`Cristal`, `Huilor`, `Alhorra`, `Familia`, `LEDDA`, `Taous`, `El Kef`, `El Menjel`) are trademarks of their respective owners and are used strictly for spreadsheet compatibility.
+- This repository contains **no proprietary, company, vendor, or customer data** — users import their own Excel files locally, and all processing runs 100% offline on the user's device.
+
+*Vento MSL est un projet open-source indépendant et non officiel, non affilié à, approuvé ou sponsorisé par Lesieur Cristal. Toutes les marques citées appartiennent à leurs propriétaires respectifs et sont uniquement utilisées à des fins de compatibilité avec les fichiers de suivi Excel. Aucune donnée propriétaire ou client n'est incluse dans ce dépôt.*
