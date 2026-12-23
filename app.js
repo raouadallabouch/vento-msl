@@ -481,7 +481,7 @@
       fr: {
         title: 'Les 7 Piliers MTO — Remise MSL 2%',
         html: () => `
-          <p class="pop-lead">Pour débloquer la <strong>Remise MSL de 2%</strong> sur sa facture mensuelle, le magasin doit atteindre son quota <strong>ET</strong> valider les 7 piliers au seuil minimum (<strong>MTO</strong>) du même calibre :</p>
+          <p class="pop-lead">Pour débloquer la <strong>Remise MSL de 2%</strong> sur sa facture mensuelle, le magasin doit atteindre son quota <strong>ET</strong> valider <strong>au moins 1 des 7 piliers</strong> au seuil minimum (<strong>MTO</strong>) du même calibre :</p>
           <ol class="pop-list">
             <li>
               <span class="pop-num">1</span>
@@ -534,13 +534,13 @@
               </div>
             </li>
           </ol>
-          <div class="pop-note pop-note-success"><strong>7/7 piliers + quota segment</strong> = <strong>2% de remise</strong> sur tout le CA mensuel du client.</div>
+          <div class="pop-note pop-note-success"><strong>Quota segment + au moins 1 pilier MTO</strong> = <strong>2% de remise</strong> sur tout le CA mensuel du client.</div>
         `,
       },
       ar: {
         title: 'الأركان الـ 7 الأساسية وشرط MTO — خصم 2%',
         html: () => `
-          <p class="pop-lead">للاستفادة من <strong>خصم MSL بنسبة 2%</strong> على كامل الفاتورة الشهرية، يجب تحقيق كوتا الصنف <strong>مع</strong> تفعيل مادة واحدة على الأقل في كل ركن وفق الحد الأدنى الرسمي (<strong>MTO</strong>) من نفس الصنف:</p>
+          <p class="pop-lead">للاستفادة من <strong>خصم MSL بنسبة 2%</strong> على كامل الفاتورة الشهرية، يجب تحقيق كوتا الصنف <strong>مع</strong> تفعيل <strong>ركن واحد على الأقل من الأركان الـ 7</strong> وفق الحد الأدنى الرسمي (<strong>MTO</strong>) من نفس الصنف:</p>
           <ol class="pop-list">
             <li>
               <span class="pop-num">1</span>
@@ -593,7 +593,7 @@
               </div>
             </li>
           </ol>
-          <div class="pop-note pop-note-success">تحقيق <strong>الأركان الـ 7 + كوتا الصنف</strong> يمنح البقال <strong>خصم 2%</strong> — أقوى حجة تفاوضية للبائع.</div>
+          <div class="pop-note pop-note-success">تحقيق <strong>كوتا الصنف + ركن واحد على الأقل من MTO</strong> يمنح البقال <strong>خصم 2%</strong> — أقوى حجة تفاوضية للبائع.</div>
         `,
       },
     },
@@ -602,14 +602,14 @@
         title: 'Références Restantes — Remise 2%',
         html: (ctx) => `
           <p class="pop-lead">${ctx ? `Il manque encore <strong>${ctx.mslRem} article(s) MSL</strong> à ce magasin pour valider 100% de son quota.` : "Nombre d'articles prioritaires (MSL) restant à commander pour valider 100% du quota."}</p>
-          <div class="pop-note pop-note-success">Une fois à 0 restant (avec les 7 piliers MTO), le client débloque sa <strong>Remise de 2%</strong> sur le mois.</div>
+          <div class="pop-note pop-note-success">Une fois à 0 restant (avec au moins 1 pilier MTO validé), le client débloque sa <strong>Remise de 2%</strong> sur le mois.</div>
         `,
       },
       ar: {
         title: 'المواد المتبقية لخصم 2%',
         html: (ctx) => `
           <p class="pop-lead">${ctx ? `ينقص هذا المحل <strong>${ctx.mslRem} منتجاً إلزامياً</strong> لإكمال 100% من الكوتا المطلوبة.` : 'عدد المواد الاستراتيجية المتبقية للمحل لتحقيق 100% من الكوتا المطلوبة.'}</p>
-          <div class="pop-note pop-note-success">عند الوصول إلى 0 متبقٍ (مع الأركان الـ 7)، يستفيد البقال من <strong>خصم 2%</strong> على مجموع مشترياته الشهرية.</div>
+          <div class="pop-note pop-note-success">عند الوصول إلى 0 متبقٍ (مع تفعيل ركن MTO واحد على الأقل)، يستفيد البقال من <strong>خصم 2%</strong> على مجموع مشترياته الشهرية.</div>
         `,
       },
     },
@@ -667,7 +667,7 @@
         html: () => `
           <p class="pop-lead">Sélection automatique des meilleures références à proposer en premier :</p>
           <ul class="pop-bullets">
-            <li><strong>Piliers MTO manquants</strong> placés en tête pour débloquer la Remise 2%.</li>
+            <li><strong>Piliers MTO manquants</strong> placés en tête si aucun pilier MTO n'est encore validé pour la Remise 2%.</li>
             <li><strong>Meilleures ventes des confrères</strong> du même segment pour conclure plus vite.</li>
           </ul>
         `,
@@ -677,7 +677,7 @@
         html: () => `
           <p class="pop-lead">اختيار تلقائي لأفضل المنتجات التي يُنصح باقتراحها أولاً:</p>
           <ul class="pop-bullets">
-            <li>تقديم <strong>الأركان الـ 7 الناقصة (MTO)</strong> أولاً لتأهيل خصم 2%.</li>
+            <li>تقديم <strong>أركان MTO الناقصة</strong> أولاً إذا لم يتم تفعيل أي ركن بعد لتأهيل خصم 2%.</li>
             <li>ترتيب حسب <strong>الأكثر طلباً لدى محلات نفس الصنف</strong> لتسهيل الإقناع.</li>
           </ul>
         `,
@@ -993,6 +993,32 @@
       matches: (s) => /MENJEL/i.test(s),
     },
   ];
+
+  // Official eligibility rule: Quota reached (sku_rem === 0) AND at least 1 of the 7 MTO pillars validated.
+  function countValidPillars(client) {
+    if (!client) return 0;
+    if (typeof client._validPillars === 'number') return client._validPillars;
+    const entries = Object.entries(client.skus || {});
+    let count = 0;
+    for (const pillar of SEVEN_PILLARS) {
+      let maxQty = 0;
+      for (const [name, qty] of entries) {
+        const n = Number(qty);
+        if (n > maxQty && pillar.matches(name)) maxQty = n;
+      }
+      if (maxQty >= pillar.mto) count++;
+    }
+    client._validPillars = count;
+    return count;
+  }
+
+  function isClientRemiseEligible(client) {
+    return Boolean(client && client.sku_rem === 0 && client.msl_act > 0 && countValidPillars(client) >= 1);
+  }
+
+  function isClientQuotaNoPillar(client) {
+    return Boolean(client && client.sku_rem === 0 && client.msl_act > 0 && countValidPillars(client) === 0);
+  }
 
   function showToast(message, type = 'info', duration = 3000) {
     const toast = document.createElement('div');
@@ -1437,6 +1463,7 @@
       if (target > 0) {
         r.taux_act = Math.round((mslAct / target) * 1000) / 10;
       }
+      delete r._validPillars;
     });
 
     state.records = records;
@@ -1892,8 +1919,8 @@
       mslTargetSum += target;
 
       if (r.ca_ttc > 0 || r.msl_act > 0) activeClients++;
-      if (r.sku_rem === 0 && r.msl_act > 0) clients100++;
-      if (r.sku_rem > 0 && r.sku_rem <= 3) quickWins++;
+      if (isClientRemiseEligible(r)) clients100++;
+      if ((r.sku_rem > 0 && r.sku_rem <= 3) || isClientQuotaNoPillar(r)) quickWins++;
     });
 
     const totalClients = vendorRecords.length;
@@ -1946,11 +1973,11 @@
     const caThreshold = sortedCA[topThresholdIndex] || 0;
 
     vendorRecords.forEach((r) => {
-      if (r.sku_rem > 0 && r.sku_rem <= 3) counts.QUICK_WINS++;
+      if ((r.sku_rem > 0 && r.sku_rem <= 3) || isClientQuotaNoPillar(r)) counts.QUICK_WINS++;
       if (r.msl_act === 0) counts.ZERO_ACT++;
       if (r.taux_act > 0 && r.taux_act <= 50) counts.MID_ACT++;
-      if (r.taux_act > 50 && r.sku_rem > 0) counts.HIGH_ACT++;
-      if (r.sku_rem === 0 && r.msl_act > 0) counts.FULL_100++;
+      if (r.taux_act > 50 && !isClientRemiseEligible(r)) counts.HIGH_ACT++;
+      if (isClientRemiseEligible(r)) counts.FULL_100++;
       if (r.ca_ttc >= caThreshold && r.ca_ttc > 0) counts.TOP_CA++;
     });
 
@@ -1972,15 +1999,15 @@
 
     if (state.smartFilter !== 'ALL') {
       if (state.smartFilter === 'QUICK_WINS') {
-        list = list.filter((r) => r.sku_rem > 0 && r.sku_rem <= 3);
+        list = list.filter((r) => (r.sku_rem > 0 && r.sku_rem <= 3) || isClientQuotaNoPillar(r));
       } else if (state.smartFilter === 'ZERO_ACT') {
         list = list.filter((r) => r.msl_act === 0);
       } else if (state.smartFilter === 'MID_ACT') {
         list = list.filter((r) => r.taux_act > 0 && r.taux_act <= 50);
       } else if (state.smartFilter === 'HIGH_ACT') {
-        list = list.filter((r) => r.taux_act > 50 && r.sku_rem > 0);
+        list = list.filter((r) => r.taux_act > 50 && !isClientRemiseEligible(r));
       } else if (state.smartFilter === 'FULL_100') {
-        list = list.filter((r) => r.sku_rem === 0 && r.msl_act > 0);
+        list = list.filter((r) => isClientRemiseEligible(r));
       } else if (state.smartFilter === 'TOP_CA') {
         const sorted = vendorRecords.map((r) => r.ca_ttc).sort((a, b) => b - a);
         const threshold = sorted[Math.floor(sorted.length * 0.2)] || 0;
@@ -2045,25 +2072,32 @@
 
     dom.clientsTableBody.innerHTML = pageRecords
       .map((client) => {
-        const isQuickWin = client.sku_rem > 0 && client.sku_rem <= 3;
-        const isFull100 = client.sku_rem === 0 && client.msl_act > 0;
+        const isEligible = isClientRemiseEligible(client);
+        const isQuotaNoPillar = isClientQuotaNoPillar(client);
+        const isQuickWin = (client.sku_rem > 0 && client.sku_rem <= 3) || isQuotaNoPillar;
         const target = client.msl_target || (client.msl_act + client.sku_rem);
 
         let barClass = 'bar-gray';
-        if (client.taux_act >= 100) barClass = 'bar-green';
+        if (isQuotaNoPillar) barClass = 'bar-amber';
+        else if (isEligible) barClass = 'bar-green';
         else if (client.taux_act > 50) barClass = 'bar-blue';
         else if (client.taux_act > 0) barClass = 'bar-amber';
 
         let remBadgeClass = 'rem-badge-normal';
         let remText = state.lang === 'ar' ? `${client.sku_rem} متبقي` : `${client.sku_rem} restants`;
-        if (isFull100) {
+        if (isEligible) {
           remBadgeClass = 'rem-badge-zero';
           remText = state.lang === 'ar' ? 'تم الهدف' : 'Validé';
+        } else if (isQuotaNoPillar) {
+          remBadgeClass = 'rem-badge-few';
+          remText = state.lang === 'ar' ? '0/7 ركن MTO' : '0/7 pilier MTO';
         } else if (isQuickWin) {
           remBadgeClass = 'rem-badge-few';
         }
 
-        const quickWinBadgeText = state.lang === 'ar' ? 'قريب من 100%' : 'Proche 100%';
+        const quickWinBadgeText = isQuotaNoPillar
+          ? (state.lang === 'ar' ? 'ينقص ركن MTO' : '1 pilier requis')
+          : (state.lang === 'ar' ? 'قريب من 100%' : 'Proche 100%');
         const diagnosticBtnText = state.lang === 'ar' ? 'تشخيص' : 'Diagnostic';
 
         return `
@@ -2073,7 +2107,7 @@
             <div class="client-name-cell">
               <span>${client.nom}</span>
               ${isQuickWin ? `<span class="client-quick-badge">${quickWinBadgeText}</span>` : ''}
-              ${isFull100 ? `<span class="text-success font-mono" style="font-size:0.7rem">100%</span>` : ''}
+              ${isEligible ? `<span class="text-success font-mono" style="font-size:0.7rem">100%</span>` : ''}
             </div>
           </td>
           <td class="text-center">
@@ -2085,7 +2119,7 @@
           <td>
             <div class="table-act-wrap">
               <div class="table-act-header">
-                <span class="table-act-rate ${client.taux_act >= 100 ? 'text-success' : ''}">${client.taux_act.toFixed(1)}%</span>
+                <span class="table-act-rate ${isQuotaNoPillar ? 'text-warning' : isEligible ? 'text-success' : ''}">${client.taux_act.toFixed(1)}%</span>
                 <span class="table-act-skus" dir="ltr">${client.msl_act} / ${target}</span>
               </div>
               <div class="table-progress-track">
@@ -2130,19 +2164,25 @@
     if (dom.clientsMobileList) {
       dom.clientsMobileList.innerHTML = pageRecords
         .map((client) => {
-          const isQuickWin = client.sku_rem > 0 && client.sku_rem <= 3;
-          const isFull100 = client.sku_rem === 0 && client.msl_act > 0;
+          const isEligible = isClientRemiseEligible(client);
+          const isQuotaNoPillar = isClientQuotaNoPillar(client);
+          const isQuickWin = (client.sku_rem > 0 && client.sku_rem <= 3) || isQuotaNoPillar;
           const target = client.msl_target || (client.msl_act + client.sku_rem);
 
           let barClass = 'bar-gray';
           let pctClass = '';
-          if (client.taux_act >= 100) { barClass = 'bar-green'; pctClass = 'text-success'; }
+          if (isQuotaNoPillar) { barClass = 'bar-amber'; pctClass = 'text-warning'; }
+          else if (isEligible) { barClass = 'bar-green'; pctClass = 'text-success'; }
           else if (client.taux_act > 50) { barClass = 'bar-green'; pctClass = 'text-success'; }
           else if (client.taux_act > 0) { barClass = 'bar-amber'; pctClass = 'text-warning'; }
 
           let statusLabel = state.lang === 'ar' ? `${client.sku_rem} متبقي` : `${client.sku_rem} restants`;
-          if (isFull100) {
+          if (isEligible) {
             statusLabel = state.lang === 'ar' ? '100% مؤهل' : '100% Validé';
+          } else if (isQuotaNoPillar) {
+            statusLabel = state.lang === 'ar'
+              ? 'الكوتا OK · ينقص ركن MTO'
+              : 'Quota OK · 0/7 pilier MTO';
           } else if (isQuickWin) {
             statusLabel = state.lang === 'ar'
               ? `${client.sku_rem} متبقي · فرصة سريعة`
@@ -2164,7 +2204,7 @@
                   <div class="m-row-stats">
                     <span class="font-mono font-bold ${pctClass}">${client.taux_act.toFixed(0)}%</span>
                     <span>·</span>
-                    <span class="${isQuickWin ? 'text-warning' : isFull100 ? 'text-success' : ''}">${statusLabel}</span>
+                    <span class="${isQuickWin ? 'text-warning' : isEligible ? 'text-success' : ''}">${statusLabel}</span>
                     <span>(${client.msl_act}/${target})</span>
                   </div>
                   <span class="m-row-code">#${client.code}</span>
@@ -2335,59 +2375,7 @@
     const nonMslMissing = Math.max(0, totalMissingCount - mslRemaining);
     const surplus = Math.max(0, mslAct - target);
 
-    if (state.lang === 'ar') {
-      dom.modalScoreText.innerHTML = `<span dir="ltr">${mslAct} / ${target}</span> <span class="${client.taux_act >= 100 ? 'text-success' : ''}">(${client.taux_act.toFixed(1)}%)</span>`;
-      if (dom.modalCatalogBreakdownText) {
-        dom.modalCatalogBreakdownText.textContent = `${totalBoughtCount} منتج مطلوب${extraBought > 0 ? ` · ${extraBought} خارج الكوتا` : ''}`;
-      }
-
-      if (mslRemaining === 0 && mslAct > 0) {
-        dom.modalRemainingText.className = 'scorecard-value font-mono text-success';
-        dom.modalRemainingText.textContent = surplus > 0 ? `تم الهدف (+${surplus})` : 'تم تحقيق 100%';
-        if (dom.modalRemainingSubText) {
-          dom.modalRemainingSubText.textContent = 'الكوتا الإلزامية مكتملة لخصم 2%';
-        }
-      } else {
-        dom.modalRemainingText.className = 'scorecard-value font-mono text-warning';
-        dom.modalRemainingText.textContent = `${mslRemaining} متبقي`;
-        if (dom.modalRemainingSubText) {
-          dom.modalRemainingSubText.textContent = `لإكمال الكوتا والتأهل لخصم 2%`;
-        }
-      }
-
-      state.modalOrderedSubText = `${mslAct} ضمن كوتا MSL${extraBought > 0 ? ` · ${extraBought} إضافية` : ''}`;
-      state.modalMissingSubText = mslRemaining > 0
-        ? `منها ${mslRemaining} إلزامية لإنهاء الكوتا · ${nonMslMissing} اختيارية`
-        : `${totalMissingCount} منتج اختياري متاح في الكتالوج`;
-    } else {
-      dom.modalScoreText.innerHTML = `<span dir="ltr">${mslAct} / ${target}</span> <span class="${client.taux_act >= 100 ? 'text-success' : ''}">(${client.taux_act.toFixed(1)}%)</span>`;
-      if (dom.modalCatalogBreakdownText) {
-        dom.modalCatalogBreakdownText.textContent = `${totalBoughtCount} commandés${extraBought > 0 ? ` · ${extraBought} hors quota` : ''}`;
-      }
-
-      if (mslRemaining === 0 && mslAct > 0) {
-        dom.modalRemainingText.className = 'scorecard-value font-mono text-success';
-        dom.modalRemainingText.textContent = surplus > 0 ? `Validé (+${surplus})` : 'Validé (100%)';
-        if (dom.modalRemainingSubText) {
-          dom.modalRemainingSubText.textContent = 'Quota MSL atteint pour la remise 2%';
-        }
-      } else {
-        dom.modalRemainingText.className = 'scorecard-value font-mono text-warning';
-        dom.modalRemainingText.textContent = `${mslRemaining} restant(s)`;
-        if (dom.modalRemainingSubText) {
-          dom.modalRemainingSubText.textContent = 'Pour débloquer la remise 2%';
-        }
-      }
-
-      state.modalOrderedSubText = `${mslAct} dans le quota MSL${extraBought > 0 ? ` · ${extraBought} hors quota` : ''}`;
-      state.modalMissingSubText = mslRemaining > 0
-        ? `dont ${mslRemaining} obligatoires · ${nonMslMissing} optionnels`
-        : `${totalMissingCount} articles optionnels au catalogue`;
-    }
-
-    dom.modalProgressBar.style.width = `${Math.min(100, client.taux_act)}%`;
-
-    // 7 Essential Eligibility Pillars & MTO Evaluation
+    // 7 Essential Eligibility Pillars & MTO Evaluation (at least 1 valid MTO pillar required with quota)
     const pillarsStatus = SEVEN_PILLARS.map((pillar) => {
       const matchedEntries = Object.entries(client.skus || {}).filter(
         ([name, qty]) => pillar.matches(name) && Number(qty) > 0
@@ -2409,29 +2397,98 @@
     });
 
     const validPillarsCount = pillarsStatus.filter((p) => p.isValid).length;
-    const isAllPillarsValid = validPillarsCount === SEVEN_PILLARS.length;
+    client._validPillars = validPillarsCount;
+    const hasPillarMto = validPillarsCount >= 1;
+    const isRemiseUnlocked = mslRemaining === 0 && mslAct > 0 && hasPillarMto;
+    const isQuotaOnly = mslRemaining === 0 && mslAct > 0 && !hasPillarMto;
     const nonValidPillars = pillarsStatus.filter((p) => !p.isValid);
 
+    if (state.lang === 'ar') {
+      dom.modalScoreText.innerHTML = `<span dir="ltr">${mslAct} / ${target}</span> <span class="${isQuotaOnly ? 'text-warning' : client.taux_act >= 100 ? 'text-success' : ''}">(${client.taux_act.toFixed(1)}%)</span>`;
+      if (dom.modalCatalogBreakdownText) {
+        dom.modalCatalogBreakdownText.textContent = `${totalBoughtCount} منتج مطلوب${extraBought > 0 ? ` · ${extraBought} خارج الكوتا` : ''}`;
+      }
+
+      if (isRemiseUnlocked) {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-success';
+        dom.modalRemainingText.textContent = surplus > 0 ? `تم الهدف (+${surplus})` : 'تم تحقيق 100%';
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = 'الكوتا وشرط MTO محققان لخصم 2%';
+        }
+      } else if (isQuotaOnly) {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-warning';
+        dom.modalRemainingText.textContent = 'مطلوب ركن MTO واحد';
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = 'الكوتا مكتملة · فعّل ركناً واحداً على الأقل من MTO لخصم 2%';
+        }
+      } else {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-warning';
+        dom.modalRemainingText.textContent = `${mslRemaining} متبقي`;
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = hasPillarMto
+            ? 'لإكمال الكوتا والتأهل لخصم 2%'
+            : 'لإكمال الكوتا (+ ركن MTO واحد على الأقل)';
+        }
+      }
+
+      state.modalOrderedSubText = `${mslAct} ضمن كوتا MSL${extraBought > 0 ? ` · ${extraBought} إضافية` : ''}`;
+      state.modalMissingSubText = mslRemaining > 0
+        ? `منها ${mslRemaining} إلزامية لإنهاء الكوتا · ${nonMslMissing} اختيارية`
+        : `${totalMissingCount} منتج اختياري متاح في الكتالوج`;
+    } else {
+      dom.modalScoreText.innerHTML = `<span dir="ltr">${mslAct} / ${target}</span> <span class="${isQuotaOnly ? 'text-warning' : client.taux_act >= 100 ? 'text-success' : ''}">(${client.taux_act.toFixed(1)}%)</span>`;
+      if (dom.modalCatalogBreakdownText) {
+        dom.modalCatalogBreakdownText.textContent = `${totalBoughtCount} commandés${extraBought > 0 ? ` · ${extraBought} hors quota` : ''}`;
+      }
+
+      if (isRemiseUnlocked) {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-success';
+        dom.modalRemainingText.textContent = surplus > 0 ? `Validé (+${surplus})` : 'Validé (100%)';
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = 'Quota + pilier MTO validés (Remise 2%)';
+        }
+      } else if (isQuotaOnly) {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-warning';
+        dom.modalRemainingText.textContent = '1 pilier MTO requis';
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = 'Quota atteint · validez au moins 1 pilier MTO pour la remise 2%';
+        }
+      } else {
+        dom.modalRemainingText.className = 'scorecard-value font-mono text-warning';
+        dom.modalRemainingText.textContent = `${mslRemaining} restant(s)`;
+        if (dom.modalRemainingSubText) {
+          dom.modalRemainingSubText.textContent = hasPillarMto
+            ? 'Pour débloquer la remise 2%'
+            : 'Pour atteindre le quota (+ 1 pilier MTO requis)';
+        }
+      }
+
+      state.modalOrderedSubText = `${mslAct} dans le quota MSL${extraBought > 0 ? ` · ${extraBought} hors quota` : ''}`;
+      state.modalMissingSubText = mslRemaining > 0
+        ? `dont ${mslRemaining} obligatoires · ${nonMslMissing} optionnels`
+        : `${totalMissingCount} articles optionnels au catalogue`;
+    }
+
+    dom.modalProgressBar.style.width = `${Math.min(100, client.taux_act)}%`;
+    dom.modalProgressBar.className = `table-progress-bar ${isQuotaOnly ? 'bar-amber' : 'bar-green'}`;
+
     if (dom.modalPillarsStatusBadge) {
-      if (isAllPillarsValid) {
+      if (hasPillarMto) {
         dom.modalPillarsStatusBadge.className = 'pillars-status-badge eligible';
         dom.modalPillarsStatusBadge.textContent = state.lang === 'ar'
-          ? '7 / 7 محققة · مؤهل لخصم 2%'
-          : '7 / 7 validés · Éligible 2%';
+          ? `${validPillarsCount} / 7 محققة · شرط MTO مكتمل`
+          : `${validPillarsCount} / 7 validé(s) · Condition MTO OK`;
       } else {
-        const missingCount = nonValidPillars.filter((p) => p.status === 'missing').length;
         const insuffCount = nonValidPillars.filter((p) => p.status === 'insufficient').length;
-        const parts = [];
+        dom.modalPillarsStatusBadge.className = 'pillars-status-badge incomplete';
         if (state.lang === 'ar') {
-          if (missingCount > 0) parts.push(`${missingCount} ناقص`);
-          if (insuffCount > 0) parts.push(`${insuffCount} أقل من MTO`);
-          dom.modalPillarsStatusBadge.className = 'pillars-status-badge incomplete';
-          dom.modalPillarsStatusBadge.textContent = `${validPillarsCount} / 7 · ${parts.join(' · ')}`;
+          dom.modalPillarsStatusBadge.textContent = insuffCount > 0
+            ? `0 / 7 · ${insuffCount} أقل من MTO · مطلوب ركن واحد`
+            : '0 / 7 · مطلوب ركن MTO واحد على الأقل';
         } else {
-          if (missingCount > 0) parts.push(`${missingCount} manquant(s)`);
-          if (insuffCount > 0) parts.push(`${insuffCount} sous MTO`);
-          dom.modalPillarsStatusBadge.className = 'pillars-status-badge incomplete';
-          dom.modalPillarsStatusBadge.textContent = `${validPillarsCount} / 7 · ${parts.join(' · ')}`;
+          dom.modalPillarsStatusBadge.textContent = insuffCount > 0
+            ? `0 / 7 · ${insuffCount} sous MTO · 1 pilier requis`
+            : '0 / 7 · Au moins 1 pilier MTO requis';
         }
       }
     }
@@ -2493,8 +2550,10 @@
         };
       })
       .sort((a, b) => {
-        if (a.belongsToPillar && !b.belongsToPillar) return -1;
-        if (!a.belongsToPillar && b.belongsToPillar) return 1;
+        if (!hasPillarMto) {
+          if (a.belongsToPillar && !b.belongsToPillar) return -1;
+          if (!a.belongsToPillar && b.belongsToPillar) return 1;
+        }
         return b.peerBuyerCount - a.peerBuyerCount;
       });
 
@@ -2530,9 +2589,13 @@
             ? `<span class="pitch-tag">${state.lang === 'ar' ? p.nameAr : p.nameFr} · ≥ ${state.lang === 'ar' ? p.mtoDisplayAr : p.mtoDisplayFr}</span>`
             : `<span class="pitch-tag">${sku.peerPenetration.toFixed(0)}% ${state.lang === 'ar' ? 'الصنف ' + client.segment : 'Seg ' + client.segment}</span>`;
           const subText = p
-            ? (state.lang === 'ar'
-                ? `يُفعّل ركن ${p.nameAr} المطلوب لخصم 2%`
-                : `Valide le pilier ${p.nameFr} requis pour la remise 2%`)
+            ? (!hasPillarMto
+                ? (state.lang === 'ar'
+                    ? `يُفعّل ركن ${p.nameAr} (يحقق شرط MTO لخصم 2%)`
+                    : `Valide le pilier ${p.nameFr} (débloque la condition MTO 2%)`)
+                : (state.lang === 'ar'
+                    ? `ركن ${p.nameAr} غير مفعّل · فرصة مبيعات إضافية`
+                    : `Pilier ${p.nameFr} non détenu · opportunité de volume`))
             : (state.lang === 'ar'
                 ? `مطلوب لدى ${sku.peerPenetration.toFixed(0)}% من محلات نفس الصنف`
                 : `Commandé par ${sku.peerPenetration.toFixed(0)}% des magasins du segment ${client.segment}`);
