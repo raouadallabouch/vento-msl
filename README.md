@@ -1,6 +1,26 @@
-# Vento MSL — Pilotage Commercial & Couverture Terrain
+<p align="center">
+  <img src="assets/vento-msl-hero.jpg" alt="Vento MSL — Offline PWA Preview" width="100%" />
+</p>
 
-Application web progressive (**PWA hors-ligne**) conçue pour le suivi de distribution, l'analyse MSL (*Must Stock List*) et l'accompagnement des vendeurs terrain sur mobile et ordinateur.
+<h1 align="center">Vento MSL</h1>
+
+<p align="center">
+  <strong>Pilotage Commercial &amp; Couverture Terrain — Offline-First PWA</strong><br />
+  Importez votre suivi Excel, suivez votre couverture MSL, identifiez vos opportunités remise 2% et les 7 piliers MTO en un instant — 100% hors-ligne.
+</p>
+
+<p align="center">
+  <a href="https://raouadallabouch.github.io/vento-msl/">
+    <img src="https://img.shields.io/badge/Ouvrir%20l'App-Vento%20MSL-22c55e?style=for-the-badge" alt="Ouvrir Vento MSL" />
+  </a>
+  <img src="https://img.shields.io/badge/PWA-100%25%20Hors--ligne-181818?style=for-the-badge" alt="100% Hors-ligne" />
+  <img src="https://img.shields.io/badge/Langues-FR%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-181818?style=for-the-badge" alt="FR | العربية" />
+  <img src="https://img.shields.io/badge/Backend-Z%C3%A9ro%20Serveur-181818?style=for-the-badge" alt="Zéro Serveur" />
+</p>
+
+<p align="center">
+  <sub><em>Les visuels ci-dessus utilisent uniquement des données fictives de démonstration.</em></sub>
+</p>
 
 ---
 
