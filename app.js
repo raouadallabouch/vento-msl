@@ -174,8 +174,8 @@
       modalPillarsTitle: 'الأركان الـ 7 الأساسية (MTO)',
       modalPitchTitle: 'أولويات البيع المقترحة',
       modalPitchTag: 'أولويات',
-      modalOrderedSkus: 'المطلوبة',
-      modalMissingSkus: 'غير المطلوبة',
+      modalOrderedSkus: 'المشتراة',
+      modalMissingSkus: 'غير المشتراة',
       modalSkuSearchPlaceholder: 'ابحث عن منتج...',
       modalNoSkuFound: 'لم يتم العثور على أي مادة',
       modalBtnWhatsApp: 'مشاركة واتساب',
@@ -363,7 +363,7 @@
             return `
               <p class="pop-lead">يضم الكتالوج العام <strong>${ctx.totalCatalog} منتجاً</strong>، والكوتا الإلزامية لهذا المحل (<strong>الصنف ${ctx.segment}</strong>) هي <strong>${ctx.target} منتجاً</strong>.</p>
               <ul class="pop-bullets">
-                <li><strong>إجمالي المطلوب:</strong> ${ctx.totalBought} منتجاً من الكتالوج.</li>
+                <li><strong>إجمالي المشتريات:</strong> ${ctx.totalBought} منتجاً من الكتالوج.</li>
                 <li><strong>داخل كوتا MSL:</strong> ${ctx.mslAct} منتجاً محتسباً (${ctx.taux}%).</li>
                 <li><strong>خارج الكوتا:</strong> ${ctx.extraBought} منتجاً تزيد المبيعات لكنها لا تُحتسب في الكوتا.</li>
               </ul>
@@ -371,7 +371,7 @@
             `;
           }
           return `
-            <p class="pop-lead">قد يختلف عدد المنتجات المطلوبة عن كوتا MSL لأن الكتالوج يضم مواداً <strong>إلزامية (MSL)</strong> ومواداً <strong>إضافية خارج الكوتا</strong>.</p>
+            <p class="pop-lead">قد يختلف عدد المنتجات المشتراة عن كوتا MSL لأن الكتالوج يضم مواداً <strong>إلزامية (MSL)</strong> ومواداً <strong>إضافية خارج الكوتا</strong>.</p>
             <div class="pop-note">فقط المواد الإلزامية هي التي ترفع نسبة التفعيل نحو 100%.</div>
           `;
         },
@@ -526,9 +526,9 @@
         `,
       },
       ar: {
-        title: 'المنتجات المطلوبة (الحجم بالكيلوغرام)',
+        title: 'المنتجات المشتراة (الحجم بالكيلوغرام)',
         html: (ctx) => `
-          <p class="pop-lead">جميع المواد التي طلبها هذا المحل من الكتالوج مع الكميات المباعة بالكيلوغرام (<strong>Tonnage</strong>):</p>
+          <p class="pop-lead">جميع المواد التي اشتراها هذا المحل من الكتالوج مع الكميات المباعة بالكيلوغرام (<strong>Tonnage</strong>):</p>
           ${ctx ? `
           <ul class="pop-bullets">
             <li><strong>${ctx.mslAct} مادة</strong> محتسبة مباشرة ضمن كوتا MSL.</li>
@@ -550,9 +550,9 @@
         `,
       },
       ar: {
-        title: 'المنتجات غير المطلوبة من الكتالوج',
+        title: 'المنتجات غير المشتراة من الكتالوج',
         html: (ctx) => `
-          <p class="pop-lead">${ctx ? `<strong>${ctx.totalMissing} منتجاً</strong> من أصل ${ctx.totalCatalog} في الكتالوج لم يطلبها هذا المحل بعد:` : 'المنتجات المتوفرة في الكتالوج والتي لم يطلبها هذا المحل بعد:'}</p>
+          <p class="pop-lead">${ctx ? `<strong>${ctx.totalMissing} منتجاً</strong> من أصل ${ctx.totalCatalog} في الكتالوج لم يشترها هذا المحل بعد:` : 'المنتجات المتوفرة في الكتالوج والتي لم يشترها هذا المحل بعد:'}</p>
           ${ctx ? `
           <ul class="pop-bullets">
             <li><strong>${ctx.mslRem} مادة إلزامية</strong> لإكمال هدف الـ 100%.</li>
@@ -2132,7 +2132,7 @@
             statusLabel = state.lang === 'ar' ? '100% مؤهل' : '100% Validé';
           } else if (isQuotaNoPillar) {
             statusLabel = state.lang === 'ar'
-              ? 'الكوتا OK · ينقص ركن MTO'
+              ? 'الكوتا مكتملة · ينقص ركن MTO'
               : 'Quota OK · 0/7 pilier MTO';
           } else if (isQuickWin) {
             statusLabel = state.lang === 'ar'
@@ -2361,12 +2361,12 @@
     if (state.lang === 'ar') {
       dom.modalScoreText.innerHTML = `<span dir="ltr">${mslAct} / ${target}</span> <span class="${isQuotaOnly ? 'text-warning' : client.taux_act >= 100 ? 'text-success' : ''}">(${client.taux_act.toFixed(1)}%)</span>`;
       if (dom.modalCatalogBreakdownText) {
-        dom.modalCatalogBreakdownText.textContent = `${totalBoughtCount} منتج مطلوب${extraBought > 0 ? ` · ${extraBought} خارج الكوتا` : ''}`;
+        dom.modalCatalogBreakdownText.textContent = `تم شراء ${totalBoughtCount} منتج${extraBought > 0 ? ` · ${extraBought} خارج الكوتا` : ''}`;
       }
 
       if (isRemiseUnlocked) {
         dom.modalRemainingText.className = 'scorecard-value font-mono text-success';
-        dom.modalRemainingText.textContent = surplus > 0 ? `تم الهدف (+${surplus})` : 'تم تحقيق 100%';
+        dom.modalRemainingText.innerHTML = surplus > 0 ? `تم الهدف <span dir="ltr">(+${surplus})</span>` : 'تم تحقيق 100%';
         if (dom.modalRemainingSubText) {
           dom.modalRemainingSubText.textContent = 'الكوتا وشرط MTO محققان لخصم 2%';
         }
@@ -2552,7 +2552,7 @@
                     ? `ركن ${p.nameAr} غير مفعّل · فرصة مبيعات إضافية`
                     : `Pilier ${p.nameFr} non détenu · opportunité de volume`))
             : (state.lang === 'ar'
-                ? `مطلوب لدى ${sku.peerPenetration.toFixed(0)}% من محلات نفس الصنف`
+                ? `يشتريه ${sku.peerPenetration.toFixed(0)}% من محلات نفس الصنف`
                 : `Commandé par ${sku.peerPenetration.toFixed(0)}% des magasins du segment ${client.segment}`);
 
           return `
@@ -2604,7 +2604,7 @@
       if (filtered.length === 0) {
         const emptyMsg = q
           ? (i18n[state.lang]?.modalNoSkuFound || 'Aucun article trouvé')
-          : (state.lang === 'ar' ? 'لم يتم طلب أي منتج بعد.' : 'Aucun article commandé.');
+          : (state.lang === 'ar' ? 'لم يشترِ هذا المحل أي منتج بعد.' : 'Aucun article commandé.');
         dom.modalSkuList.innerHTML = `<p class="text-muted" style="font-size:0.8rem; padding:12px 2px;">${emptyMsg}</p>`;
       } else {
         dom.modalSkuList.innerHTML = filtered
