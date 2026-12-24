@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/vento-msl-hero.webp" alt="Vento MSL — Offline-First PWA Preview" width="100%" />
+  <img src="assets/vento-msl-hero-light.webp" alt="Vento MSL — Offline-First PWA Preview" width="100%" />
 </p>
 
 <h1 align="center">Vento MSL</h1>
@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://raouadallabouch.github.io/vento-msl/"><img src="https://img.shields.io/badge/Live%20App-Vento%20MSL-22c55e?style=for-the-badge" alt="Open Vento MSL" /></a>
-  <img src="https://img.shields.io/badge/PWA-100%25%20Offline-181818?style=for-the-badge" alt="100% Offline PWA" />
-  <img src="https://img.shields.io/badge/UI-FR%20%2F%20AR%20RTL-181818?style=for-the-badge" alt="Bilingual FR / AR RTL" />
-  <img src="https://img.shields.io/badge/Architecture-Zero%20Backend-181818?style=for-the-badge" alt="Zero Backend" />
+  <a href="https://raouadallabouch.github.io/vento-msl/"><img src="https://img.shields.io/badge/Live%20App-Vento%20MSL-16a34a?style=for-the-badge&amp;labelColor=e4e4e7" alt="Open Vento MSL" /></a>
+  <img src="https://img.shields.io/badge/PWA-100%25%20Offline-f4f4f5?style=for-the-badge&amp;labelColor=e4e4e7" alt="100% Offline PWA" />
+  <img src="https://img.shields.io/badge/UI-FR%20%2F%20AR%20RTL-f4f4f5?style=for-the-badge&amp;labelColor=e4e4e7" alt="Bilingual FR / AR RTL" />
+  <img src="https://img.shields.io/badge/Architecture-Zero%20Backend-f4f4f5?style=for-the-badge&amp;labelColor=e4e4e7" alt="Zero Backend" />
 </p>
 
 <p align="center">
