@@ -1439,27 +1439,55 @@
     updateSidebarDatasetStats();
     savePersistentDataset({ records, allSkus, fileName });
 
-    // Single-vendor file: enter directly
+    // Single-vendor file: enter directly without asking for vendor name
     if (state.vendors.length === 1) {
       state.activeVendor = state.vendors[0];
+      state.currentPage = 1;
+      state.vendorPickerMandatory = false;
+      if (dom.vendorPickerModal) dom.vendorPickerModal.classList.add('hidden');
       revealWorkspaceForVendor();
       updateVendorHeaderUI();
       updatePinnedVendorButton();
       renderCurrentVendorView();
+      if (isFreshUpload) {
+        showToast(
+          state.lang === 'ar' ? `تم تحديث البيانات · ${state.activeVendor}` : `Données mises à jour · ${state.activeVendor}`,
+          'success',
+          2400
+        );
+      }
       return;
     }
 
-    // Returning session with a saved pinned vendor: go straight to their dashboard
-    if (!isFreshUpload && state.pinnedVendor && state.vendors.includes(state.pinnedVendor)) {
-      state.activeVendor = state.pinnedVendor;
-      revealWorkspaceForVendor();
-      updateVendorHeaderUI();
-      updatePinnedVendorButton();
-      renderCurrentVendorView();
-      return;
+    // Previously selected or pinned vendor exists in this file: enter directly without asking again
+    const rememberedVendor = state.activeVendor || state.pinnedVendor;
+    if (rememberedVendor) {
+      const exactMatch =
+        state.vendors.find((v) => v === rememberedVendor) ||
+        state.vendors.find((v) => v.trim().toUpperCase() === rememberedVendor.trim().toUpperCase());
+      if (exactMatch) {
+        state.activeVendor = exactMatch;
+        state.pinnedVendor = exactMatch;
+        localStorage.setItem('vento_pinned_vendor', exactMatch);
+        state.currentPage = 1;
+        state.vendorPickerMandatory = false;
+        if (dom.vendorPickerModal) dom.vendorPickerModal.classList.add('hidden');
+        revealWorkspaceForVendor();
+        updateVendorHeaderUI();
+        updatePinnedVendorButton();
+        renderCurrentVendorView();
+        if (isFreshUpload) {
+          showToast(
+            state.lang === 'ar' ? `تم تحديث البيانات · ${exactMatch}` : `Données mises à jour · ${exactMatch}`,
+            'success',
+            2400
+          );
+        }
+        return;
+      }
     }
 
-    // Fresh upload (or no saved vendor yet): prompt the user to search and pick their name first!
+    // No saved vendor match in this file: prompt the user to search and pick their name first
     state.activeVendor = null;
     dom.dropZoneSection.classList.add('hidden');
     openVendorPicker(true);
