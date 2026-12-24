@@ -72,6 +72,12 @@
 
 ---
 
+## Author
+
+Created by [Raouad Allabouch](https://raouad.com).
+
+---
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE). The bundled SheetJS Community Edition library (`libs/xlsx.full.min.js`) remains under its original Apache-2.0 license.
